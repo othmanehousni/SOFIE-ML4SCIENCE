@@ -1,0 +1,412 @@
+/mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/ctest: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/ctest)
+Internal ctest changing into directory: /tmp/swarm-sofie-fusion/build-experimental
+UpdateCTestConfiguration  from :/tmp/swarm-sofie-fusion/build-experimental/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/swarm-sofie-fusion/build-experimental/DartConfiguration.tcl
+Test project /tmp/swarm-sofie-fusion/build-experimental
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: TestCoreStandalone
+
+1: Test command: /tmp/swarm-sofie-fusion/build-experimental/bin/TestCoreStandalone
+1: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+1: Test timeout computed to be: 10000000
+1: Running main() from /home/conda/feedstock_root/build_artifacts/bld/rattler-build_gtest_1786002682/work/googletest/src/gtest_main.cc
+1: [==========] Running 3 tests from 1 test suite.
+1: [----------] Global test environment set-up.
+1: [----------] 3 tests from CoreStandalone
+1: [ RUN      ] CoreStandalone.NoPluginIsInstalled
+1: [       OK ] CoreStandalone.NoPluginIsInstalled (0 ms)
+1: [ RUN      ] CoreStandalone.GeneratesCpuCodeWithoutPlugins
+1: [       OK ] CoreStandalone.GeneratesCpuCodeWithoutPlugins (4 ms)
+1: [ RUN      ] CoreStandalone.GeneratesAlpakaCodeWithoutPlugins
+1: [       OK ] CoreStandalone.GeneratesAlpakaCodeWithoutPlugins (1 ms)
+1: [----------] 3 tests from CoreStandalone (6 ms total)
+1: 
+1: [----------] Global test environment tear-down
+1: [==========] 3 tests from 1 test suite ran. (6 ms total)
+1: [  PASSED  ] 3 tests.
+1/9 Test #1: TestCoreStandalone ...............   Passed    0.02 sec
+test 2
+    Start 2: TestBf16Workflow
+
+2: Test command: /tmp/swarm-sofie-fusion/build-experimental/bin/TestBf16Workflow
+2: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+2: Test timeout computed to be: 10000000
+2: Running main() from /home/conda/feedstock_root/build_artifacts/bld/rattler-build_gtest_1786002682/work/googletest/src/gtest_main.cc
+2: [==========] Running 11 tests from 1 test suite.
+2: [----------] Global test environment set-up.
+2: [----------] 11 tests from Bf16Workflow
+2: [ RUN      ] Bf16Workflow.GeneratesDirectAndAccumulatorGemm
+2: Getting Initialized Tensor data for tensor w of type 16 and length 384
+2: Getting Initialized Tensor data for tensor b of type 16 and length 24
+2: Constant tensor name: y_sofie_fp32_qdense_fused_bias, Constant tensor length: 24
+2: Constant tensor name: w_codes, Constant tensor length: 384
+2: insider allocate on stack and length
+2: Getting Initialized Tensor data for tensor w of type 16 and length 384
+2: Getting Initialized Tensor data for tensor b of type 16 and length 24
+2: Constant tensor name: y_sofie_fp32_qdense_bias, Constant tensor length: 24
+2: Constant tensor name: w_codes, Constant tensor length: 384
+2: insider allocate on stack and length
+2: [       OK ] Bf16Workflow.GeneratesDirectAndAccumulatorGemm (35 ms)
+2: [ RUN      ] Bf16Workflow.GeneratesResidualGemmEpilogue
+2: Getting Initialized Tensor data for tensor w1 of type 16 and length 64
+2: Getting Initialized Tensor data for tensor w2 of type 16 and length 64
+2: Getting Initialized Tensor data for tensor b of type 16 and length 8
+2: Constant tensor name: w1_codes_nk, Constant tensor length: 64
+2: Constant tensor name: h_qdense_fused_bias, Constant tensor length: 8
+2: Constant tensor name: w2, Constant tensor length: 64
+2: [       OK ] Bf16Workflow.GeneratesResidualGemmEpilogue (7 ms)
+2: [ RUN      ] Bf16Workflow.GeneratesCastsBatchesMovementAndNativeChain
+2: Getting Initialized Tensor data for tensor shape of type 7 and length 2
+2: Printing initialized values for tensor: shape4 64 
+2: Getting Initialized Tensor data for tensor w of type 16 and length 16
+2: Constant tensor name: w_codes_nk, Constant tensor length: 16
+2: Constant tensor name: shape, Constant tensor length: 2
+2: Getting Initialized Tensor data for tensor w1 of type 16 and length 64
+2: Getting Initialized Tensor data for tensor w2 of type 16 and length 64
+2: Getting Initialized Tensor data for tensor b of type 16 and length 8
+2: Constant tensor name: y_sofie_fp32_qdense_fused_bias, Constant tensor length: 8
+2: Constant tensor name: w2_codes_nk, Constant tensor length: 64
+2: Constant tensor name: h_sofie_fp32_qdense_fused_bias, Constant tensor length: 8
+2: Constant tensor name: w1_codes_nk, Constant tensor length: 64
+2: Getting Initialized Tensor data for tensor w of type 16 and length 256
+2: Getting Initialized Tensor data for tensor b of type 16 and length 16
+2: Constant tensor name: s_sofie_fp32_qdense_bias, Constant tensor length: 16
+2: Constant tensor name: w_codes_nk, Constant tensor length: 256
+2: insider allocate on stack and length
+2: [       OK ] Bf16Workflow.GeneratesCastsBatchesMovementAndNativeChain (70 ms)
+2: [ RUN      ] Bf16Workflow.KeepsFp16AndBf16RegionsDistinct
+2: Getting Initialized Tensor data for tensor wh of type 10 and length 256
+2: Getting Initialized Tensor data for tensor wb of type 16 and length 256
+2: Constant tensor name: wb_codes_nk, Constant tensor length: 256
+2: insider allocate on stack and length
+2: Constant tensor name: wh_codes_nk, Constant tensor length: 256
+2: insider allocate on stack and length
+2: [       OK ] Bf16Workflow.KeepsFp16AndBf16RegionsDistinct (25 ms)
+2: [ RUN      ] Bf16Workflow.GeneratesConvElementwiseGatherAndNormalizations
+2: Getting Initialized Tensor data for tensor wb of type 16 and length 288
+2: Getting Initialized Tensor data for tensor bb of type 16 and length 8
+2: Constant tensor name: conv_sofie_fp32_qconv_bias, Constant tensor length: 8
+2: Constant tensor name: conv_sofie_fp32_qconv_matrix, Constant tensor length: 320
+2: insider allocate on stack and length
+2: Getting Initialized Tensor data for tensor wb of type 16 and length 36
+2: Getting Initialized Tensor data for tensor bb of type 16 and length 4
+2: Constant tensor name: conv_sofie_fp32_qconv_bias, Constant tensor length: 4
+2: Constant tensor name: wb_codes, Constant tensor length: 36
+2: Getting Initialized Tensor data for tensor cb of type 16 and length 16
+2: Constant tensor name: cb_codes, Constant tensor length: 16
+2: Getting Initialized Tensor data for tensor cb of type 16 and length 16
+2: Constant tensor name: cb_codes, Constant tensor length: 16
+2: Getting Initialized Tensor data for tensor tb of type 16 and length 24
+2: Constant tensor name: tb_codes, Constant tensor length: 24
+2: Getting Initialized Tensor data for tensor gb of type 16 and length 32
+2: Getting Initialized Tensor data for tensor bb of type 16 and length 32
+2: bias + scale { 1 , 32 }  { 1 , 32 }
+2: Constant tensor name: gb, Constant tensor length: 32
+2: Constant tensor name: bb, Constant tensor length: 32
+2: [       OK ] Bf16Workflow.GeneratesConvElementwiseGatherAndNormalizations (105 ms)
+2: [ RUN      ] Bf16Workflow.ReadsRawAndInt32InitializersWithoutChangingBits
+2: Getting Initialized Tensor data for tensor w of type 16 and length 384
+2: Getting Initialized Tensor data for tensor b of type 16 and length 24
+2: Getting Initialized Tensor data for tensor w of type 16 and length 384
+2: Getting Initialized Tensor data for tensor b of type 16 and length 24
+2: [       OK ] Bf16Workflow.ReadsRawAndInt32InitializersWithoutChangingBits (10 ms)
+2: [ RUN      ] Bf16Workflow.SharedCrossFormatReadersKeepFloatFallback
+2: Getting Initialized Tensor data for tensor wh of type 10 and length 256
+2: Getting Initialized Tensor data for tensor wb of type 16 and length 256
+2: Constant tensor name: wh, Constant tensor length: 256
+2: insider allocate on stack and length
+2: Constant tensor name: wb, Constant tensor length: 256
+2: insider allocate on stack and length
+2: [       OK ] Bf16Workflow.SharedCrossFormatReadersKeepFloatFallback (22 ms)
+2: [ RUN      ] Bf16Workflow.RejectsMalformedExternalAndMixedOperands
+2: Getting Initialized Tensor data for tensor w of type 10 and length 384
+2: Getting Initialized Tensor data for tensor b of type 16 and length 24
+2: Getting Initialized Tensor data for tensor wb of type 10 and length 288
+2: Getting Initialized Tensor data for tensor bb of type 16 and length 8
+2: Getting Initialized Tensor data for tensor w of type 16 and length 256
+2: Getting Initialized Tensor data for tensor b of type 10 and length 16
+2: [       OK ] Bf16Workflow.RejectsMalformedExternalAndMixedOperands (32 ms)
+2: [ RUN      ] Bf16Workflow.PreservesFp16AndRejectsClassicCpuGeneration
+2: Getting Initialized Tensor data for tensor w16 of type 10 and length 384
+2: Getting Initialized Tensor data for tensor b16 of type 10 and length 24
+2: Constant tensor name: y_sofie_fp32_qdense_fused_bias, Constant tensor length: 24
+2: Constant tensor name: w16_codes, Constant tensor length: 384
+2: insider allocate on stack and length
+2: Getting Initialized Tensor data for tensor w of type 16 and length 384
+2: Getting Initialized Tensor data for tensor b of type 16 and length 24
+2: [       OK ] Bf16Workflow.PreservesFp16AndRejectsClassicCpuGeneration (14 ms)
+2: [ RUN      ] Bf16Workflow.BinaryWeightsPreserveAllBits
+2: [       OK ] Bf16Workflow.BinaryWeightsPreserveAllBits (0 ms)
+2: [ RUN      ] Bf16Workflow.GeneratesExistingFp16FixtureCorpus
+2: Getting Initialized Tensor data for tensor w16 of type 10 and length 256
+2: Getting Initialized Tensor data for tensor b16 of type 10 and length 16
+2: Constant tensor name: w16_codes_nk, Constant tensor length: 256
+2: insider allocate on stack and length
+2: Constant tensor name: s_sofie_fp32_qdense_bias, Constant tensor length: 16
+2: Getting Initialized Tensor data for tensor w16 of type 10 and length 288
+2: Getting Initialized Tensor data for tensor b16 of type 10 and length 8
+2: Constant tensor name: conv_sofie_fp32_qconv_matrix, Constant tensor length: 320
+2: insider allocate on stack and length
+2: Constant tensor name: conv_sofie_fp32_qconv_bias, Constant tensor length: 8
+2: Getting Initialized Tensor data for tensor w16 of type 10 and length 36
+2: Getting Initialized Tensor data for tensor b16 of type 10 and length 4
+2: Constant tensor name: conv_sofie_fp32_qconv_bias, Constant tensor length: 4
+2: Constant tensor name: w16_codes, Constant tensor length: 36
+2: Getting Initialized Tensor data for tensor c16 of type 10 and length 16
+2: Constant tensor name: c16_codes, Constant tensor length: 16
+2: Getting Initialized Tensor data for tensor c16 of type 10 and length 16
+2: Constant tensor name: c16_codes, Constant tensor length: 16
+2: Getting Initialized Tensor data for tensor c16 of type 10 and length 16
+2: Constant tensor name: c16_codes, Constant tensor length: 16
+2: Getting Initialized Tensor data for tensor c16 of type 10 and length 16
+2: Constant tensor name: c16_codes, Constant tensor length: 16
+2: Getting Initialized Tensor data for tensor t16 of type 10 and length 24
+2: Constant tensor name: t16_codes, Constant tensor length: 24
+2: Getting Initialized Tensor data for tensor shape of type 7 and length 2
+2: Printing initialized values for tensor: shape4 64 
+2: Getting Initialized Tensor data for tensor w16 of type 10 and length 16
+2: Constant tensor name: w16_codes_nk, Constant tensor length: 16
+2: Constant tensor name: shape, Constant tensor length: 2
+2: Getting Initialized Tensor data for tensor g16 of type 10 and length 32
+2: Getting Initialized Tensor data for tensor b16 of type 10 and length 32
+2: bias + scale { 1 , 32 }  { 1 , 32 }
+2: Constant tensor name: g16, Constant tensor length: 32
+2: Constant tensor name: b16, Constant tensor length: 32
+2: Getting Initialized Tensor data for tensor w1 of type 10 and length 512
+2: Getting Initialized Tensor data for tensor b1 of type 10 and length 32
+2: Getting Initialized Tensor data for tensor w2 of type 10 and length 256
+2: Getting Initialized Tensor data for tensor b2 of type 10 and length 8
+2: Constant tensor name: y_sofie_fp32_qdense_fused_bias, Constant tensor length: 8
+2: Constant tensor name: w2_codes_nk, Constant tensor length: 256
+2: insider allocate on stack and length
+2: Constant tensor name: h_sofie_fp32_qdense_fused_bias, Constant tensor length: 32
+2: Constant tensor name: w1_codes_nk, Constant tensor length: 512
+2: insider allocate on stack and length
+2: Getting Initialized Tensor data for tensor w1 of type 10 and length 256
+2: Getting Initialized Tensor data for tensor w2 of type 10 and length 256
+2: Getting Initialized Tensor data for tensor w3 of type 10 and length 256
+2: Getting Initialized Tensor data for tensor b3 of type 10 and length 16
+2: Constant tensor name: bm_qdense_fused_bias, Constant tensor length: 16
+2: Constant tensor name: g_qdense_fused_bias, Constant tensor length: 16
+2: Constant tensor name: w2_codes_nk, Constant tensor length: 256
+2: insider allocate on stack and length
+2: Constant tensor name: w1_codes_nk, Constant tensor length: 256
+2: insider allocate on stack and length
+2: Constant tensor name: w3_codes, Constant tensor length: 256
+2: insider allocate on stack and length
+2: Getting Initialized Tensor data for tensor sqrt2 of type 10 and length 1
+2: Getting Initialized Tensor data for tensor one of type 10 and length 1
+2: Getting Initialized Tensor data for tensor half of type 10 and length 1
+2: Constant tensor name: sqrt2_codes, Constant tensor length: 1
+2: Constant tensor name: one_codes, Constant tensor length: 1
+2: Constant tensor name: half_codes, Constant tensor length: 1
+2: [       OK ] Bf16Workflow.GeneratesExistingFp16FixtureCorpus (203 ms)
+2: [----------] 11 tests from Bf16Workflow (528 ms total)
+2: 
+2: [----------] Global test environment tear-down
+2: [==========] 11 tests from 1 test suite ran. (528 ms total)
+2: [  PASSED  ] 11 tests.
+2/9 Test #2: TestBf16Workflow .................   Passed    0.56 sec
+test 3
+    Start 3: TestQuantizationCodec
+
+3: Test command: /tmp/swarm-sofie-fusion/build-experimental/bin/TestQuantizationCodec
+3: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+3: Test timeout computed to be: 10000000
+3: Running main() from /home/conda/feedstock_root/build_artifacts/bld/rattler-build_gtest_1786002682/work/googletest/src/gtest_main.cc
+3: [==========] Running 10 tests from 2 test suites.
+3: [----------] Global test environment set-up.
+3: [----------] 6 tests from QuantizationCodecFp16
+3: [ RUN      ] QuantizationCodecFp16.DecodesEveryBitPattern
+3: [       OK ] QuantizationCodecFp16.DecodesEveryBitPattern (1 ms)
+3: [ RUN      ] QuantizationCodecFp16.EncodesValuesMidpointsAndNeighbours
+3: [       OK ] QuantizationCodecFp16.EncodesValuesMidpointsAndNeighbours (6 ms)
+3: [ RUN      ] QuantizationCodecFp16.EncodesSpecialValues
+3: [       OK ] QuantizationCodecFp16.EncodesSpecialValues (0 ms)
+3: [ RUN      ] QuantizationCodecFp16.ScaledEncodeRoundsThroughFloat
+3: [       OK ] QuantizationCodecFp16.ScaledEncodeRoundsThroughFloat (0 ms)
+3: [ RUN      ] QuantizationCodecFp16.PacksAndUnpacksBitPatterns
+3: [       OK ] QuantizationCodecFp16.PacksAndUnpacksBitPatterns (0 ms)
+3: [ RUN      ] QuantizationCodecFp16.SupportCodeCopiesTheCalledFunctions
+3: [       OK ] QuantizationCodecFp16.SupportCodeCopiesTheCalledFunctions (5 ms)
+3: [----------] 6 tests from QuantizationCodecFp16 (14 ms total)
+3: 
+3: [----------] 4 tests from QuantizationCodecBf16
+3: [ RUN      ] QuantizationCodecBf16.DecodesEveryBitPattern
+3: [       OK ] QuantizationCodecBf16.DecodesEveryBitPattern (0 ms)
+3: [ RUN      ] QuantizationCodecBf16.EncodesValuesMidpointsAndNeighbours
+3: [       OK ] QuantizationCodecBf16.EncodesValuesMidpointsAndNeighbours (3 ms)
+3: [ RUN      ] QuantizationCodecBf16.SpecialValuesAndScaledContract
+3: [       OK ] QuantizationCodecBf16.SpecialValuesAndScaledContract (0 ms)
+3: [ RUN      ] QuantizationCodecBf16.PacksCodesAndEmitsCodec
+3: [       OK ] QuantizationCodecBf16.PacksCodesAndEmitsCodec (5 ms)
+3: [----------] 4 tests from QuantizationCodecBf16 (9 ms total)
+3: 
+3: [----------] Global test environment tear-down
+3: [==========] 10 tests from 2 test suites ran. (23 ms total)
+3: [  PASSED  ] 10 tests.
+3/9 Test #3: TestQuantizationCodec ............   Passed    0.04 sec
+test 4
+    Start 4: TestQuantizedPool
+
+4: Test command: /tmp/swarm-sofie-fusion/build-experimental/bin/TestQuantizedPool
+4: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+4: Test timeout computed to be: 10000000
+4: Running main() from /home/conda/feedstock_root/build_artifacts/bld/rattler-build_gtest_1786002682/work/googletest/src/gtest_main.cc
+4: [==========] Running 3 tests from 1 test suite.
+4: [----------] Global test environment set-up.
+4: [----------] 3 tests from QuantizedPool
+4: [ RUN      ] QuantizedPool.Fuses1D2D3DMaxAvgAndGlobalAvgPoolOnInt8
+4: [       OK ] QuantizedPool.Fuses1D2D3DMaxAvgAndGlobalAvgPoolOnInt8 (17 ms)
+4: [ RUN      ] QuantizedPool.FusesFp8AndFp16Grids
+4: [       OK ] QuantizedPool.FusesFp8AndFp16Grids (14 ms)
+4: [ RUN      ] QuantizedPool.ParsesAndFusesOnnxFixtures
+4: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+4: Getting Initialized Tensor data for tensor zero of type 3 and length 1
+4: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+4: Getting Initialized Tensor data for tensor zero of type 3 and length 1
+4: [       OK ] QuantizedPool.ParsesAndFusesOnnxFixtures (19 ms)
+4: [----------] 3 tests from QuantizedPool (51 ms total)
+4: 
+4: [----------] Global test environment tear-down
+4: [==========] 3 tests from 1 test suite ran. (51 ms total)
+4: [  PASSED  ] 3 tests.
+4/9 Test #4: TestQuantizedPool ................   Passed    0.07 sec
+test 5
+    Start 5: TestQuantizedReduce
+
+5: Test command: /tmp/swarm-sofie-fusion/build-experimental/bin/TestQuantizedReduce
+5: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+5: Test timeout computed to be: 10000000
+5: Running main() from /home/conda/feedstock_root/build_artifacts/bld/rattler-build_gtest_1786002682/work/googletest/src/gtest_main.cc
+5: [==========] Running 3 tests from 1 test suite.
+5: [----------] Global test environment set-up.
+5: [----------] 3 tests from QuantizedReduce
+5: [ RUN      ] QuantizedReduce.FusesAllSixReduceModesOnInt8
+5: [       OK ] QuantizedReduce.FusesAllSixReduceModesOnInt8 (18 ms)
+5: [ RUN      ] QuantizedReduce.FusesFp8AndFp16GridsAndAxesTensor
+5: Constant tensor name: axes, Constant tensor length: 2
+5: [       OK ] QuantizedReduce.FusesFp8AndFp16GridsAndAxesTensor (19 ms)
+5: [ RUN      ] QuantizedReduce.ParsesAndFusesOnnxFixtures
+5: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+5: Getting Initialized Tensor data for tensor zero of type 3 and length 1
+5: Getting Initialized Tensor data for tensor axes of type 7 and length 1
+5: Printing initialized values for tensor: axes1 
+5: Constant tensor name: axes, Constant tensor length: 1
+5: Getting Initialized Tensor data for tensor axes of type 7 and length 1
+5: Printing initialized values for tensor: axes1 
+5: Constant tensor name: axes, Constant tensor length: 1
+5: [       OK ] QuantizedReduce.ParsesAndFusesOnnxFixtures (20 ms)
+5: [----------] 3 tests from QuantizedReduce (58 ms total)
+5: 
+5: [----------] Global test environment tear-down
+5: [==========] 3 tests from 1 test suite ran. (58 ms total)
+5: [  PASSED  ] 3 tests.
+5/9 Test #5: TestQuantizedReduce ..............   Passed    0.08 sec
+test 6
+    Start 6: emitLowRankModels-build
+
+6: Test command: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake "--build" "/tmp/swarm-sofie-fusion/build-experimental" "--target" "emitLowRankModels"
+6: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+6: Test timeout computed to be: 10000000
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: [ 83%] Built target SOFIE_core
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: [ 91%] Building CXX object test/CMakeFiles/emitLowRankModels.dir/LowRankModelGenerator.cxx.o
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: [100%] Linking CXX executable emitLowRankModels
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6: [100%] Built target emitLowRankModels
+6: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+6/9 Test #6: emitLowRankModels-build ..........   Passed   12.00 sec
+test 7
+    Start 7: EmitLowRankModels
+
+7: Test command: /tmp/swarm-sofie-fusion/build-experimental/test/emitLowRankModels
+7: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+7: Test timeout computed to be: 10000000
+7: LowRankModelGenerator: emitted CPU and GPU dense/low-rank models
+7/9 Test #7: EmitLowRankModels ................   Passed    0.01 sec
+test 8
+    Start 8: TestLowRankFactorization-build
+
+8: Test command: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake "--build" "/tmp/swarm-sofie-fusion/build-experimental" "--target" "TestLowRankFactorization"
+8: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+8: Test timeout computed to be: 10000000
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: [ 83%] Built target SOFIE_core
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: [ 91%] Building CXX object test/CMakeFiles/TestLowRankFactorization.dir/TestLowRankFactorization.cxx.o
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: [100%] Linking CXX executable TestLowRankFactorization
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8: [100%] Built target TestLowRankFactorization
+8: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+8/9 Test #8: TestLowRankFactorization-build ...   Passed   12.50 sec
+test 9
+    Start 9: TestLowRankFactorization
+
+9: Test command: /tmp/swarm-sofie-fusion/build-experimental/test/TestLowRankFactorization
+9: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+9: Test timeout computed to be: 10000000
+9: Running main() from /home/conda/feedstock_root/build_artifacts/bld/rattler-build_gtest_1786002682/work/googletest/src/gtest_main.cc
+9: [==========] Running 7 tests from 1 test suite.
+9: [----------] Global test environment set-up.
+9: [----------] 7 tests from LowRank
+9: [ RUN      ] LowRank.SVDReconstructsTrueLowRankMatrix
+9: [       OK ] LowRank.SVDReconstructsTrueLowRankMatrix (0 ms)
+9: [ RUN      ] LowRank.RefusesFactorizationWhenRankNotSmaller
+9: [       OK ] LowRank.RefusesFactorizationWhenRankNotSmaller (0 ms)
+9: [ RUN      ] LowRank.DenseSessionComputesXWPlusB
+9: [       OK ] LowRank.DenseSessionComputesXWPlusB (0 ms)
+9: [ RUN      ] LowRank.LowRankSessionMatchesItsOwnFactorReconstruction
+9: [       OK ] LowRank.LowRankSessionMatchesItsOwnFactorReconstruction (0 ms)
+9: [ RUN      ] LowRank.LowRankApproximatesDenseOutput
+9: [       OK ] LowRank.LowRankApproximatesDenseOutput (0 ms)
+9: [ RUN      ] LowRank.ReducesWeightStorageByConfiguredRatio
+9: [       OK ] LowRank.ReducesWeightStorageByConfiguredRatio (8 ms)
+9: [ RUN      ] LowRank.InferenceLatencyIsReported
+9: [LowRank benchmark] dense: 1.54251 us/infer, low-rank: 1.03124 us/infer (shape 4x64x32, rank 16)
+9: [       OK ] LowRank.InferenceLatencyIsReported (27 ms)
+9: [----------] 7 tests from LowRank (37 ms total)
+9: 
+9: [----------] Global test environment tear-down
+9: [==========] 7 tests from 1 test suite ran. (37 ms total)
+9: [  PASSED  ] 7 tests.
+9/9 Test #9: TestLowRankFactorization .........   Passed    0.07 sec
+
+The following tests passed:
+	TestCoreStandalone
+	TestBf16Workflow
+	TestQuantizationCodec
+	TestQuantizedPool
+	TestQuantizedReduce
+	emitLowRankModels-build
+	EmitLowRankModels
+	TestLowRankFactorization-build
+	TestLowRankFactorization
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =  25.37 sec
+experimental_host_ctest_exit_code=0

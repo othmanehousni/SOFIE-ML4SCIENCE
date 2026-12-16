@@ -1,0 +1,1699 @@
+/mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/ctest: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/ctest)
+Internal ctest changing into directory: /tmp/swarm-sofie-fusion/build-experimental
+UpdateCTestConfiguration  from :/tmp/swarm-sofie-fusion/build-experimental/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/swarm-sofie-fusion/build-experimental/DartConfiguration.tcl
+Test project /tmp/swarm-sofie-fusion/build-experimental
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 10
+    Start 10: emitFromONNXAlpaka-build
+
+10: Test command: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake "--build" "/tmp/swarm-sofie-fusion/build-experimental" "--target" "emitFromONNXAlpaka"
+10: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+10: Test timeout computed to be: 10000000
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: [ 12%] Built target SOFIE_core
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: [ 36%] Built target SOFIE_quantization
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: [ 98%] Built target SOFIE_parsers
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: [ 98%] Building CXX object test/CMakeFiles/emitFromONNXAlpaka.dir/EmitFromONNX_GPU_ALPAKA_all.cxx.o
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: [100%] Linking CXX executable emitFromONNXAlpaka
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+10: [100%] Built target emitFromONNXAlpaka
+10: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+1/4 Test #10: emitFromONNXAlpaka-build .....................   Passed   21.92 sec
+test 11
+    Start 11: SofieCompileModels_ONNX_Alpaka
+
+11: Test command: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake "-E" "env" "ROOTIGNOREPREFIX=1" "./emitFromONNXAlpaka"
+11: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+11: Test timeout computed to be: 10000000
+11: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 2
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 2
+11: Getting Initialized Tensor data for tensor mean of type 1 and length 2
+11: Getting Initialized Tensor data for tensor var of type 1 and length 2
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 2
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 2
+11: Getting Initialized Tensor data for tensor mean of type 1 and length 2
+11: Getting Initialized Tensor data for tensor var of type 1 and length 2
+11: Getting Initialized Tensor data for tensor clip_min of type 1 and length 1
+11: Getting Initialized Tensor data for tensor clip_max of type 1 and length 1
+11: Constant tensor name: Constant_output_0, Constant tensor length: 1
+11: Length of constant tensor add_output added: 4
+11: Constant tensor name: add_output, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor W of type 1 and length 18
+11: Getting Initialized Tensor data for tensor B of type 1 and length 3
+11: Getting Initialized Tensor data for tensor W of type 1 and length 36
+11: Getting Initialized Tensor data for tensor B of type 1 and length 2
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 72
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 72
+11: Getting Initialized Tensor data for tensor W of type 1 and length 36
+11: Getting Initialized Tensor data for tensor W of type 1 and length 72
+11: Getting Initialized Tensor data for tensor B of type 1 and length 4
+11: Getting Initialized Tensor data for tensor W of type 1 and length 6
+11: Getting Initialized Tensor data for tensor W of type 1 and length 18
+11: Getting Initialized Tensor data for tensor W of type 1 and length 18
+11: Getting Initialized Tensor data for tensor B of type 1 and length 2
+11: Getting Initialized Tensor data for tensor W of type 1 and length 18
+11: Getting Initialized Tensor data for tensor B of type 1 and length 2
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 18
+11: Getting Initialized Tensor data for tensor B of type 1 and length 2
+11: Getting Initialized Tensor data for tensor W of type 1 and length 18
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor W of type 1 and length 9
+11: Getting Initialized Tensor data for tensor axis of type 7 and length 1
+11: Printing initialized values for tensor: axis1 
+11: Constant tensor name: axis, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor axis of type 7 and length 1
+11: Printing initialized values for tensor: axis1 
+11: Constant tensor name: axis, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor b of type 1 and length 8
+11: Getting Initialized Tensor data for tensor k of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w of type 1 and length 4
+11: Getting Initialized Tensor data for tensor Shape of type 7 and length 4
+11: Printing initialized values for tensor: Shape3 2 1 4 
+11: Getting Initialized Tensor data for tensor Shape of type 7 and length 2
+11: Printing initialized values for tensor: Shape3 4 
+11: Getting Initialized Tensor data for tensor inputnetwork.0.weight of type 1 and length 464
+11: Getting Initialized Tensor data for tensor inputnetwork.0.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor inputnetwork.3.weight of type 1 and length 256
+11: Getting Initialized Tensor data for tensor inputnetwork.3.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor edge_inputnetwork.0.weight of type 1 and length 80
+11: Getting Initialized Tensor data for tensor edge_inputnetwork.0.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor edge_inputnetwork.3.weight of type 1 and length 256
+11: Getting Initialized Tensor data for tensor edge_inputnetwork.3.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor attention_direct.0.weight of type 1 and length 256
+11: Getting Initialized Tensor data for tensor attention_direct.0.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor attention_direct.3.weight of type 1 and length 16
+11: Getting Initialized Tensor data for tensor attention_direct.3.bias of type 1 and length 1
+11: Getting Initialized Tensor data for tensor attention_reverse.0.weight of type 1 and length 256
+11: Getting Initialized Tensor data for tensor attention_reverse.0.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor attention_reverse.3.weight of type 1 and length 16
+11: Getting Initialized Tensor data for tensor attention_reverse.3.bias of type 1 and length 1
+11: Getting Initialized Tensor data for tensor graphconvs.0.conv_0.weight of type 1 and length 1024
+11: Getting Initialized Tensor data for tensor graphconvs.0.conv_0.bias of type 1 and length 32
+11: Getting Initialized Tensor data for tensor graphconvs.0.convs.0.weight of type 1 and length 512
+11: Getting Initialized Tensor data for tensor graphconvs.0.convs.0.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor graphconvs.0.sc.weight of type 1 and length 256
+11: Getting Initialized Tensor data for tensor graphconvs.0.sc.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor graphconvs.1.conv_0.weight of type 1 and length 1024
+11: Getting Initialized Tensor data for tensor graphconvs.1.conv_0.bias of type 1 and length 32
+11: Getting Initialized Tensor data for tensor graphconvs.1.convs.0.weight of type 1 and length 512
+11: Getting Initialized Tensor data for tensor graphconvs.1.convs.0.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor graphconvs.1.sc.weight of type 1 and length 256
+11: Getting Initialized Tensor data for tensor graphconvs.1.sc.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor edgenetwork.0.weight of type 1 and length 848
+11: Getting Initialized Tensor data for tensor edgenetwork.0.bias of type 1 and length 16
+11: Getting Initialized Tensor data for tensor edgenetwork.3.weight of type 1 and length 16
+11: Getting Initialized Tensor data for tensor edgenetwork.3.bias of type 1 and length 1
+11: Getting Initialized Tensor data for tensor node_scaler of type 1 and length 29
+11: Getting Initialized Tensor data for tensor edge_scaler of type 1 and length 5
+11: Getting Initialized Tensor data for tensor val_0 of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zeros of type 6 and length 3370
+11: Getting Initialized Tensor data for tensor unbind_axis of type 7 and length 1
+11: Printing initialized values for tensor: unbind_axis1 
+11: Getting Initialized Tensor data for tensor val_22 of type 7 and length 1
+11: Printing initialized values for tensor: val_22-1 
+11: Getting Initialized Tensor data for tensor ones of type 1 and length 3370
+11: Getting Initialized Tensor data for tensor zeros_1 of type 1 and length 53920
+11: Getting Initialized Tensor data for tensor val_51 of type 7 and length 2
+11: Printing initialized values for tensor: val_511 1 
+11: Getting Initialized Tensor data for tensor val_53 of type 7 and length 2
+11: Printing initialized values for tensor: val_531 16 
+11: Getting Initialized Tensor data for tensor ones_1 of type 1 and length 3370
+11: Getting Initialized Tensor data for tensor zeros_2 of type 1 and length 53920
+11: Length of constant tensor convert_element_type_default added: 3370
+11: Generating GPU kernel for Split operator with input shape { 24126 , 2 } and output shapes : Loop running for output 0 with shape { 24126 , 1 } and split size 1
+11: Loop running for output 1 with shape { 24126 , 1 } and split size 1
+11: Finished generating GPU kernel for Split operator 
+11: //------ SPLIT_KERNEL_ALPAKA
+11:    struct SplitKernel_op_20_0 {
+11:       template<typename TAcc, typename T>
+11:       ALPAKA_FN_ACC void operator()(
+11:          TAcc const& acc,
+11:          T const* input,
+11:          T* output,
+11:          std::size_t const totalElements) const {
+11: 
+11:          auto const global_thread_idx = alpaka::getIdx<alpaka::Grid, alpaka::Threads>(acc)[0];
+11:          if (global_thread_idx >= totalElements) return;
+11:          auto const grid_thread_extent = alpaka::getWorkDiv<alpaka::Grid, alpaka::Threads>(acc)[0];
+11: 
+11:          for (std::size_t elem_idx = global_thread_idx; elem_idx < totalElements; elem_idx += grid_thread_extent) {
+11: 
+11:             std::size_t const out_0 = (elem_idx / 1u) % 24126u;
+11:             std::size_t const out_1 = (elem_idx / 1u) % 1u;
+11: 
+11:             std::size_t const input_idx =
+11:                out_0 * 2u +
+11:                (out_1 + 0u) * 1u;
+11: 
+11:             output[elem_idx] = input[input_idx];
+11:          }
+11:       }
+11:    };
+11: 
+11:    struct SplitKernel_op_20_1 {
+11:       template<typename TAcc, typename T>
+11:       ALPAKA_FN_ACC void operator()(
+11:          TAcc const& acc,
+11:          T const* input,
+11:          T* output,
+11:          std::size_t const totalElements) const {
+11: 
+11:          auto const global_thread_idx = alpaka::getIdx<alpaka::Grid, alpaka::Threads>(acc)[0];
+11:          if (global_thread_idx >= totalElements) return;
+11:          auto const grid_thread_extent = alpaka::getWorkDiv<alpaka::Grid, alpaka::Threads>(acc)[0];
+11: 
+11:          for (std::size_t elem_idx = global_thread_idx; elem_idx < totalElements; elem_idx += grid_thread_extent) {
+11: 
+11:             std::size_t const out_0 = (elem_idx / 1u) % 24126u;
+11:             std::size_t const out_1 = (elem_idx / 1u) % 1u;
+11: 
+11:             std::size_t const input_idx =
+11:                out_0 * 2u +
+11:                (out_1 + 1u) * 1u;
+11: 
+11:             output[elem_idx] = input[input_idx];
+11:          }
+11:       }
+11:    };
+11: 
+11: 
+11: Constant tensor name: unbind_axis, Constant tensor length: 1
+11: Constant tensor name: val_22, Constant tensor length: 1
+11: Constant tensor name: convert_element_type_default, Constant tensor length: 3370
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor W of type 1 and length 36
+11: Getting Initialized Tensor data for tensor R of type 1 and length 108
+11: Getting Initialized Tensor data for tensor W of type 1 and length 60
+11: Getting Initialized Tensor data for tensor R of type 1 and length 150
+11: Getting Initialized Tensor data for tensor W of type 1 and length 30
+11: Getting Initialized Tensor data for tensor R of type 1 and length 75
+11: Getting Initialized Tensor data for tensor W of type 1 and length 27
+11: Getting Initialized Tensor data for tensor R of type 1 and length 27
+11: Getting Initialized Tensor data for tensor B of type 1 and length 18
+11: Getting Initialized Tensor data for tensor W of type 1 and length 45
+11: Getting Initialized Tensor data for tensor R of type 1 and length 75
+11: Getting Initialized Tensor data for tensor B of type 1 and length 30
+11: Getting Initialized Tensor data for tensor I of type 7 and length 6
+11: Printing initialized values for tensor: I0 2 0 1 2 2 
+11: Constant tensor name: I, Constant tensor length: 6
+11: Getting Initialized Tensor data for tensor I of type 7 and length 3
+11: Printing initialized values for tensor: I0 1 3 
+11: Constant tensor name: I, Constant tensor length: 3
+11: Getting Initialized Tensor data for tensor I of type 7 and length 3
+11: Printing initialized values for tensor: I0 1 3 
+11: Constant tensor name: I, Constant tensor length: 3
+11: Getting Initialized Tensor data for tensor I of type 7 and length 2
+11: Printing initialized values for tensor: I1 2 
+11: Constant tensor name: I, Constant tensor length: 2
+11: Getting Initialized Tensor data for tensor I of type 7 and length 1
+11: Printing initialized values for tensor: I1 
+11: Constant tensor name: I, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor indices of type 7 and length 4
+11: Printing initialized values for tensor: indices0 1 1 2 
+11: Constant tensor name: indices, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor indices of type 7 and length 4
+11: Printing initialized values for tensor: indices0 0 1 1 
+11: Constant tensor name: indices, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor indices of type 7 and length 2
+11: Printing initialized values for tensor: indices1 0 
+11: Constant tensor name: indices, Constant tensor length: 2
+11: Getting Initialized Tensor data for tensor indices of type 7 and length 4
+11: Printing initialized values for tensor: indices0 1 1 0 
+11: Constant tensor name: indices, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor indices of type 7 and length 4
+11: Printing initialized values for tensor: indices0 1 1 0 
+11: Constant tensor name: indices, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor indices of type 7 and length 2
+11: Printing initialized values for tensor: indices1 0 
+11: Constant tensor name: indices, Constant tensor length: 2
+11: Getting Initialized Tensor data for tensor indices of type 7 and length 6
+11: Printing initialized values for tensor: indices-1 0 0 -1 -2 1 
+11: Constant tensor name: indices, Constant tensor length: 6
+11: Getting Initialized Tensor data for tensor I of type 7 and length 3
+11: Printing initialized values for tensor: I0 -9 -10 
+11: Constant tensor name: I, Constant tensor length: 3
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 4
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 4
+11: Getting Initialized Tensor data for tensor W of type 1 and length 56
+11: Getting Initialized Tensor data for tensor R of type 1 and length 196
+11: Getting Initialized Tensor data for tensor W of type 1 and length 48
+11: Getting Initialized Tensor data for tensor R of type 1 and length 72
+11: Getting Initialized Tensor data for tensor W of type 1 and length 24
+11: Getting Initialized Tensor data for tensor R of type 1 and length 36
+11: Getting Initialized Tensor data for tensor W of type 1 and length 48
+11: Getting Initialized Tensor data for tensor R of type 1 and length 64
+11: Getting Initialized Tensor data for tensor B of type 1 and length 32
+11: Getting Initialized Tensor data for tensor W of type 1 and length 48
+11: Getting Initialized Tensor data for tensor R of type 1 and length 36
+11: Getting Initialized Tensor data for tensor B of type 1 and length 24
+11: Getting Initialized Tensor data for tensor sequence_lens of type 1 and length 2
+11: Getting Initialized Tensor data for tensor initial_h of type 1 and length 6
+11: Getting Initialized Tensor data for tensor initial_c of type 1 and length 6
+11: Getting Initialized Tensor data for tensor P of type 1 and length 9
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 4
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 4
+11: bias + scale { 1 , 4 }  { 1 , 4 }
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 12
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 12
+11: bias + scale { 1 , 3 , 4 }  { 1 , 3 , 4 }
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 4
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 4
+11: bias + scale { 1 , 4 }  { 1 , 4 }
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 200
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 5
+11: bias + scale { 1 , 5 , 1 }  { 1 , 1 , 200 }
+11: Getting Initialized Tensor data for tensor Scale of type 1 and length 4
+11: Getting Initialized Tensor data for tensor B of type 1 and length 4
+11: bias + scale { 1 , 4 }  { 1 , 4 }
+11: Getting Initialized Tensor data for tensor Scale of type 1 and length 20
+11: Getting Initialized Tensor data for tensor B of type 1 and length 20
+11: bias + scale { 1 , 1 , 4 , 5 }  { 1 , 1 , 4 , 5 }
+11: Getting Initialized Tensor data for tensor 0.weight of type 1 and length 192
+11: Getting Initialized Tensor data for tensor 0.bias of type 1 and length 8
+11: Getting Initialized Tensor data for tensor 2.weight of type 1 and length 96
+11: Getting Initialized Tensor data for tensor 2.bias of type 1 and length 12
+11: Getting Initialized Tensor data for tensor 0.weight of type 1 and length 192
+11: Getting Initialized Tensor data for tensor 0.bias of type 1 and length 8
+11: Getting Initialized Tensor data for tensor 2.weight of type 1 and length 96
+11: Getting Initialized Tensor data for tensor 2.bias of type 1 and length 12
+11: Getting Initialized Tensor data for tensor 0.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 0.weight of type 1 and length 5000
+11: Getting Initialized Tensor data for tensor 10.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 10.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 12.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 12.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 14.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 14.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 16.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 16.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 18.bias of type 1 and length 10
+11: Getting Initialized Tensor data for tensor 18.weight of type 1 and length 500
+11: Getting Initialized Tensor data for tensor 2.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 2.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 4.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 4.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 6.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 6.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 8.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 8.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 0.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 0.weight of type 1 and length 5000
+11: Getting Initialized Tensor data for tensor 10.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 10.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 12.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 12.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 14.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 14.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 16.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 16.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 18.bias of type 1 and length 10
+11: Getting Initialized Tensor data for tensor 18.weight of type 1 and length 500
+11: Getting Initialized Tensor data for tensor 2.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 2.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 4.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 4.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 6.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 6.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 8.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 8.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 0.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 0.weight of type 1 and length 5000
+11: Getting Initialized Tensor data for tensor 10.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 10.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 12.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 12.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 14.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 14.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 16.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 16.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 18.bias of type 1 and length 10
+11: Getting Initialized Tensor data for tensor 18.weight of type 1 and length 500
+11: Getting Initialized Tensor data for tensor 2.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 2.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 4.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 4.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 6.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 6.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor 8.bias of type 1 and length 50
+11: Getting Initialized Tensor data for tensor 8.weight of type 1 and length 2500
+11: Getting Initialized Tensor data for tensor A of type 1 and length 16
+11: Getting Initialized Tensor data for tensor D_bias of type 1 and length 4
+11: Constant tensor name: pad_values, Constant tensor length: 6
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 4
+11: Getting Initialized Tensor data for tensor W of type 1 and length 8
+11: Getting Initialized Tensor data for tensor R of type 1 and length 16
+11: Getting Initialized Tensor data for tensor W of type 1 and length 16
+11: Getting Initialized Tensor data for tensor R of type 1 and length 32
+11: Getting Initialized Tensor data for tensor B of type 1 and length 16
+11: Getting Initialized Tensor data for tensor sequence_lens of type 1 and length 3
+11: Getting Initialized Tensor data for tensor initial_h of type 1 and length 24
+11: Getting Initialized Tensor data for tensor W of type 1 and length 16
+11: Getting Initialized Tensor data for tensor R of type 1 and length 32
+11: Getting Initialized Tensor data for tensor B of type 1 and length 16
+11: Getting Initialized Tensor data for tensor sequence_lens of type 1 and length 3
+11: Getting Initialized Tensor data for tensor initial_h of type 1 and length 24
+11: Getting Initialized Tensor data for tensor W of type 1 and length 15
+11: Getting Initialized Tensor data for tensor R of type 1 and length 25
+11: Getting Initialized Tensor data for tensor B of type 1 and length 10
+11: Getting Initialized Tensor data for tensor W of type 1 and length 15
+11: Getting Initialized Tensor data for tensor R of type 1 and length 25
+11: Getting Initialized Tensor data for tensor B of type 1 and length 10
+11: Getting Initialized Tensor data for tensor W of type 1 and length 30
+11: Getting Initialized Tensor data for tensor R of type 1 and length 36
+11: Getting Initialized Tensor data for tensor B of type 1 and length 12
+11: Getting Initialized Tensor data for tensor sequence_lens of type 1 and length 3
+11: Getting Initialized Tensor data for tensor W of type 1 and length 30
+11: Getting Initialized Tensor data for tensor R of type 1 and length 36
+11: Getting Initialized Tensor data for tensor B of type 1 and length 12
+11: Getting Initialized Tensor data for tensor sequence_lens of type 1 and length 3
+11: Getting Initialized Tensor data for tensor u of type 1 and length 8
+11: Constant tensor name: scale_values, Constant tensor length: 6
+11: Constant tensor name: out_shape, Constant tensor length: 3
+11: Getting Initialized Tensor data for tensor starts of type 7 and length 2
+11: Printing initialized values for tensor: starts0 0 
+11: Getting Initialized Tensor data for tensor ends of type 7 and length 2
+11: Printing initialized values for tensor: ends3 10 
+11: Getting Initialized Tensor data for tensor axes of type 7 and length 2
+11: Printing initialized values for tensor: axes0 1 
+11: Getting Initialized Tensor data for tensor steps of type 7 and length 2
+11: Printing initialized values for tensor: steps1 1 
+11: Constant tensor name: steps, Constant tensor length: 2
+11: Constant tensor name: axes, Constant tensor length: 2
+11: Constant tensor name: ends, Constant tensor length: 2
+11: Constant tensor name: starts, Constant tensor length: 2
+11: Getting Initialized Tensor data for tensor starts of type 7 and length 3
+11: Printing initialized values for tensor: starts0 0 3 
+11: Getting Initialized Tensor data for tensor ends of type 7 and length 3
+11: Printing initialized values for tensor: ends20 10 4 
+11: Constant tensor name: ends, Constant tensor length: 3
+11: Constant tensor name: starts, Constant tensor length: 3
+11: Getting Initialized Tensor data for tensor starts of type 7 and length 3
+11: Printing initialized values for tensor: starts0 0 3 
+11: Getting Initialized Tensor data for tensor ends of type 7 and length 3
+11: Printing initialized values for tensor: ends20 10 4 
+11: Getting Initialized Tensor data for tensor axes of type 7 and length 3
+11: Printing initialized values for tensor: axes0 1 2 
+11: Constant tensor name: axes, Constant tensor length: 3
+11: Constant tensor name: ends, Constant tensor length: 3
+11: Constant tensor name: starts, Constant tensor length: 3
+11: Getting Initialized Tensor data for tensor starts of type 7 and length 1
+11: Printing initialized values for tensor: starts0 
+11: Getting Initialized Tensor data for tensor ends of type 7 and length 1
+11: Printing initialized values for tensor: ends-1 
+11: Getting Initialized Tensor data for tensor axes of type 7 and length 1
+11: Printing initialized values for tensor: axes1 
+11: Getting Initialized Tensor data for tensor steps of type 7 and length 1
+11: Printing initialized values for tensor: steps1 
+11: Constant tensor name: steps, Constant tensor length: 1
+11: Constant tensor name: axes, Constant tensor length: 1
+11: Constant tensor name: ends, Constant tensor length: 1
+11: Constant tensor name: starts, Constant tensor length: 1
+11: Generating GPU kernel for Split operator with input shape { 2 , 2 , 3 } and output shapes : Loop running for output 0 with shape { 1 , 2 , 3 } and split size 1
+11: Loop running for output 1 with shape { 1 , 2 , 3 } and split size 1
+11: Finished generating GPU kernel for Split operator 
+11: //------ SPLIT_KERNEL_ALPAKA
+11:    struct SplitKernel_op_1_0 {
+11:       template<typename TAcc, typename T>
+11:       ALPAKA_FN_ACC void operator()(
+11:          TAcc const& acc,
+11:          T const* input,
+11:          T* output,
+11:          std::size_t const totalElements) const {
+11: 
+11:          auto const global_thread_idx = alpaka::getIdx<alpaka::Grid, alpaka::Threads>(acc)[0];
+11:          if (global_thread_idx >= totalElements) return;
+11:          auto const grid_thread_extent = alpaka::getWorkDiv<alpaka::Grid, alpaka::Threads>(acc)[0];
+11: 
+11:          for (std::size_t elem_idx = global_thread_idx; elem_idx < totalElements; elem_idx += grid_thread_extent) {
+11: 
+11:             std::size_t const out_0 = (elem_idx / 6u) % 1u;
+11:             std::size_t const out_1 = (elem_idx / 3u) % 2u;
+11:             std::size_t const out_2 = (elem_idx / 1u) % 3u;
+11: 
+11:             std::size_t const input_idx =
+11:                (out_0 + 0u) * 6u +
+11:                out_1 * 3u +
+11:                out_2 * 1u;
+11: 
+11:             output[elem_idx] = input[input_idx];
+11:          }
+11:       }
+11:    };
+11: 
+11:    struct SplitKernel_op_1_1 {
+11:       template<typename TAcc, typename T>
+11:       ALPAKA_FN_ACC void operator()(
+11:          TAcc const& acc,
+11:          T const* input,
+11:          T* output,
+11:          std::size_t const totalElements) const {
+11: 
+11:          auto const global_thread_idx = alpaka::getIdx<alpaka::Grid, alpaka::Threads>(acc)[0];
+11:          if (global_thread_idx >= totalElements) return;
+11:          auto const grid_thread_extent = alpaka::getWorkDiv<alpaka::Grid, alpaka::Threads>(acc)[0];
+11: 
+11:          for (std::size_t elem_idx = global_thread_idx; elem_idx < totalElements; elem_idx += grid_thread_extent) {
+11: 
+11:             std::size_t const out_0 = (elem_idx / 6u) % 1u;
+11:             std::size_t const out_1 = (elem_idx / 3u) % 2u;
+11:             std::size_t const out_2 = (elem_idx / 1u) % 3u;
+11: 
+11:             std::size_t const input_idx =
+11:                (out_0 + 1u) * 6u +
+11:                out_1 * 3u +
+11:                out_2 * 1u;
+11: 
+11:             output[elem_idx] = input[input_idx];
+11:          }
+11:       }
+11:    };
+11: 
+11: 
+11: Constant tensor name: split_values, Constant tensor length: 2
+11: Generating GPU kernel for Split operator with input shape { 2 , 2 , 3 } and output shapes : Loop running for output 0 with shape { 2 , 1 , 3 } and split size 1
+11: Loop running for output 1 with shape { 2 , 1 , 3 } and split size 1
+11: Finished generating GPU kernel for Split operator 
+11: //------ SPLIT_KERNEL_ALPAKA
+11:    struct SplitKernel_op_1_0 {
+11:       template<typename TAcc, typename T>
+11:       ALPAKA_FN_ACC void operator()(
+11:          TAcc const& acc,
+11:          T const* input,
+11:          T* output,
+11:          std::size_t const totalElements) const {
+11: 
+11:          auto const global_thread_idx = alpaka::getIdx<alpaka::Grid, alpaka::Threads>(acc)[0];
+11:          if (global_thread_idx >= totalElements) return;
+11:          auto const grid_thread_extent = alpaka::getWorkDiv<alpaka::Grid, alpaka::Threads>(acc)[0];
+11: 
+11:          for (std::size_t elem_idx = global_thread_idx; elem_idx < totalElements; elem_idx += grid_thread_extent) {
+11: 
+11:             std::size_t const out_0 = (elem_idx / 3u) % 2u;
+11:             std::size_t const out_1 = (elem_idx / 3u) % 1u;
+11:             std::size_t const out_2 = (elem_idx / 1u) % 3u;
+11: 
+11:             std::size_t const input_idx =
+11:                out_0 * 6u +
+11:                (out_1 + 0u) * 3u +
+11:                out_2 * 1u;
+11: 
+11:             output[elem_idx] = input[input_idx];
+11:          }
+11:       }
+11:    };
+11: 
+11:    struct SplitKernel_op_1_1 {
+11:       template<typename TAcc, typename T>
+11:       ALPAKA_FN_ACC void operator()(
+11:          TAcc const& acc,
+11:          T const* input,
+11:          T* output,
+11:          std::size_t const totalElements) const {
+11: 
+11:          auto const global_thread_idx = alpaka::getIdx<alpaka::Grid, alpaka::Threads>(acc)[0];
+11:          if (global_thread_idx >= totalElements) return;
+11:          auto const grid_thread_extent = alpaka::getWorkDiv<alpaka::Grid, alpaka::Threads>(acc)[0];
+11: 
+11:          for (std::size_t elem_idx = global_thread_idx; elem_idx < totalElements; elem_idx += grid_thread_extent) {
+11: 
+11:             std::size_t const out_0 = (elem_idx / 3u) % 2u;
+11:             std::size_t const out_1 = (elem_idx / 3u) % 1u;
+11:             std::size_t const out_2 = (elem_idx / 1u) % 3u;
+11: 
+11:             std::size_t const input_idx =
+11:                out_0 * 6u +
+11:                (out_1 + 1u) * 3u +
+11:                out_2 * 1u;
+11: 
+11:             output[elem_idx] = input[input_idx];
+11:          }
+11:       }
+11:    };
+11: 
+11: 
+11: Constant tensor name: split_values, Constant tensor length: 2
+11: Generating GPU kernel for Split operator with input shape { 2 , 2 , 3 } and output shapes : Loop running for output 0 with shape { 2 , 2 , 2 } and split size 2
+11: Loop running for output 1 with shape { 2 , 2 , 1 } and split size 1
+11: Finished generating GPU kernel for Split operator 
+11: //------ SPLIT_KERNEL_ALPAKA
+11:    struct SplitKernel_op_0_0 {
+11:       template<typename TAcc, typename T>
+11:       ALPAKA_FN_ACC void operator()(
+11:          TAcc const& acc,
+11:          T const* input,
+11:          T* output,
+11:          std::size_t const totalElements) const {
+11: 
+11:          auto const global_thread_idx = alpaka::getIdx<alpaka::Grid, alpaka::Threads>(acc)[0];
+11:          if (global_thread_idx >= totalElements) return;
+11:          auto const grid_thread_extent = alpaka::getWorkDiv<alpaka::Grid, alpaka::Threads>(acc)[0];
+11: 
+11:          for (std::size_t elem_idx = global_thread_idx; elem_idx < totalElements; elem_idx += grid_thread_extent) {
+11: 
+11:             std::size_t const out_0 = (elem_idx / 4u) % 2u;
+11:             std::size_t const out_1 = (elem_idx / 2u) % 2u;
+11:             std::size_t const out_2 = (elem_idx / 1u) % 2u;
+11: 
+11:             std::size_t const input_idx =
+11:                out_0 * 6u +
+11:                out_1 * 3u +
+11:                (out_2 + 0u) * 1u;
+11: 
+11:             output[elem_idx] = input[input_idx];
+11:          }
+11:       }
+11:    };
+11: 
+11:    struct SplitKernel_op_0_1 {
+11:       template<typename TAcc, typename T>
+11:       ALPAKA_FN_ACC void operator()(
+11:          TAcc const& acc,
+11:          T const* input,
+11:          T* output,
+11:          std::size_t const totalElements) const {
+11: 
+11:          auto const global_thread_idx = alpaka::getIdx<alpaka::Grid, alpaka::Threads>(acc)[0];
+11:          if (global_thread_idx >= totalElements) return;
+11:          auto const grid_thread_extent = alpaka::getWorkDiv<alpaka::Grid, alpaka::Threads>(acc)[0];
+11: 
+11:          for (std::size_t elem_idx = global_thread_idx; elem_idx < totalElements; elem_idx += grid_thread_extent) {
+11: 
+11:             std::size_t const out_0 = (elem_idx / 2u) % 2u;
+11:             std::size_t const out_1 = (elem_idx / 1u) % 2u;
+11:             std::size_t const out_2 = (elem_idx / 1u) % 1u;
+11: 
+11:             std::size_t const input_idx =
+11:                out_0 * 6u +
+11:                out_1 * 3u +
+11:                (out_2 + 2u) * 1u;
+11: 
+11:             output[elem_idx] = input[input_idx];
+11:          }
+11:       }
+11:    };
+11: 
+11: 
+11: Getting Initialized Tensor data for tensor repeats of type 7 and length 5
+11: Printing initialized values for tensor: repeats2 1 2 1 3 
+11: Constant tensor name: Constant_output_0, Constant tensor length: 1
+11: Constant tensor name: k_const, Constant tensor length: 1
+11: Constant tensor name: k_const, Constant tensor length: 1
+11: Constant tensor name: k_const, Constant tensor length: 1
+11: Constant tensor name: k_const, Constant tensor length: 1
+11: Constant tensor name: k_const, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w1 of type 16 and length 64
+11: Getting Initialized Tensor data for tensor w2 of type 16 and length 64
+11: Getting Initialized Tensor data for tensor b of type 16 and length 8
+11: Constant tensor name: y_sofie_fp32_qdense_fused_bias, Constant tensor length: 8
+11: Constant tensor name: w2_codes_nk, Constant tensor length: 64
+11: Constant tensor name: h_sofie_fp32_qdense_fused_bias, Constant tensor length: 8
+11: Constant tensor name: w1_codes_nk, Constant tensor length: 64
+11: Getting Initialized Tensor data for tensor wb of type 16 and length 288
+11: Getting Initialized Tensor data for tensor bb of type 16 and length 8
+11: Constant tensor name: conv_sofie_fp32_qconv_bias, Constant tensor length: 8
+11: Constant tensor name: conv_sofie_fp32_qconv_matrix, Constant tensor length: 320
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor wb of type 16 and length 36
+11: Getting Initialized Tensor data for tensor bb of type 16 and length 4
+11: Constant tensor name: conv_sofie_fp32_qconv_bias, Constant tensor length: 4
+11: Constant tensor name: wb_codes, Constant tensor length: 36
+11: Getting Initialized Tensor data for tensor tb of type 16 and length 24
+11: Constant tensor name: tb_codes, Constant tensor length: 24
+11: Getting Initialized Tensor data for tensor w of type 16 and length 384
+11: Getting Initialized Tensor data for tensor b of type 16 and length 24
+11: Constant tensor name: y_sofie_fp32_qdense_fused_bias, Constant tensor length: 24
+11: Constant tensor name: w_codes, Constant tensor length: 384
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w of type 16 and length 384
+11: Getting Initialized Tensor data for tensor b of type 16 and length 24
+11: Constant tensor name: y_sofie_fp32_qdense_bias, Constant tensor length: 24
+11: Constant tensor name: w_codes, Constant tensor length: 384
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor gb of type 16 and length 32
+11: Getting Initialized Tensor data for tensor bb of type 16 and length 32
+11: bias + scale { 1 , 32 }  { 1 , 32 }
+11: Constant tensor name: gb, Constant tensor length: 32
+11: Constant tensor name: bb, Constant tensor length: 32
+11: Getting Initialized Tensor data for tensor w of type 16 and length 256
+11: Getting Initialized Tensor data for tensor b of type 16 and length 16
+11: Constant tensor name: s_sofie_fp32_qdense_bias, Constant tensor length: 16
+11: Constant tensor name: w_codes_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor wh of type 10 and length 256
+11: Getting Initialized Tensor data for tensor wb of type 16 and length 256
+11: Constant tensor name: wb_codes_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: wh_codes_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor shape of type 7 and length 2
+11: Printing initialized values for tensor: shape4 64 
+11: Getting Initialized Tensor data for tensor w of type 16 and length 16
+11: Constant tensor name: w_codes_nk, Constant tensor length: 16
+11: Constant tensor name: shape, Constant tensor length: 2
+11: Getting Initialized Tensor data for tensor cb of type 16 and length 16
+11: Constant tensor name: cb_codes, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor cb of type 16 and length 16
+11: Constant tensor name: cb_codes, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor w16 of type 10 and length 288
+11: Getting Initialized Tensor data for tensor b16 of type 10 and length 8
+11: Constant tensor name: conv_sofie_fp32_qconv_matrix, Constant tensor length: 320
+11: insider allocate on stack and length
+11: Constant tensor name: conv_sofie_fp32_qconv_bias, Constant tensor length: 8
+11: Getting Initialized Tensor data for tensor w16 of type 10 and length 36
+11: Getting Initialized Tensor data for tensor b16 of type 10 and length 4
+11: Constant tensor name: conv_sofie_fp32_qconv_bias, Constant tensor length: 4
+11: Constant tensor name: w16_codes, Constant tensor length: 36
+11: Getting Initialized Tensor data for tensor t16 of type 10 and length 24
+11: Constant tensor name: t16_codes, Constant tensor length: 24
+11: Getting Initialized Tensor data for tensor sqrt2 of type 10 and length 1
+11: Getting Initialized Tensor data for tensor one of type 10 and length 1
+11: Getting Initialized Tensor data for tensor half of type 10 and length 1
+11: Constant tensor name: sqrt2_codes, Constant tensor length: 1
+11: Constant tensor name: one_codes, Constant tensor length: 1
+11: Constant tensor name: half_codes, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w16 of type 10 and length 384
+11: Getting Initialized Tensor data for tensor b16 of type 10 and length 24
+11: Constant tensor name: y_sofie_fp32_qdense_fused_bias, Constant tensor length: 24
+11: Constant tensor name: w16_codes, Constant tensor length: 384
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w1 of type 10 and length 512
+11: Getting Initialized Tensor data for tensor b1 of type 10 and length 32
+11: Getting Initialized Tensor data for tensor w2 of type 10 and length 256
+11: Getting Initialized Tensor data for tensor b2 of type 10 and length 8
+11: Constant tensor name: y_sofie_fp32_qdense_fused_bias, Constant tensor length: 8
+11: Constant tensor name: w2_codes_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: h_sofie_fp32_qdense_fused_bias, Constant tensor length: 32
+11: Constant tensor name: w1_codes_nk, Constant tensor length: 512
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor g16 of type 10 and length 32
+11: Getting Initialized Tensor data for tensor b16 of type 10 and length 32
+11: bias + scale { 1 , 32 }  { 1 , 32 }
+11: Constant tensor name: g16, Constant tensor length: 32
+11: Constant tensor name: b16, Constant tensor length: 32
+11: Getting Initialized Tensor data for tensor w16 of type 10 and length 256
+11: Getting Initialized Tensor data for tensor b16 of type 10 and length 16
+11: Constant tensor name: w16_codes_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: s_sofie_fp32_qdense_bias, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor shape of type 7 and length 2
+11: Printing initialized values for tensor: shape4 64 
+11: Getting Initialized Tensor data for tensor w16 of type 10 and length 16
+11: Constant tensor name: w16_codes_nk, Constant tensor length: 16
+11: Constant tensor name: shape, Constant tensor length: 2
+11: Getting Initialized Tensor data for tensor c16 of type 10 and length 16
+11: Constant tensor name: c16_codes, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor c16 of type 10 and length 16
+11: Constant tensor name: c16_codes, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor c16 of type 10 and length 16
+11: Constant tensor name: c16_codes, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor c16 of type 10 and length 16
+11: Constant tensor name: c16_codes, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor axes of type 7 and length 1
+11: Printing initialized values for tensor: axes1 
+11: Constant tensor name: axes, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w1 of type 10 and length 256
+11: Getting Initialized Tensor data for tensor w2 of type 10 and length 256
+11: Getting Initialized Tensor data for tensor w3 of type 10 and length 256
+11: Getting Initialized Tensor data for tensor b3 of type 10 and length 16
+11: Constant tensor name: bm_qdense_fused_bias, Constant tensor length: 16
+11: Constant tensor name: g_qdense_fused_bias, Constant tensor length: 16
+11: Constant tensor name: w2_codes_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: w1_codes_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: w3_codes, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: scores_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: scores_qdense_sx, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w_e4m3 of type 17 and length 96
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 8
+11: Constant tensor name: y_qconv_sw, Constant tensor length: 1
+11: Constant tensor name: y_qconv_sx, Constant tensor length: 1
+11: Constant tensor name: y_qconv_matrix, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: y_qconv_bias, Constant tensor length: 8
+11: Getting Initialized Tensor data for tensor w_e4m3 of type 17 and length 12
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 4
+11: Constant tensor name: w_e4m3_codes, Constant tensor length: 12
+11: Constant tensor name: y_qconv_bias, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor table_e4m3 of type 17 and length 24
+11: Constant tensor name: table_e4m3_codes, Constant tensor length: 24
+11: Getting Initialized Tensor data for tensor w_e4m3 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 16
+11: Constant tensor name: y_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: y_qdense_bias, Constant tensor length: 16
+11: Constant tensor name: w_e4m3_codes_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor b_e4m3 of type 17 and length 16
+11: Constant tensor name: b_e4m3_codes, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor s_e4m3 of type 17 and length 16
+11: Constant tensor name: s_e4m3_codes, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor w1_fp8 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor w2_fp8 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor unit_scale of type 1 and length 1
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: mm1_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: w1_fp8_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: w2_fp8_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: mm1_qdense_sd, Constant tensor length: 1
+11: Constant tensor name: mm1_qdense_sw, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor clip_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor clip_hi of type 1 and length 1
+11: Constant tensor name: mm_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: mm_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: w_fp8_nk, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w1_fp8 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor w2_fp8 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor x_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor unit_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor y_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 16
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: h_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: h_qdense_fused_bias, Constant tensor length: 16
+11: Constant tensor name: w1_fp8, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: w2_fp8_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: h_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: h_qdense_sd, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w1_fp8 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor w2_fp8 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor x_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor unit_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor y_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 16
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: h_qdense_bias, Constant tensor length: 16
+11: Constant tensor name: h_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: w1_fp8, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: w2_fp8_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: h_qdense_sw, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w1_fp8 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor w2_fp8 of type 17 and length 256
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor x_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor unit_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor y_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 16
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: h_qdense_bias, Constant tensor length: 16
+11: Constant tensor name: h_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: w1_fp8, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: w2_fp8_nk, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: h_qdense_sw, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 8
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: w_fp8_nk, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: Y_qdense_bias, Constant tensor length: 8
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 8
+11: Constant tensor name: gemm_qdense_bias, Constant tensor length: 8
+11: Constant tensor name: gemm_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: gemm_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: w_fp8, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 8
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: Y_qdense_bias, Constant tensor length: 8
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: w_fp8, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Constant tensor name: mm_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: mm_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: w_fp8_nk, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Constant tensor name: mm_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: mm_qdense_sw, Constant tensor length: 1
+11: Constant tensor name: w_fp8_nk, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 8
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: w_fp8_nk, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: Y_qdense_bias, Constant tensor length: 8
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 8
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: w_fp8_nk, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: Y_qdense_bias, Constant tensor length: 8
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor w_fp8 of type 17 and length 128
+11: Getting Initialized Tensor data for tensor fp8_zp of type 17 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 8
+11: Constant tensor name: Y_qdense_sx, Constant tensor length: 1
+11: Constant tensor name: w_fp8_nk, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: Y_qdense_bias, Constant tensor length: 8
+11: Constant tensor name: Y_qdense_sw, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor weight of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Getting Initialized Tensor data for tensor zp_one of type 3 and length 1
+11: Constant tensor name: conv_qconv_colsum, Constant tensor length: 64
+11: Constant tensor name: conv_qconv_matrix, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor b_q of type 3 and length 16
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zp_two of type 3 and length 1
+11: Constant tensor name: b_q, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor wq_q of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor wk_q of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor w_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor act_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor act_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor score_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor score_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor bias_q of type 1 and length 128
+11: Getting Initialized Tensor data for tensor bias_k of type 1 and length 128
+11: Getting Initialized Tensor data for tensor act_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor act_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor score_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor score_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 3
+11: Printing initialized values for tensor: shape_in8 64 128 
+11: Getting Initialized Tensor data for tensor shape_2d of type 7 and length 2
+11: Printing initialized values for tensor: shape_2d512 128 
+11: Getting Initialized Tensor data for tensor shape_3d of type 7 and length 3
+11: Printing initialized values for tensor: shape_3d8 64 128 
+11: Getting Initialized Tensor data for tensor shape_heads of type 7 and length 4
+11: Printing initialized values for tensor: shape_heads8 64 4 32 
+11: Constant tensor name: q_gemm_qdense_bias, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: k_gemm_qdense_bias, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: shape_2d, Constant tensor length: 2
+11: Constant tensor name: shape_in, Constant tensor length: 3
+11: Constant tensor name: shape_heads, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor wq_q of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor wk_q of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor w_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor act_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor act_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor score_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor score_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor bias_q of type 1 and length 128
+11: Getting Initialized Tensor data for tensor bias_k of type 1 and length 128
+11: Getting Initialized Tensor data for tensor act_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor act_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor score_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor score_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 3
+11: Printing initialized values for tensor: shape_in8 64 128 
+11: Getting Initialized Tensor data for tensor shape_2d of type 7 and length 2
+11: Printing initialized values for tensor: shape_2d512 128 
+11: Getting Initialized Tensor data for tensor shape_3d of type 7 and length 3
+11: Printing initialized values for tensor: shape_3d8 64 128 
+11: Getting Initialized Tensor data for tensor shape_heads of type 7 and length 4
+11: Printing initialized values for tensor: shape_heads8 64 4 32 
+11: Constant tensor name: q_gemm_qdense_bias, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: k_gemm_qdense_bias, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: shape_2d, Constant tensor length: 2
+11: Constant tensor name: shape_in, Constant tensor length: 3
+11: Constant tensor name: shape_heads, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor a_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor a_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor b_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor b_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor out_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor out_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor alpha of type 1 and length 1
+11: Getting Initialized Tensor data for tensor oclip_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor oclip_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 4
+11: Printing initialized values for tensor: shape_in32 8 32 16 
+11: Constant tensor name: shape_in, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor a_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor a_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor b_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor b_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor out_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor out_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor alpha of type 1 and length 1
+11: Getting Initialized Tensor data for tensor oclip_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor oclip_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 4
+11: Printing initialized values for tensor: shape_in32 8 32 16 
+11: Constant tensor name: shape_in, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor a_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor a_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor b_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor b_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor out_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor out_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor oclip_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor oclip_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 4
+11: Printing initialized values for tensor: shape_in32 8 32 16 
+11: Getting Initialized Tensor data for tensor shape_out of type 7 and length 3
+11: Printing initialized values for tensor: shape_out32 32 256 
+11: Constant tensor name: shape_out, Constant tensor length: 3
+11: Constant tensor name: shape_in, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor w_q of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor w_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor a_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor a_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor out_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor out_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 128
+11: Getting Initialized Tensor data for tensor oclip_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor oclip_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 3
+11: Printing initialized values for tensor: shape_in32 32 128 
+11: Getting Initialized Tensor data for tensor shape_2d of type 7 and length 2
+11: Printing initialized values for tensor: shape_2d1024 128 
+11: Getting Initialized Tensor data for tensor shape_3d of type 7 and length 3
+11: Printing initialized values for tensor: shape_3d32 32 128 
+11: Constant tensor name: g_qdense_bias, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: shape_in, Constant tensor length: 3
+11: Constant tensor name: shape_2d, Constant tensor length: 2
+11: Getting Initialized Tensor data for tensor x_act_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor x_act_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor y_act_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor y_act_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor residual_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor residual_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor residual_second_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor residual_second_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor chained_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor chained_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor norm_in_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor norm_in_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight of type 3 and length 192
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Constant tensor name: weight, Constant tensor length: 192
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor table_i8 of type 3 and length 24
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Constant tensor name: table_i8, Constant tensor length: 24
+11: Getting Initialized Tensor data for tensor table_i8 of type 3 and length 24
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 6
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 6
+11: Constant tensor name: table_i8_channel_scales, Constant tensor length: 6
+11: Constant tensor name: table_i8, Constant tensor length: 24
+11: Getting Initialized Tensor data for tensor w1_q of type 3 and length 32768
+11: Getting Initialized Tensor data for tensor w2_q of type 3 and length 32768
+11: Getting Initialized Tensor data for tensor w_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor in_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor in_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor hidden_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor hidden_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor act_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor act_zp_u8 of type 2 and length 1
+11: Getting Initialized Tensor data for tensor fc2in_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor fc2in_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor out_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor out_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor bias1 of type 1 and length 256
+11: Getting Initialized Tensor data for tensor bias2 of type 1 and length 128
+11: Getting Initialized Tensor data for tensor h_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor h_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor a_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor a_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor f_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor f_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor o_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor o_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 3
+11: Printing initialized values for tensor: shape_in8 64 128 
+11: Getting Initialized Tensor data for tensor shape_2d of type 7 and length 2
+11: Printing initialized values for tensor: shape_2d512 128 
+11: Getting Initialized Tensor data for tensor shape_h3d of type 7 and length 3
+11: Printing initialized values for tensor: shape_h3d8 64 256 
+11: Getting Initialized Tensor data for tensor shape_h2d of type 7 and length 2
+11: Printing initialized values for tensor: shape_h2d512 256 
+11: Getting Initialized Tensor data for tensor shape_o3d of type 7 and length 3
+11: Printing initialized values for tensor: shape_o3d8 64 128 
+11: Constant tensor name: o_gemm_qdense_bias, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: shape_2d, Constant tensor length: 2
+11: Constant tensor name: h_gemm_qdense_bias, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: shape_in, Constant tensor length: 3
+11: Constant tensor name: shape_h2d, Constant tensor length: 2
+11: Getting Initialized Tensor data for tensor weight of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_int8 of type 3 and length 1
+11: Constant tensor name: conv_qconv_matrix, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor weight_scales of type 1 and length 64
+11: Getting Initialized Tensor data for tensor zero_vec of type 3 and length 64
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Constant tensor name: conv_qconv_matrix, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Constant tensor name: conv_qconv_scales, Constant tensor length: 64
+11: Getting Initialized Tensor data for tensor weight of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor mid_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Constant tensor name: conv_qconv_matrix, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight of type 3 and length 90
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_int8 of type 3 and length 1
+11: Constant tensor name: conv_qconv_matrix, Constant tensor length: 96
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 3 and length 1
+11: Constant tensor name: weight_q, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Getting Initialized Tensor data for tensor zp_three of type 3 and length 1
+11: Constant tensor name: gemm_qdense_fused_bias, Constant tensor length: 64
+11: Constant tensor name: weight_q, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 64
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 3 and length 64
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 3 and length 1
+11: Constant tensor name: gemm_output_qdense_fused_alpha, Constant tensor length: 64
+11: Constant tensor name: weight_q, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 540
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 3 and length 1
+11: Constant tensor name: weight_q, Constant tensor length: 540
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor W0_i8 of type 3 and length 65536
+11: Getting Initialized Tensor data for tensor b0_i8 of type 3 and length 256
+11: Getting Initialized Tensor data for tensor W1_i8 of type 3 and length 65536
+11: Getting Initialized Tensor data for tensor b1_i8 of type 3 and length 256
+11: Constant tensor name: g1_qdense_bias, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: g0_qdense_fused_bias, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 3 and length 1
+11: Constant tensor name: weight_q_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w1_q of type 3 and length 65536
+11: Getting Initialized Tensor data for tensor w2_q of type 3 and length 65536
+11: Getting Initialized Tensor data for tensor s_in of type 1 and length 1
+11: Getting Initialized Tensor data for tensor s_w of type 1 and length 1
+11: Getting Initialized Tensor data for tensor s_mid of type 1 and length 1
+11: Getting Initialized Tensor data for tensor s_act of type 1 and length 1
+11: Getting Initialized Tensor data for tensor s_out of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Getting Initialized Tensor data for tensor zp_three of type 3 and length 1
+11: Constant tensor name: weight_q_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Constant tensor name: mm_qdense_fused_bias, Constant tensor length: 64
+11: Getting Initialized Tensor data for tensor activation_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor activation_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_0 of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor weight_1 of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor weight_2 of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor weight_3 of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor mid_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor mid_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Constant tensor name: weight_q_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor mid_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor mid_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Constant tensor name: weight_q_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 64
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 3 and length 64
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 3 and length 1
+11: Constant tensor name: matmul_output_qdense_fused_alpha, Constant tensor length: 64
+11: Constant tensor name: weight_q_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 3 and length 1
+11: Constant tensor name: weight_q_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor bias_fp of type 1 and length 64
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 3 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 3 and length 1
+11: Constant tensor name: biased_output_qdense_fused_bias, Constant tensor length: 64
+11: Constant tensor name: weight_q_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_q of type 3 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_i8 of type 3 and length 1
+11: Constant tensor name: weight_q_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor w_q of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor w_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor in_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor in_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor out_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor out_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 128
+11: Getting Initialized Tensor data for tensor oclip_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor oclip_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 3
+11: Printing initialized values for tensor: shape_in8 32 128 
+11: Getting Initialized Tensor data for tensor shape_2d of type 7 and length 2
+11: Printing initialized values for tensor: shape_2d256 128 
+11: Getting Initialized Tensor data for tensor shape_3d of type 7 and length 3
+11: Printing initialized values for tensor: shape_3d8 32 128 
+11: Constant tensor name: g_qdense_bias, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: shape_2d, Constant tensor length: 2
+11: Constant tensor name: shape_in, Constant tensor length: 3
+11: Getting Initialized Tensor data for tensor w_q of type 3 and length 16384
+11: Getting Initialized Tensor data for tensor w_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor in_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor in_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor out_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor out_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 128
+11: Getting Initialized Tensor data for tensor oclip_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor oclip_hi of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_in of type 7 and length 3
+11: Printing initialized values for tensor: shape_in8 32 128 
+11: Getting Initialized Tensor data for tensor shape_2d of type 7 and length 2
+11: Printing initialized values for tensor: shape_2d256 128 
+11: Getting Initialized Tensor data for tensor shape_3d of type 7 and length 3
+11: Printing initialized values for tensor: shape_3d8 32 128 
+11: Getting Initialized Tensor data for tensor res_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor res_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor rclip_lo of type 1 and length 1
+11: Getting Initialized Tensor data for tensor rclip_hi of type 1 and length 1
+11: Constant tensor name: g_qdense_bias, Constant tensor length: 128
+11: insider allocate on stack and length
+11: Constant tensor name: shape_2d, Constant tensor length: 2
+11: Constant tensor name: shape_in, Constant tensor length: 3
+11: Getting Initialized Tensor data for tensor w1_q of type 3 and length 1024
+11: Getting Initialized Tensor data for tensor w2_q of type 3 and length 1024
+11: Getting Initialized Tensor data for tensor w_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor b1 of type 1 and length 32
+11: Getting Initialized Tensor data for tensor in_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor in_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor r_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor r_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor mid_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor mid_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor out_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor out_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor z_s of type 1 and length 1
+11: Getting Initialized Tensor data for tensor z_zp of type 3 and length 1
+11: Constant tensor name: g_qdense_bias, Constant tensor length: 32
+11: Constant tensor name: a_qdense_fused_bias, Constant tensor length: 32
+11: Constant tensor name: w2_q_nk, Constant tensor length: 1024
+11: insider allocate on stack and length
+11: Constant tensor name: w1_q, Constant tensor length: 1024
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor i8_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w1 of type 1 and length 16
+11: Getting Initialized Tensor data for tensor w2 of type 1 and length 16
+11: Getting Initialized Tensor data for tensor b of type 1 and length 16
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero of type 3 and length 1
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero of type 3 and length 1
+11: Getting Initialized Tensor data for tensor w_i8 of type 3 and length 16
+11: Getting Initialized Tensor data for tensor i8_zp of type 3 and length 1
+11: Getting Initialized Tensor data for tensor a_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor w_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor shape_rc of type 7 and length 2
+11: Printing initialized values for tensor: shape_rc4 64 
+11: Getting Initialized Tensor data for tensor bias of type 1 and length 4
+11: Constant tensor name: w_i8_nk, Constant tensor length: 16
+11: Constant tensor name: shape_rc, Constant tensor length: 2
+11: Constant tensor name: Y_qdense_bias, Constant tensor length: 4
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero of type 3 and length 1
+11: Getting Initialized Tensor data for tensor axes of type 7 and length 1
+11: Printing initialized values for tensor: axes1 
+11: Constant tensor name: axes, Constant tensor length: 1
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero of type 3 and length 1
+11: Getting Initialized Tensor data for tensor w_q of type 3 and length 16
+11: Constant tensor name: w_q, Constant tensor length: 16
+11: Getting Initialized Tensor data for tensor weight of type 1 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zero_float of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bit_width of type 1 and length 1
+11: Constant tensor name: conv_qconv_matrix, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_fp of type 1 and length 2048
+11: Getting Initialized Tensor data for tensor bias_fp of type 1 and length 32
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 32
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 1 and length 32
+11: Getting Initialized Tensor data for tensor weight_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias_scale of type 1 and length 32
+11: Getting Initialized Tensor data for tensor bias_zero_point of type 1 and length 32
+11: Getting Initialized Tensor data for tensor bias_bit_width of type 1 and length 1
+11: Constant tensor name: gemm_output_qdense_bias, Constant tensor length: 32
+11: Constant tensor name: gemm_output_qdense_scales, Constant tensor length: 32
+11: Constant tensor name: weight_quantized_codes, Constant tensor length: 2048
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_fp of type 1 and length 2048
+11: Getting Initialized Tensor data for tensor bias_fp of type 1 and length 32
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 32
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 1 and length 32
+11: Getting Initialized Tensor data for tensor weight_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bias_scale of type 1 and length 32
+11: Getting Initialized Tensor data for tensor bias_zero_point of type 1 and length 32
+11: Getting Initialized Tensor data for tensor bias_bit_width of type 1 and length 1
+11: Constant tensor name: gemm_output_qdense_bias, Constant tensor length: 32
+11: Constant tensor name: gemm_output_qdense_scales, Constant tensor length: 32
+11: Constant tensor name: weight_quantized_codes, Constant tensor length: 2048
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_fp of type 1 and length 4096
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_bit_width of type 1 and length 1
+11: Constant tensor name: weight_quantized_codes, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor zp of type 1 and length 1
+11: Getting Initialized Tensor data for tensor bits of type 1 and length 1
+11: Getting Initialized Tensor data for tensor W0 of type 1 and length 65536
+11: Getting Initialized Tensor data for tensor b0 of type 1 and length 256
+11: Getting Initialized Tensor data for tensor W1 of type 1 and length 65536
+11: Getting Initialized Tensor data for tensor b1 of type 1 and length 256
+11: Constant tensor name: g0_qdense_fused_bias, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Constant tensor name: g1_qdense_bias, Constant tensor length: 256
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_fp of type 1 and length 2048
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 32
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 1 and length 32
+11: Getting Initialized Tensor data for tensor weight_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_bit_width of type 1 and length 1
+11: Constant tensor name: matmul_output_qdense_scales, Constant tensor length: 32
+11: Constant tensor name: weight_quantized_codes_nk, Constant tensor length: 2048
+11: insider allocate on stack and length
+11: Getting Initialized Tensor data for tensor weight_fp of type 1 and length 4096
+11: Getting Initialized Tensor data for tensor bias_fp of type 1 and length 64
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_bit_width of type 1 and length 1
+11: Constant tensor name: weight_quantized_codes_nk, Constant tensor length: 4096
+11: insider allocate on stack and length
+11: Constant tensor name: matmul_bias_output_qdense_bias, Constant tensor length: 64
+11: Getting Initialized Tensor data for tensor weight_fp of type 1 and length 5120
+11: Getting Initialized Tensor data for tensor input_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor input_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor weight_scale of type 1 and length 80
+11: Getting Initialized Tensor data for tensor weight_zero_point of type 1 and length 80
+11: Getting Initialized Tensor data for tensor weight_bit_width of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_scale of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_zero_point of type 1 and length 1
+11: Getting Initialized Tensor data for tensor output_bit_width of type 1 and length 1
+11: Constant tensor name: matmul_output_qdense_scales, Constant tensor length: 80
+11: [SUMMARY for generation from ONNX with ALPAKA] Completed with 0 failures
+2/4 Test #11: SofieCompileModels_ONNX_Alpaka ...............   Passed    2.37 sec
+test 12
+    Start 12: TestQuantizationFromONNXForAlpakaCpu-build
+
+12: Test command: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake "--build" "/tmp/swarm-sofie-fusion/build-experimental" "--target" "TestQuantizationFromONNXForAlpakaCpu"
+12: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+12: Test timeout computed to be: 10000000
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 26%] Built target SOFIE_core
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 78%] Built target SOFIE_quantization
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 81%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationLinear.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 84%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationBatchedMatMul.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 86%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationGraphRewrites.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 86%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationElementwiseGather.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 89%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationFP8.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 92%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationFP16.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 92%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationBF16.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 94%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationPool.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [ 97%] Building CXX object test/CMakeFiles/TestQuantizationFromONNXForAlpakaCpu.dir/alpaka/quantization/TestQuantizationReduce.cxx.o
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [100%] Linking CXX executable TestQuantizationFromONNXForAlpakaCpu
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+12: [100%] Built target TestQuantizationFromONNXForAlpakaCpu
+12: /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake: /home/debian/miniforge3/envs/sofie/lib/libcurl.so.4: no version information available (required by /mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/bin/cmake)
+3/4 Test #12: TestQuantizationFromONNXForAlpakaCpu-build ...   Passed  188.55 sec
+test 13
+    Start 13: TestQuantizationFromONNXForAlpakaCpu
+
+13: Test command: /tmp/swarm-sofie-fusion/build-experimental/test/TestQuantizationFromONNXForAlpakaCpu
+13: Working Directory: /tmp/swarm-sofie-fusion/build-experimental/test
+13: Test timeout computed to be: 10000000
+13: Running main() from /home/conda/feedstock_root/build_artifacts/bld/rattler-build_gtest_1786002682/work/googletest/src/gtest_main.cc
+13: [==========] Running 66 tests from 2 test suites.
+13: [----------] Global test environment set-up.
+13: [----------] 63 tests from QuantizationAlpakaTest
+13: [ RUN      ] QuantizationAlpakaTest.BF16CastRoundTrip
+13: [       OK ] QuantizationAlpakaTest.BF16CastRoundTrip (3 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16GemmDirectAndScaled
+13: [       OK ] QuantizationAlpakaTest.BF16GemmDirectAndScaled (23 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16MatMulBiasRelu
+13: [       OK ] QuantizationAlpakaTest.BF16MatMulBiasRelu (3 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16BatchedMatMul
+13: [       OK ] QuantizationAlpakaTest.BF16BatchedMatMul (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16ConvAndDepthwiseConv
+13: [       OK ] QuantizationAlpakaTest.BF16ConvAndDepthwiseConv (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16ElementwiseAndGather
+13: [       OK ] QuantizationAlpakaTest.BF16ElementwiseAndGather (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16Movement
+13: [       OK ] QuantizationAlpakaTest.BF16Movement (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16NormalizationsWithinOneUlp
+13: [       OK ] QuantizationAlpakaTest.BF16NormalizationsWithinOneUlp (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16NativeChainRoundsIntermediateResults
+13: [       OK ] QuantizationAlpakaTest.BF16NativeChainRoundsIntermediateResults (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16MixedFormatsExecutesBothRegions
+13: [       OK ] QuantizationAlpakaTest.BF16MixedFormatsExecutesBothRegions (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.BF16DeviceCodecMatchesIndependentReference
+13: [       OK ] QuantizationAlpakaTest.BF16DeviceCodecMatchesIndependentReference (39 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqAttentionChainMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqAttentionChainMatchesExactReference (35 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqAttentionSoftmaxMatchesReference
+13: [       OK ] QuantizationAlpakaTest.QdqAttentionSoftmaxMatchesReference (33 ms)
+13: [ RUN      ] QuantizationAlpakaTest.AsymmetricElementwiseAddMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.AsymmetricElementwiseAddMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.SymmetricElementwiseMulMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.SymmetricElementwiseMulMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.Int8GatherTableMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.Int8GatherTableMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16CastRoundTripMatchesIeee
+13: [       OK ] QuantizationAlpakaTest.FP16CastRoundTripMatchesIeee (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16MatMulAddRoundsOnce
+13: [       OK ] QuantizationAlpakaTest.FP16MatMulAddRoundsOnce (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16GemmBiasMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.FP16GemmBiasMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16BatchedMatMulMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.FP16BatchedMatMulMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16ConvMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.FP16ConvMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16ElementwiseAndGatherMatchExactReference
+13: [       OK ] QuantizationAlpakaTest.FP16ElementwiseAndGatherMatchExactReference (1 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16MovementCarrierMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.FP16MovementCarrierMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16NormalizationsWithinOneUlp
+13: [       OK ] QuantizationAlpakaTest.FP16NormalizationsWithinOneUlp (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16HalfModelTakesAndReturnsFp16
+13: [       OK ] QuantizationAlpakaTest.FP16HalfModelTakesAndReturnsFp16 (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16ResidualAddFoldsIntoTheGemm
+13: [       OK ] QuantizationAlpakaTest.FP16ResidualAddFoldsIntoTheGemm (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16GeluWithinOneUlp
+13: fp16 Gelu: 512 of 512 outputs match the reference exactly
+13: [       OK ] QuantizationAlpakaTest.FP16GeluWithinOneUlp (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16DeviceCodecMatchesHostCodec
+13: [       OK ] QuantizationAlpakaTest.FP16DeviceCodecMatchesHostCodec (10 ms)
+13: [ RUN      ] QuantizationAlpakaTest.ScaledFP8QdqMatMulAddMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.ScaledFP8QdqMatMulAddMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.OddScaleFP8QdqMatMulAddMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.OddScaleFP8QdqMatMulAddMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.NativeFP8MatMulAddMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.NativeFP8MatMulAddMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.NativeFP8BatchedMatMulMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.NativeFP8BatchedMatMulMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.NativeFP8ConvMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.NativeFP8ConvMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.NativeFP8ElementwiseAndGatherMatchExactReference
+13: [       OK ] QuantizationAlpakaTest.NativeFP8ElementwiseAndGatherMatchExactReference (1 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP8QdqOutputVariantsMatchExactReference
+13: [       OK ] QuantizationAlpakaTest.FP8QdqOutputVariantsMatchExactReference (1 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP8QdqGemmMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.FP8QdqGemmMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP8QdqChainedMatMulMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.FP8QdqChainedMatMulMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP8QdqEncodedGemmMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.FP8QdqEncodedGemmMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.E4M3DeviceCodecMatchesHostCodec
+13: [       OK ] QuantizationAlpakaTest.E4M3DeviceCodecMatchesHostCodec (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqCarrierHandoffMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqCarrierHandoffMatchesExactReference (40 ms)
+13: [ RUN      ] QuantizationAlpakaTest.DuplicateDecodesCollapseWithoutChangingValues
+13: [       OK ] QuantizationAlpakaTest.DuplicateDecodesCollapseWithoutChangingValues (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.MovementCarrierPropagationMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.MovementCarrierPropagationMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqDecodeAbsorbMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqDecodeAbsorbMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.ConvolutionFrontendsEquivalent
+13: [       OK ] QuantizationAlpakaTest.ConvolutionFrontendsEquivalent (1 ms)
+13: [ RUN      ] QuantizationAlpakaTest.DenseLinear
+13: [       OK ] QuantizationAlpakaTest.DenseLinear (42 ms)
+13: [ RUN      ] QuantizationAlpakaTest.UnalignedShapesStayExact
+13: [       OK ] QuantizationAlpakaTest.UnalignedShapesStayExact (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.MultiLayerMlpRuns
+13: [       OK ] QuantizationAlpakaTest.MultiLayerMlpRuns (12 ms)
+13: [ RUN      ] QuantizationAlpakaTest.MultiLayerQdqMlpRuns
+13: [       OK ] QuantizationAlpakaTest.MultiLayerQdqMlpRuns (9 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqReshapeGemmMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqReshapeGemmMatchesExactReference (6 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqResidualAddMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqResidualAddMatchesExactReference (7 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqResidualBlockFoldsIntoTheGemm
+13: residual block: 64 outputs need the rounding on 1/32, 3 ties in the one-call block
+13: [       OK ] QuantizationAlpakaTest.QdqResidualBlockFoldsIntoTheGemm (1 ms)
+13: [ RUN      ] QuantizationAlpakaTest.AsymmetricInputDenseStaysExact
+13: [       OK ] QuantizationAlpakaTest.AsymmetricInputDenseStaysExact (4 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqMatMulReluMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqMatMulReluMatchesExactReference (2 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqMatMulLeakyReluMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqMatMulLeakyReluMatchesExactReference (3 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqMatMulChainMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqMatMulChainMatchesExactReference (15 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqMatMulMlpMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqMatMulMlpMatchesExactReference (18 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqGridCrossingMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqGridCrossingMatchesExactReference (56 ms)
+13: [ RUN      ] QuantizationAlpakaTest.Int8ConvVariantsMatchExactReference
+13: [       OK ] QuantizationAlpakaTest.Int8ConvVariantsMatchExactReference (3 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QdqConvSigmoidMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QdqConvSigmoidMatchesExactReference (2 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QDQMaxPoolMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QDQMaxPoolMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QDQGlobalAvgPoolMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QDQGlobalAvgPoolMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.QDQReduceMeanMatchesExactReference
+13: [       OK ] QuantizationAlpakaTest.QDQReduceMeanMatchesExactReference (0 ms)
+13: [ RUN      ] QuantizationAlpakaTest.FP16ReduceL2MatchesReference
+13: [       OK ] QuantizationAlpakaTest.FP16ReduceL2MatchesReference (0 ms)
+13: [----------] 63 tests from QuantizationAlpakaTest (405 ms total)
+13: 
+13: [----------] 3 tests from QuantizedBatchedMatMulTest
+13: [ RUN      ] QuantizedBatchedMatMulTest.MatchesExactReference
+13: [       OK ] QuantizedBatchedMatMulTest.MatchesExactReference (28 ms)
+13: [ RUN      ] QuantizedBatchedMatMulTest.NarrowOutputClipMatchesExactReference
+13: [       OK ] QuantizedBatchedMatMulTest.NarrowOutputClipMatchesExactReference (24 ms)
+13: [ RUN      ] QuantizedBatchedMatMulTest.TransposedOutputChainMatchesExactReference
+13: [       OK ] QuantizedBatchedMatMulTest.TransposedOutputChainMatchesExactReference (30 ms)
+13: [----------] 3 tests from QuantizedBatchedMatMulTest (83 ms total)
+13: 
+13: [----------] Global test environment tear-down
+13: [==========] 66 tests from 2 test suites ran. (489 ms total)
+13: [  PASSED  ] 66 tests.
+4/4 Test #13: TestQuantizationFromONNXForAlpakaCpu .........   Passed    0.56 sec
+
+The following tests passed:
+	emitFromONNXAlpaka-build
+	SofieCompileModels_ONNX_Alpaka
+	TestQuantizationFromONNXForAlpakaCpu-build
+	TestQuantizationFromONNXForAlpakaCpu
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) = 213.41 sec
+experimental_alpaka_cpu_ctest_exit_code=0
