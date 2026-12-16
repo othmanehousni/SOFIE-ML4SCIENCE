@@ -1,0 +1,260 @@
+# Real Physics ONNX End-to-End SOFIE Benchmark Summary
+
+## Environment & Reproduction
+
+- **Host:** `Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41` (`x86_64`)
+- **Backend:** `alpaka_cpu` (SOFIE `Generate_ALPAKA()` + `external/sofieBLAS` + OpenBLAS)
+- **Benchmark protocol:** deterministic inputs (`seed=433`), `warmup=10`, `iters=100`, `runs=5` (500 timed iterations/model, excluding parse/compile/session init)
+- **ONNX Runtime baseline:** CPUExecutionProvider, single-threaded (`intra_op_num_threads=1, inter_op_num_threads=1`) for apples-to-apples comparison against Alpaka CPU serial backend
+- **Exact reproduction command:**
+```bash
+python3 experiments/physics_bench/run_physics_bench.py --backend cpu --seed 433 --warmup 10 --iters 100 --runs 5
+```
+
+## End-to-End Accuracy & Latency Results (Passing Models)
+
+| Model | Provenance | Format | SOFIE Median (us) | SOFIE Q1-Q3 (us) | ORT 1T Median (us) | Max Err vs ORT FP32 | Max Err vs ORT Same | Cos Sim vs FP32 | Top-1 Match | Launches | Emitted Kernels / Fusions |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `cms_deepak8_qdq_fp8` | derived_from_downloaded_cern_pretrained | `qdq_fp8` | 39107.06 | 36418.35–43992.06 | 2134.44 | 0.175704 | 1.1921e-07 | 0.991601 | 100.00% | 98 | matmulFp8Fp8(2); FusedEltwiseKernel(24); Epilogue_ReluBias(1); Epilogue_Bias(1); QuantizedDenseLinear(2); QuantizedConv(27); QuantizedConvEpilogue(27); QuantEncode(11); QuantCodec_Fp8(94) |
+| `cms_deepak8_qdq_int8` | derived_from_downloaded_cern_pretrained | `qdq_int8` | 43433.15 | 42283.75–45475.93 | 2134.44 | 0.148644 | 0.091975 | 0.992423 | 100.00% | 99 | int8Matmul(1); FusedEltwiseKernel(24); Epilogue_ReluBias(1); QuantizedDenseLinear(2); QuantizedConv(27); QuantizedDenseEpilogue(1); QuantizedConvEpilogue(27); QuantEncode(11) |
+| `higgs_mlp_bf16` | exported_physics_architecture | `bf16` | 20.69 | 20.53–20.77 | 14.60 | 0.010620 | 0.007812 | 0.999986 | 100.00% | 3 | matmulBf16Bf16(2); matmulBf16Fp32(1); Epilogue_ReluBias(2); QuantizedDenseLinear(3); QuantizedDenseEpilogue(1); FusedSigmoidEpilogue(1); QuantEncode(1); QuantCodec_Bf16(5) |
+| `higgs_mlp_fp16` | exported_physics_architecture | `fp16` | 179.02 | 174.61–199.80 | 14.60 | 0.001464 | 0.001325 | 1.000000 | 100.00% | 3 | matmulFp16Fp16(2); matmulFp16Fp32(1); Epilogue_ReluBias(2); QuantizedDenseLinear(3); QuantizedDenseEpilogue(1); FusedSigmoidEpilogue(1); QuantEncode(1); QuantCodec_Fp16(5) |
+| `higgs_mlp_qdq_fp8` | exported_physics_architecture | `qdq_fp8` | 185.01 | 180.61–201.18 | 14.60 | 0.193878 | 5.9605e-08 | 0.995935 | 95.31% | 2 | matmulFp8Fp8(2); matmulFp8Fp32(1); Epilogue_ReluBias(2); QuantizedDenseLinear(3); QuantizedDenseEpilogue(1); FusedSigmoidEpilogue(1); QuantEncode(1); QuantCodec_Fp8(1) |
+| `higgs_mlp_qdq_int8` | exported_physics_architecture | `qdq_int8` | 53.12 | 53.09–53.28 | 14.60 | 0.108398 | 0.031250 | 0.999612 | 100.00% | 2 | int8Matmul(3); Epilogue_ReluBias(2); QuantizedDenseLinear(3); QuantizedDenseEpilogue(1); FusedSigmoidEpilogue(1); QuantEncode(1) |
+| `lhc_jet_conv_deepsets_bf16` | exported_physics_architecture | `bf16` | 2091.16 | 2072.99–2165.45 | 153.72 | 0.001842 | 0.003906 | 0.999999 | 100.00% | 10 | matmulBf16Fp32(2); QuantizedDenseLinear(2); QuantizedConv(2); QuantizedDenseEpilogue(2); QuantizedConvEpilogue(2); FusedSigmoidEpilogue(1); QuantEncode(1); PoolKernel(1); ReduceKernel(1); QuantCodec_Bf16(18) |
+| `lhc_jet_conv_deepsets_fp16` | exported_physics_architecture | `fp16` | 3437.74 | 3134.11–4147.20 | 153.72 | 0.000233 | 0.000233 | 1.000000 | 100.00% | 10 | matmulFp16Fp32(2); QuantizedDenseLinear(2); QuantizedConv(2); QuantizedDenseEpilogue(2); QuantizedConvEpilogue(2); FusedSigmoidEpilogue(1); QuantEncode(1); PoolKernel(1); ReduceKernel(1); QuantCodec_Fp16(18) |
+| `lhc_jet_conv_deepsets_qdq_fp8` | exported_physics_architecture | `qdq_fp8` | 2996.23 | 2938.64–3316.23 | 153.72 | 0.008935 | 1.1921e-07 | 0.999994 | 100.00% | 9 | matmulFp8Fp32(2); QuantizedDenseLinear(2); QuantizedConv(2); QuantizedDenseEpilogue(2); QuantizedConvEpilogue(2); FusedSigmoidEpilogue(1); QuantEncode(1); PoolKernel(1); ReduceKernel(1); QuantCodec_Fp8(8) |
+| `lhc_jet_conv_deepsets_qdq_int8` | exported_physics_architecture | `qdq_int8` | 1008.83 | 982.45–1088.89 | 153.72 | 0.004756 | 0.003906 | 0.999995 | 100.00% | 9 | int8Matmul(2); QuantizedDenseLinear(2); QuantizedConv(2); QuantizedDenseEpilogue(2); QuantizedConvEpilogue(2); FusedSigmoidEpilogue(1); QuantEncode(1); PoolKernel(1); ReduceKernel(1) |
+| `lhc_jet_tagger_bf16` | derived_from_downloaded_cern_pretrained | `bf16` | 32.22 | 31.99–32.36 | 22.63 | 0.006390 | 0.015625 | 0.999995 | 100.00% | 4 | matmulBf16Bf16(4); Epilogue_ReluBias(3); Epilogue_Bias(1); QuantizedDenseLinear(4); QuantEncode(1); QuantDecode(1); QuantCodec_Bf16(8) |
+| `lhc_jet_tagger_fp16` | derived_from_downloaded_cern_pretrained | `fp16` | 361.67 | 348.02–385.21 | 22.63 | 0.001539 | 0.001539 | 1.000000 | 100.00% | 4 | matmulFp16Fp16(4); Epilogue_ReluBias(3); Epilogue_Bias(1); QuantizedDenseLinear(4); QuantEncode(1); QuantDecode(1); QuantCodec_Fp16(8) |
+| `lhc_jet_tagger_qdq_fp8` | derived_from_downloaded_cern_pretrained | `qdq_fp8` | 388.35 | 370.29–432.36 | 22.63 | 0.139496 | 1.1921e-07 | 0.997368 | 98.44% | 2 | matmulFp8Fp8(4); Epilogue_ReluBias(3); Epilogue_Bias(1); QuantizedDenseLinear(4); QuantEncode(1); QuantCodec_Fp8(5) |
+| `lhc_jet_tagger_qdq_int8` | derived_from_downloaded_cern_pretrained | `qdq_int8` | 88.72 | 88.45–89.08 | 22.63 | 0.236354 | 1.1921e-07 | 0.996331 | 98.44% | 3 | int8Matmul(4); Epilogue_ReluBias(3); QuantizedDenseLinear(4); QuantizedDenseEpilogue(1); QuantEncode(1) |
+| `lhc_jet_tagger_qonnx_i8` | derived_from_downloaded_cern_pretrained | `qonnx_i8` | 87.42 | 86.77–88.63 | 22.63 | 0.236354 | N/A | 0.996331 | 98.44% | 3 | int8Matmul(4); Epilogue_ReluBias(3); QuantizedDenseLinear(4); QuantizedDenseEpilogue(1); QuantEncode(1) |
+
+## Unsupported / Failed Models (See `compatibility_report.md` for Full Diagnostics)
+
+| Model | Provenance | Format | Stage Failed | Diagnostic Summary |
+|---|---|---|---|---|
+| `cms_deepak8_fp32` | derived_from_downloaded_cern_pretrained | `fp32` | parse/codegen | [PARSE_ERROR] TMVA::SOFIE ONNX Parser Binary op has input tensor _plus0 but its type is not yet registered |
+| `cms_deepak8_bf16` | derived_from_downloaded_cern_pretrained | `bf16` | parse/codegen | [CODEGEN_ERROR] sofie: intermediate tensor with name pfcand_stage1_unit1_relu1_f already exists |
+| `cms_deepak8_fp16` | derived_from_downloaded_cern_pretrained | `fp16` | parse/codegen | [CODEGEN_ERROR] sofie: intermediate tensor with name pfcand_stage1_unit1_relu1_f already exists |
+| `cms_deepak8_raw` | downloaded_cern_pretrained | `raw_fp32` | parse/codegen | [PARSE_ERROR] TMVA::SOFIE ONNX file error: Valueinfoproto pfcand has neither dim_value nor dim_param! |
+| `cms_deepdoublex_bvl_raw` | downloaded_cern_pretrained | `raw_fp32` | parse/codegen | [CODEGEN_ERROR] SOFIE tensor [input_101_transposed] is a dynamic tensor. Use GetDynamicTensorShape instead of GetTensorShape |
+| `cms_particlenet_ak4_hlt_raw` | downloaded_cern_pretrained | `raw_fp32` | parse/codegen | [PARSE_ERROR] TMVA::SOFIE ONNX Parser relu op has input tensor/pn/edge_convs.0/Add_1_output_0 but its type is not yet registered |
+| `higgs_mlp_fp32` | exported_physics_architecture | `fp32` | compile | /tmp/swarm-sofie-physics/models/higgs_mlp_fp32/higgs_mlp_fp32.hxx:216:6: error: ‘sofieBLAS<alpaka::TagCpuSerial>’ {aka ‘class BlasCpu’} has  |
+| `lhc_jet_conv_deepsets_fp32` | exported_physics_architecture | `fp32` | compile | /tmp/swarm-sofie-physics/models/lhc_jet_conv_deepsets_fp32/lhc_jet_conv_deepsets_fp32.hxx:555:6: error: ‘sofieBLAS<alpaka::TagCpuSerial>’ {a |
+| `lhc_jet_tagger_fp32` | derived_from_downloaded_cern_pretrained | `fp32` | compile | /tmp/swarm-sofie-physics/models/lhc_jet_tagger_fp32/lhc_jet_tagger_fp32.hxx:315:6: error: ‘sofieBLAS<alpaka::TagCpuSerial>’ {aka ‘class Blas |
+| `qkeras_jettagging_raw` | downloaded_cern_pretrained | `raw_qonnx` | parse/codegen | [PARSE_ERROR] TMVA::SOFIE Operator type finn.custom_op.general::Quant is not yet supported |
+
+## Key Generated-Code Evidence (Quantized Kernels & Fusions)
+
+### `cms_deepak8_qdq_fp8` (`qdq_fp8`, 98 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 57 operators lowered, 125 boundaries eliminated, 28 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ FUSED_ELTWISE_KERNEL_0_1
+struct FusedEltwiseKernel_0_1 {
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_5
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_5
+//------ FUSED_ELTWISE_KERNEL_8_9_10
+struct FusedEltwiseKernel_8_9_10 {
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_11
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_14
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_14
+```
+
+### `cms_deepak8_qdq_int8` (`qdq_int8`, 99 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 56 operators lowered, 125 boundaries eliminated, 28 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ FUSED_ELTWISE_KERNEL_0_1
+struct FusedEltwiseKernel_0_1 {
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_5
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_5
+//------ FUSED_ELTWISE_KERNEL_8_9_10
+struct FusedEltwiseKernel_8_9_10 {
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_11
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_14
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_14
+```
+
+### `higgs_mlp_bf16` (`bf16`, 3 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 3 operators lowered, 10 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_6
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_20
+v = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(v))));
+//------ QUANT_ENCODE op_6 [bf16 scale=1 zp=0 codes=[-3.38953e+38,3.38953e+38]]
+//------ QUANTIZED_DENSE_LINEAR op_8 (bf16, batch 1, M=64 N=64 K=7)
+blas.matmulBf16Bf16('t', 'n', 64, 64, 7, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_w0_codes)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_in_lp_codes)), 0.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_gemm0_sofie_fp32_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type *>(alpaka::getPtrNative(deviceBuf_act0_codes)), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_14 (bf16, batch 1, M=64 N=64 K=64)
+blas.matmulBf16Bf16('t', 'n', 64, 64, 64, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_w1_codes)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_act0_codes)), 0.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_gemm1_sofie_fp32_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type *>(alpaka::getPtrNative(deviceBuf_act1_codes)), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_20 (bf16, batch 1, M=64 N=1 K=64)
+```
+
+### `higgs_mlp_fp16` (`fp16`, 3 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 3 operators lowered, 10 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_6
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_20
+v = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(v))));
+//------ QUANT_ENCODE op_6 [fp16 scale=1 zp=0 codes=[-65504,65504]]
+//------ QUANTIZED_DENSE_LINEAR op_8 (fp16, batch 1, M=64 N=64 K=7)
+blas.matmulFp16Fp16('t', 'n', 64, 64, 7, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_w0_codes)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_in_lp_codes)), 0.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_gemm0_sofie_fp32_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type *>(alpaka::getPtrNative(deviceBuf_act0_codes)), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_14 (fp16, batch 1, M=64 N=64 K=64)
+blas.matmulFp16Fp16('t', 'n', 64, 64, 64, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_w1_codes)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_act0_codes)), 0.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_gemm1_sofie_fp32_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type *>(alpaka::getPtrNative(deviceBuf_act1_codes)), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_20 (fp16, batch 1, M=64 N=1 K=64)
+```
+
+### `higgs_mlp_qdq_fp8` (`qdq_fp8`, 2 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 3 operators lowered, 8 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_0
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_11
+v = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(v))));
+//------ QUANT_ENCODE op_0 [fp8e4m3 scale=0.015625 zp=0 codes=[-448,448]]
+//------ QUANTIZED_DENSE_LINEAR op_3 (e4m3, batch 1, M=64 N=64 K=7)
+blas.matmulFp8Fp8('t', 'n', 64, 64, 7, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type const *>(alpaka::getPtrNative(deviceBuf_w0_fp8)), alpaka::getPtrNative(deviceBuf_relu0_qdense_sw), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type const *>(alpaka::getPtrNative(deviceBuf_in_q)), alpaka::getPtrNative(deviceBuf_relu0_qdense_sx), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_relu0_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type *>(alpaka::getPtrNative(deviceBuf_a0_q)), alpaka::getPtrNative(deviceBuf_relu0_qdense_sd), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_7 (e4m3, batch 1, M=64 N=64 K=64)
+blas.matmulFp8Fp8('t', 'n', 64, 64, 64, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type const *>(alpaka::getPtrNative(deviceBuf_w1_fp8)), alpaka::getPtrNative(deviceBuf_relu1_qdense_sw), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type const *>(alpaka::getPtrNative(deviceBuf_a0_q)), alpaka::getPtrNative(deviceBuf_relu1_qdense_sx), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_relu1_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type *>(alpaka::getPtrNative(deviceBuf_a1_q)), alpaka::getPtrNative(deviceBuf_relu1_qdense_sd), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_11 (e4m3, batch 1, M=64 N=1 K=64)
+```
+
+### `higgs_mlp_qdq_int8` (`qdq_int8`, 2 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 3 operators lowered, 10 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_0
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_11
+v = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(v))));
+//------ QUANT_ENCODE op_0 [int8 scale=0.03125 zp=0 codes=[-128,127]]
+//------ QUANTIZED_DENSE_LINEAR op_3 (int8, batch 1, M=64 N=64 K=7)
+blas.int8Matmul('t', 'n', 64, 64, 7, 0.015625f, alpaka::getPtrNative(deviceBuf_w0_i8), alpaka::getPtrNative(deviceBuf_in_q), alpaka::getPtrNative(deviceBuf_relu0_qdense_fused_bias), alpaka::getPtrNative(deviceBuf_a0_q), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_7 (int8, batch 1, M=64 N=64 K=64)
+blas.int8Matmul('t', 'n', 64, 64, 64, 0.00390625f, alpaka::getPtrNative(deviceBuf_w1_i8), alpaka::getPtrNative(deviceBuf_a0_q), alpaka::getPtrNative(deviceBuf_relu1_qdense_fused_bias), alpaka::getPtrNative(deviceBuf_a1_q), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_11 (int8, batch 1, M=64 N=1 K=64)
+```
+
+### `lhc_jet_conv_deepsets_bf16` (`bf16`, 10 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 6 operators lowered, 17 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_8
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_10
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_10
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_19
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_19
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_28
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_34
+v = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(v))));
+//------ QUANT_ENCODE op_8 [bf16 scale=1 zp=0 codes=[-3.38953e+38,3.38953e+38]]
+```
+
+### `lhc_jet_conv_deepsets_fp16` (`fp16`, 10 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 6 operators lowered, 17 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_8
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_10
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_10
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_19
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_19
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_28
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_34
+v = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(v))));
+//------ QUANT_ENCODE op_8 [fp16 scale=1 zp=0 codes=[-65504,65504]]
+```
+
+### `lhc_jet_conv_deepsets_qdq_fp8` (`qdq_fp8`, 9 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 6 operators lowered, 15 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_0
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_3
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_3
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_11
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_11
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_19
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_24
+v = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(v))));
+//------ QUANT_ENCODE op_0 [fp8e4m3 scale=0.015625 zp=0 codes=[-448,448]]
+```
+
+### `lhc_jet_conv_deepsets_qdq_int8` (`qdq_int8`, 9 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 6 operators lowered, 17 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_0
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_3
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_3
+//------ QUANTIZED_CONV_IM2COL_KERNEL_ALPAKA op_13
+//------ QUANTIZED_CONV_EPILOGUE_KERNEL_ALPAKA op_13
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_21
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_28
+v = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(v))));
+//------ QUANT_ENCODE op_0 [int8 scale=0.03125 zp=0 codes=[-128,127]]
+```
+
+### `lhc_jet_tagger_bf16` (`bf16`, 4 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 5 operators lowered, 14 boundaries eliminated, 2 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_8
+for (std::size_t k = 0; k < axisLen; ++k) sum += static_cast<T>(SOFIE_DEVICE_exp(acc, static_cast<T>(SOFIE::QuantCodec::DecodeBf16(static_cast<std::uint16_t>(X[base + k])) * 1) - vmax));
+T v = static_cast<T>(SOFIE_DEVICE_exp(acc, static_cast<T>(SOFIE::QuantCodec::DecodeBf16(static_cast<std::uint16_t>(X[base + k])) * 1) - vmax)) * inv;
+//------ QUANT_DECODE_KERNEL_ALPAKA op_33
+//------ QUANT_ENCODE op_8 [bf16 scale=1 zp=0 codes=[-3.38953e+38,3.38953e+38]]
+//------ QUANTIZED_DENSE_LINEAR op_10 (bf16, batch 1, M=64 N=64 K=16)
+blas.matmulBf16Bf16('t', 'n', 64, 64, 16, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_w0_codes)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_in_lp_codes)), 0.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_gemm0_sofie_fp32_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type *>(alpaka::getPtrNative(deviceBuf_act0_codes)), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_16 (bf16, batch 1, M=64 N=32 K=64)
+blas.matmulBf16Bf16('t', 'n', 32, 64, 64, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_w1_codes)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_act0_codes)), 0.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_gemm1_sofie_fp32_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type *>(alpaka::getPtrNative(deviceBuf_act1_codes)), Epilogue::ReluBias);
+```
+
+### `lhc_jet_tagger_fp16` (`fp16`, 4 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 5 operators lowered, 14 boundaries eliminated, 2 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_8
+for (std::size_t k = 0; k < axisLen; ++k) sum += static_cast<T>(SOFIE_DEVICE_exp(acc, static_cast<T>(SOFIE::QuantCodec::DecodeFp16(static_cast<std::uint16_t>(X[base + k])) * 1) - vmax));
+T v = static_cast<T>(SOFIE_DEVICE_exp(acc, static_cast<T>(SOFIE::QuantCodec::DecodeFp16(static_cast<std::uint16_t>(X[base + k])) * 1) - vmax)) * inv;
+//------ QUANT_DECODE_KERNEL_ALPAKA op_33
+//------ QUANT_ENCODE op_8 [fp16 scale=1 zp=0 codes=[-65504,65504]]
+//------ QUANTIZED_DENSE_LINEAR op_10 (fp16, batch 1, M=64 N=64 K=16)
+blas.matmulFp16Fp16('t', 'n', 64, 64, 16, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_w0_codes)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_in_lp_codes)), 0.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_gemm0_sofie_fp32_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type *>(alpaka::getPtrNative(deviceBuf_act0_codes)), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_16 (fp16, batch 1, M=64 N=32 K=64)
+blas.matmulFp16Fp16('t', 'n', 32, 64, 64, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_w1_codes)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_act0_codes)), 0.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type const *>(alpaka::getPtrNative(deviceBuf_gemm1_sofie_fp32_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp16Type *>(alpaka::getPtrNative(deviceBuf_act1_codes)), Epilogue::ReluBias);
+```
+
+### `lhc_jet_tagger_qdq_fp8` (`qdq_fp8`, 2 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 5 operators lowered, 13 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_0
+for (std::size_t k = 0; k < axisLen; ++k) sum += static_cast<T>(SOFIE_DEVICE_exp(acc, static_cast<T>(SOFIE::QuantCodec::DecodeE4M3(static_cast<std::uint8_t>(X[base + k])) * 0.125) - vmax));
+T v = static_cast<T>(SOFIE_DEVICE_exp(acc, static_cast<T>(SOFIE::QuantCodec::DecodeE4M3(static_cast<std::uint8_t>(X[base + k])) * 0.125) - vmax)) * inv;
+//------ QUANT_ENCODE op_0 [fp8e4m3 scale=0.015625 zp=0 codes=[-448,448]]
+//------ QUANTIZED_DENSE_LINEAR op_3 (e4m3, batch 1, M=64 N=64 K=16)
+blas.matmulFp8Fp8('t', 'n', 64, 64, 16, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type const *>(alpaka::getPtrNative(deviceBuf_w0_fp8)), alpaka::getPtrNative(deviceBuf_relu0_qdense_sw), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type const *>(alpaka::getPtrNative(deviceBuf_in_q)), alpaka::getPtrNative(deviceBuf_relu0_qdense_sx), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_relu0_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type *>(alpaka::getPtrNative(deviceBuf_a0_q)), alpaka::getPtrNative(deviceBuf_relu0_qdense_sd), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_7 (e4m3, batch 1, M=64 N=32 K=64)
+blas.matmulFp8Fp8('t', 'n', 32, 64, 64, 1.0f, reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type const *>(alpaka::getPtrNative(deviceBuf_w1_fp8)), alpaka::getPtrNative(deviceBuf_relu1_qdense_sw), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type const *>(alpaka::getPtrNative(deviceBuf_a0_q)), alpaka::getPtrNative(deviceBuf_relu1_qdense_sx), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Bf16Type const *>(alpaka::getPtrNative(deviceBuf_relu1_qdense_fused_bias)), reinterpret_cast<typename std::remove_reference_t<decltype(blas)>::Fp8E4M3Type *>(alpaka::getPtrNative(deviceBuf_a1_q)), alpaka::getPtrNative(deviceBuf_relu1_qdense_sd), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_11 (e4m3, batch 1, M=64 N=32 K=32)
+```
+
+### `lhc_jet_tagger_qdq_int8` (`qdq_int8`, 3 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 4 operators lowered, 13 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_0
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_15
+for (std::size_t k = 0; k < axisLen; ++k) sum += static_cast<T>(SOFIE_DEVICE_exp(acc, X[base + k] - vmax));
+T v = static_cast<T>(SOFIE_DEVICE_exp(acc, X[base + k] - vmax)) * inv;
+//------ QUANT_ENCODE op_0 [int8 scale=0.03125 zp=0 codes=[-128,127]]
+//------ QUANTIZED_DENSE_LINEAR op_3 (int8, batch 1, M=64 N=64 K=16)
+blas.int8Matmul('t', 'n', 64, 64, 16, 0.0078125f, alpaka::getPtrNative(deviceBuf_w0_i8), alpaka::getPtrNative(deviceBuf_in_q), alpaka::getPtrNative(deviceBuf_relu0_qdense_fused_bias), alpaka::getPtrNative(deviceBuf_a0_q), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_7 (int8, batch 1, M=64 N=32 K=64)
+blas.int8Matmul('t', 'n', 32, 64, 64, 0.0078125f, alpaka::getPtrNative(deviceBuf_w1_i8), alpaka::getPtrNative(deviceBuf_a0_q), alpaka::getPtrNative(deviceBuf_relu1_qdense_fused_bias), alpaka::getPtrNative(deviceBuf_a1_q), Epilogue::ReluBias);
+```
+
+### `lhc_jet_tagger_qonnx_i8` (`qonnx_i8`, 3 Alpaka kernel launches)
+```cpp
+// SOFIE quantization workflow: 4 operators lowered, 13 boundaries eliminated, 1 kept (SOFIE_QUANT_TRACE=1 explains each)
+//------ QUANT_ENCODE_KERNEL_ALPAKA op_0
+//------ QUANTIZED_DENSE_EPILOGUE_KERNEL_ALPAKA op_36
+for (std::size_t k = 0; k < axisLen; ++k) sum += static_cast<T>(SOFIE_DEVICE_exp(acc, X[base + k] - vmax));
+T v = static_cast<T>(SOFIE_DEVICE_exp(acc, X[base + k] - vmax)) * inv;
+//------ QUANT_ENCODE op_0 [int8 scale=0.03125 zp=0 codes=[-128,127]]
+//------ QUANTIZED_DENSE_LINEAR op_6 (int8, batch 1, M=64 N=64 K=16)
+blas.int8Matmul('t', 'n', 64, 64, 16, 0.0078125f, alpaka::getPtrNative(deviceBuf_W0_q_codes), alpaka::getPtrNative(deviceBuf_in_q_codes), alpaka::getPtrNative(deviceBuf_gemm0_qdense_fused_bias), alpaka::getPtrNative(deviceBuf_a0_q_codes), Epilogue::ReluBias);
+//------ QUANTIZED_DENSE_LINEAR op_16 (int8, batch 1, M=64 N=32 K=64)
+blas.int8Matmul('t', 'n', 32, 64, 64, 0.0078125f, alpaka::getPtrNative(deviceBuf_W1_q_codes), alpaka::getPtrNative(deviceBuf_a0_q_codes), alpaka::getPtrNative(deviceBuf_gemm1_qdense_fused_bias), alpaka::getPtrNative(deviceBuf_a1_q_codes), Epilogue::ReluBias);
+```
+

@@ -1,0 +1,182 @@
+#include <alpaka/alpaka.hpp>
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <string>
+#include <tuple>
+#include <vector>
+
+#include "@HEADER_FILENAME@"
+
+using Idx = std::size_t;
+using Dim = alpaka::DimInt<1>;
+using Ext1D = alpaka::Vec<Dim, Idx>;
+
+#if defined(ALPAKA_ACC_GPU_CUDA_ENABLED)
+using AccTag = alpaka::TagGpuCudaRt;
+#elif defined(ALPAKA_ACC_CPU_B_SEQ_T_SEQ_ENABLED)
+using AccTag = alpaka::TagCpuSerial;
+#else
+#error "Define ALPAKA_ACC_GPU_CUDA_ENABLED or ALPAKA_ACC_CPU_B_SEQ_T_SEQ_ENABLED"
+#endif
+
+using Acc = alpaka::TagToAcc<AccTag, Dim, Idx>;
+using Platform = alpaka::Platform<Acc>;
+using Dev = alpaka::Dev<Acc>;
+using QueueProp = std::conditional_t<std::is_same_v<AccTag, alpaka::TagCpuSerial>, alpaka::Blocking, alpaka::NonBlocking>;
+using Queue = alpaka::Queue<Dev, QueueProp>;
+
+template <typename T>
+std::vector<T> ReadBinary(const std::string &path, std::size_t expectedElems)
+{
+   std::ifstream ifs(path, std::ios::binary);
+   if (!ifs.is_open())
+      throw std::runtime_error("Failed to open input binary: " + path);
+   std::vector<T> buf(expectedElems);
+   ifs.read(reinterpret_cast<char *>(buf.data()), static_cast<std::streamsize>(expectedElems * sizeof(T)));
+   if (!ifs || static_cast<std::size_t>(ifs.gcount()) != expectedElems * sizeof(T))
+      throw std::runtime_error("Short read on input binary: " + path);
+   return buf;
+}
+
+template <typename T>
+void WriteBinary(const std::string &path, const std::vector<T> &buf)
+{
+   std::ofstream ofs(path, std::ios::binary | std::ios::trunc);
+   if (!ofs.is_open())
+      throw std::runtime_error("Failed to open output binary: " + path);
+   ofs.write(reinterpret_cast<const char *>(buf.data()), static_cast<std::streamsize>(buf.size() * sizeof(T)));
+   if (!ofs)
+      throw std::runtime_error("Short write on output binary: " + path);
+}
+
+template <typename T>
+auto CopyToDevice(alpaka::DevCpu &host, Dev &device, Queue &queue, const std::vector<T> &values)
+{
+   const Idx n = values.size();
+   auto hBuf = alpaka::allocBuf<T, Idx>(host, Ext1D::all(n));
+   std::copy(values.begin(), values.end(), alpaka::getPtrNative(hBuf));
+   auto dBuf = alpaka::allocBuf<T, Idx>(device, Ext1D::all(n));
+   alpaka::memcpy(queue, dBuf, hBuf);
+   alpaka::wait(queue);
+   return dBuf;
+}
+
+template <typename T, typename TBuf>
+std::vector<T> CopyFromDevice(alpaka::DevCpu &host, Queue &queue, TBuf &dBuf, Idx count)
+{
+   alpaka::wait(queue);
+   auto hBuf = alpaka::allocBuf<T, Idx>(host, Ext1D::all(count));
+   alpaka::memcpy(queue, hBuf, dBuf);
+   alpaka::wait(queue);
+   const T *ptr = alpaka::getPtrNative(hBuf);
+   return std::vector<T>(ptr, ptr + count);
+}
+
+static double Percentile(std::vector<double> sortedVals, double p)
+{
+   if (sortedVals.empty())
+      return 0.0;
+   const double idx = p * static_cast<double>(sortedVals.size() - 1);
+   const std::size_t lo = static_cast<std::size_t>(std::floor(idx));
+   const std::size_t hi = static_cast<std::size_t>(std::ceil(idx));
+   const double frac = idx - static_cast<double>(lo);
+   return sortedVals[lo] * (1.0 - frac) + sortedVals[hi] * frac;
+}
+
+int main(int argc, char *argv[])
+{
+   try {
+      const int warmup = (argc >= 2) ? std::stoi(argv[1]) : 10;
+      const int iters = (argc >= 3) ? std::stoi(argv[2]) : 100;
+      const int runs = (argc >= 4) ? std::stoi(argv[3]) : 5;
+      const std::string weightFile = (argc >= 5) ? std::string(argv[4]) : std::string("@WEIGHT_FILE@");
+      const std::string ioDir = (argc >= 6) ? std::string(argv[5]) : std::string(".");
+
+      alpaka::PlatformCpu hostPlatform{};
+      alpaka::DevCpu host = alpaka::getDevByIdx(hostPlatform, 0u);
+      Platform platform{};
+      Dev device = alpaka::getDevByIdx(platform, 0u);
+      Queue queue(device);
+
+@LOAD_INPUTS_CODE@
+
+      SOFIE_@MODEL_NAME@::Session<AccTag> session(weightFile);
+
+      // Reference run (exact output saved to disk before timing loop)
+      {
+         auto refOut = session.infer(@INFER_ARGS@);
+         alpaka::wait(session.queue);
+@SAVE_OUTPUTS_CODE@
+      }
+
+      // Warmup iterations
+      for (int w = 0; w < warmup; ++w) {
+         auto out = session.infer(@INFER_ARGS@);
+         alpaka::wait(session.queue);
+         (void)out;
+      }
+
+      // Timed runs: `runs` independent blocks of `iters` iterations each
+      std::vector<double> allUs;
+      allUs.reserve(static_cast<std::size_t>(runs * iters));
+      std::vector<double> runMedians;
+      runMedians.reserve(static_cast<std::size_t>(runs));
+
+      for (int r = 0; r < runs; ++r) {
+         std::vector<double> runUs;
+         runUs.reserve(static_cast<std::size_t>(iters));
+         for (int i = 0; i < iters; ++i) {
+            const auto t0 = std::chrono::steady_clock::now();
+            auto out = session.infer(@INFER_ARGS@);
+            alpaka::wait(session.queue);
+            const auto t1 = std::chrono::steady_clock::now();
+            (void)out;
+            const double us = std::chrono::duration<double, std::micro>(t1 - t0).count();
+            runUs.push_back(us);
+            allUs.push_back(us);
+         }
+         std::sort(runUs.begin(), runUs.end());
+         runMedians.push_back(Percentile(runUs, 0.50));
+      }
+
+      std::sort(allUs.begin(), allUs.end());
+      const double medianUs = Percentile(allUs, 0.50);
+      const double q1Us = Percentile(allUs, 0.25);
+      const double q3Us = Percentile(allUs, 0.75);
+      const double meanUs = std::accumulate(allUs.begin(), allUs.end(), 0.0) / static_cast<double>(allUs.size());
+
+      std::cout << std::fixed << std::setprecision(4);
+      std::cout << "{";
+      std::cout << "\"warmup\": " << warmup << ", ";
+      std::cout << "\"iters\": " << iters << ", ";
+      std::cout << "\"runs\": " << runs << ", ";
+      std::cout << "\"n_samples\": " << allUs.size() << ", ";
+      std::cout << "\"latency_us_median\": " << medianUs << ", ";
+      std::cout << "\"latency_us_q1\": " << q1Us << ", ";
+      std::cout << "\"latency_us_q3\": " << q3Us << ", ";
+      std::cout << "\"latency_us_mean\": " << meanUs << ", ";
+      std::cout << "\"latency_us_min\": " << allUs.front() << ", ";
+      std::cout << "\"latency_us_max\": " << allUs.back() << ", ";
+      std::cout << "\"run_medians_us\": [";
+      for (std::size_t r = 0; r < runMedians.size(); ++r) {
+         if (r > 0) std::cout << ", ";
+         std::cout << runMedians[r];
+      }
+      std::cout << "]}\n";
+      return 0;
+   } catch (const std::exception &e) {
+      std::cerr << "[RUN_ERROR] " << e.what() << "\n";
+      return 1;
+   } catch (...) {
+      std::cerr << "[RUN_ERROR] Unknown exception during inference\n";
+      return 1;
+   }
+}

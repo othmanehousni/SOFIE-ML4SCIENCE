@@ -1,0 +1,1680 @@
+{
+  "schema_version": 1,
+  "seed": 433,
+  "generator_script": "experiments/physics_models/prepare_models.py",
+  "models": [
+    {
+      "id": "qkeras_jettagging_raw",
+      "family": "lhc_jet_tagger",
+      "filename": "qkeras_jettagging_raw.onnx",
+      "format": "raw_qonnx",
+      "provenance": "downloaded_cern_pretrained",
+      "source_repo": "https://github.com/fastmachinelearning/qonnx_model_zoo",
+      "source_commit": "704721e483e460d1cd99af0e18781718d9ca84f0",
+      "source_path": "models/JetTagging/QKeras_hls4ml_3layer/qkeras_jettagging.onnx",
+      "source_url": "https://raw.githubusercontent.com/fastmachinelearning/qonnx_model_zoo/704721e483e460d1cd99af0e18781718d9ca84f0/models/JetTagging/QKeras_hls4ml_3layer/qkeras_jettagging.onnx",
+      "description": "Real CERN/hls4ml 3-hidden-layer LHC 5-class jet tagger (16->64->32->32->5, 76.2% accuracy on hls4ml_lhc_jets_hlf), QKeras->QONNX 6-bit export using legacy finn.custom_op.general domain.",
+      "compatibility_notes": "Raw file uses legacy domain 'finn.custom_op.general' without opset_import and 6-bit Quant nodes (unsigned 6-bit activations). SOFIE QonnxFrontend requires domain 'qonnx.custom_op.general' opset 1, and SelectGemmFamily selects signed 8-bit.",
+      "sofie_expected_compatible": false,
+      "size_bytes": 24320,
+      "sha256": "1d9aa7e299790c8fdfad84a8c9de174f68cd3c1d2257f740e3951fa166f2f199",
+      "ir_version": 4,
+      "opsets": [
+        {
+          "ai.onnx": 9
+        }
+      ],
+      "num_nodes": 23,
+      "num_initializers": 41,
+      "inputs": [
+        {
+          "name": "global_in",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            16
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "global_out",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 4,
+        "MatMul": 4,
+        "Relu": 3,
+        "Softmax": 1,
+        "finn.custom_op.general::Quant": 11
+      },
+      "onnx_checker_ok": false,
+      "onnx_checker_error": "No opset import for domain 'finn.custom_op.general'\n\n==> Context: Bad node spec for node. Name: Quant_0 OpType: Quant"
+    },
+    {
+      "id": "cms_deepak8_raw",
+      "family": "cms_deepak8",
+      "filename": "cms_deepak8_raw.onnx",
+      "format": "raw_fp32",
+      "provenance": "downloaded_cern_pretrained",
+      "source_repo": "https://github.com/cms-data/RecoBTag-Combined",
+      "source_commit": "61611979ed56768b7afb696437c1e29ef2ebd9fc",
+      "source_path": "DeepBoostedJet/V02/full/resnet.onnx",
+      "source_url": "https://raw.githubusercontent.com/cms-data/RecoBTag-Combined/61611979ed56768b7afb696437c1e29ef2ebd9fc/DeepBoostedJet/V02/full/resnet.onnx",
+      "description": "Real CMS production DeepBoostedJet (DeepAK8) 17-class boosted jet ResNet1D (27 Conv, 24 BatchNorm, 10 residual Add, 2 GlobalAveragePool, 2 Gemm, Softmax).",
+      "compatibility_notes": "Raw file has dynamic batch dim 0, 1 inference-only Dropout node, and IR-6 initializers duplicated in graph.input. Derived cms_deepak8_*.onnx variants remove no-op Dropout, freeze B=4, and algebraically fold BN (eps=2e-5) into Mul+Add.",
+      "sofie_expected_compatible": false,
+      "size_bytes": 1899267,
+      "sha256": "444e90237f2755e9c22e5011449cf6451f568d1efe49a03032cf8d3d0af18f8c",
+      "ir_version": 6,
+      "opsets": [
+        {
+          "ai.onnx": 11
+        }
+      ],
+      "num_nodes": 95,
+      "num_initializers": 127,
+      "inputs": [
+        {
+          "name": "pfcand",
+          "dtype": "FLOAT",
+          "shape": [
+            0,
+            42,
+            100,
+            1
+          ]
+        },
+        {
+          "name": "sv",
+          "dtype": "FLOAT",
+          "shape": [
+            0,
+            15,
+            7,
+            1
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "softmax",
+          "dtype": "FLOAT",
+          "shape": [
+            0,
+            17
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 10,
+        "BatchNormalization": 24,
+        "Concat": 1,
+        "Conv": 27,
+        "Dropout": 1,
+        "Flatten": 4,
+        "Gemm": 2,
+        "GlobalAveragePool": 2,
+        "Relu": 23,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "cms_deepdoublex_bvl_raw",
+      "family": "cms_deepdoublex_bvl",
+      "filename": "cms_deepdoublex_bvl_raw.onnx",
+      "format": "raw_fp32",
+      "provenance": "downloaded_cern_pretrained",
+      "source_repo": "https://github.com/cms-data/RecoBTag-Combined",
+      "source_commit": "61611979ed56768b7afb696437c1e29ef2ebd9fc",
+      "source_path": "DeepDoubleX/102X/V02/BvL.onnx",
+      "source_url": "https://raw.githubusercontent.com/cms-data/RecoBTag-Combined/61611979ed56768b7afb696437c1e29ef2ebd9fc/DeepDoubleX/102X/V02/BvL.onnx",
+      "description": "Real CMS production DeepDoubleX H->bb vs QCD tagger (4 inputs, Conv + 3x GRU + Dense).",
+      "compatibility_notes": "Raw compatibility probe: dynamic batch dim 'N' and GRU operators (parsed by RModelParser_ONNX on CPU, but GRU lacks Alpaka GPU/CPU codegen in SOFIE).",
+      "sofie_expected_compatible": false,
+      "size_bytes": 237799,
+      "sha256": "75534f02fcbc72e52a9802e1dee6685ca5f934ab45df1e1b56df41de9c2b91d5",
+      "ir_version": 6,
+      "opsets": [
+        {
+          "ai.onnx": 11
+        }
+      ],
+      "num_nodes": 41,
+      "num_initializers": 38,
+      "inputs": [
+        {
+          "name": "input_1",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            1,
+            5
+          ]
+        },
+        {
+          "name": "input_2",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            60,
+            8
+          ]
+        },
+        {
+          "name": "input_3",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            40,
+            21
+          ]
+        },
+        {
+          "name": "input_4",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            5,
+            7
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ID_pred",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            2
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 2,
+        "BatchNormalization": 4,
+        "Concat": 1,
+        "Conv": 6,
+        "Flatten": 1,
+        "GRU": 3,
+        "MatMul": 2,
+        "Relu": 7,
+        "Reshape": 3,
+        "Softmax": 1,
+        "Transpose": 11
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "cms_particlenet_ak4_hlt_raw",
+      "family": "cms_particlenet_ak4_hlt",
+      "filename": "cms_particlenet_ak4_hlt_raw.onnx",
+      "format": "raw_fp32",
+      "provenance": "downloaded_cern_pretrained",
+      "source_repo": "https://github.com/cms-data/RecoBTag-Combined",
+      "source_commit": "61611979ed56768b7afb696437c1e29ef2ebd9fc",
+      "source_path": "HLT/ParticleNetAK4/V01/particle-net.onnx",
+      "source_url": "https://raw.githubusercontent.com/cms-data/RecoBTag-Combined/61611979ed56768b7afb696437c1e29ef2ebd9fc/HLT/ParticleNetAK4/V01/particle-net.onnx",
+      "description": "Real CMS Run-3 HLT ParticleNet AK4 jet tagger (dynamic graph kNN EdgeConv GNN).",
+      "compatibility_notes": "Raw compatibility probe: dynamic dims ('N', 'n_pf', 'n_sv') and ConstantOfShape (unsupported in SOFIE RModelParser_ONNX).",
+      "sofie_expected_compatible": false,
+      "size_bytes": 703255,
+      "sha256": "aa099e1142c1dff3e542391bdf4a1131678d7a42520f66897dd4ead1c501b686",
+      "ir_version": 7,
+      "opsets": [
+        {
+          "ai.onnx": 12
+        }
+      ],
+      "num_nodes": 273,
+      "num_initializers": 42,
+      "inputs": [
+        {
+          "name": "pf_points",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            2,
+            "n_pf"
+          ]
+        },
+        {
+          "name": "pf_features",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            23,
+            "n_pf"
+          ]
+        },
+        {
+          "name": "pf_mask",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            1,
+            "n_pf"
+          ]
+        },
+        {
+          "name": "sv_points",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            2,
+            "n_sv"
+          ]
+        },
+        {
+          "name": "sv_features",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            11,
+            "n_sv"
+          ]
+        },
+        {
+          "name": "sv_mask",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            1,
+            "n_sv"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            "N",
+            7
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 9,
+        "BatchNormalization": 2,
+        "Cast": 5,
+        "Concat": 17,
+        "Constant": 67,
+        "ConstantOfShape": 4,
+        "Conv": 13,
+        "Div": 1,
+        "Equal": 1,
+        "Expand": 3,
+        "Gather": 12,
+        "Gemm": 4,
+        "MatMul": 3,
+        "Max": 1,
+        "Mul": 17,
+        "Neg": 3,
+        "Pow": 3,
+        "Range": 3,
+        "ReduceMean": 3,
+        "ReduceSum": 5,
+        "Relu": 18,
+        "Reshape": 15,
+        "Shape": 10,
+        "Slice": 5,
+        "Softmax": 1,
+        "Sub": 9,
+        "Tile": 3,
+        "TopK": 3,
+        "Transpose": 12,
+        "Unsqueeze": 21
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_tagger_fp32",
+      "family": "lhc_jet_tagger",
+      "filename": "lhc_jet_tagger_fp32.onnx",
+      "format": "fp32",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/fastmachinelearning/qonnx_model_zoo",
+      "source_commit": "704721e483e460d1cd99af0e18781718d9ca84f0",
+      "source_path": "models/JetTagging/QKeras_hls4ml_3layer/qkeras_jettagging.onnx",
+      "description": "Real CERN LHC 5-class Jet Tagger (16->64->32->32->5, B=64) in fp32.",
+      "input_recipe": "standard_normal(shape=[64,16], seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.0,
+        "mean_abs_err_vs_fp32": 0.0,
+        "cosine_sim_vs_fp32": 1.0,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 18236,
+      "sha256": "e2d7c9d62c26d3bea0b77776b923bece53b3642fa9a7e29693091015a75565b2",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 8,
+      "num_initializers": 8,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            16
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Gemm": 4,
+        "Relu": 3,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_tagger_qdq_int8",
+      "family": "lhc_jet_tagger",
+      "filename": "lhc_jet_tagger_qdq_int8.onnx",
+      "format": "qdq_int8",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/fastmachinelearning/qonnx_model_zoo",
+      "source_commit": "704721e483e460d1cd99af0e18781718d9ca84f0",
+      "source_path": "models/JetTagging/QKeras_hls4ml_3layer/qkeras_jettagging.onnx",
+      "description": "Real CERN LHC 5-class Jet Tagger (16->64->32->32->5, B=64) in qdq_int8.",
+      "input_recipe": "standard_normal(shape=[64,16], seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.236354,
+        "mean_abs_err_vs_fp32": 0.013194,
+        "cosine_sim_vs_fp32": 0.996331,
+        "top1_match_pct_vs_fp32": 98.44
+      },
+      "size_bytes": 6360,
+      "sha256": "ce51a11edb529e25b7b090441e0e76a2eb7270a20e498b386da568c4058d0e18",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 22,
+      "num_initializers": 18,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            16
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "DequantizeLinear": 9,
+        "Gemm": 4,
+        "QuantizeLinear": 5,
+        "Relu": 3,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_tagger_qdq_fp8",
+      "family": "lhc_jet_tagger",
+      "filename": "lhc_jet_tagger_qdq_fp8.onnx",
+      "format": "qdq_fp8",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/fastmachinelearning/qonnx_model_zoo",
+      "source_commit": "704721e483e460d1cd99af0e18781718d9ca84f0",
+      "source_path": "models/JetTagging/QKeras_hls4ml_3layer/qkeras_jettagging.onnx",
+      "description": "Real CERN LHC 5-class Jet Tagger (16->64->32->32->5, B=64) in qdq_fp8.",
+      "input_recipe": "standard_normal(shape=[64,16], seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.139496,
+        "mean_abs_err_vs_fp32": 0.012385,
+        "cosine_sim_vs_fp32": 0.997368,
+        "top1_match_pct_vs_fp32": 98.44,
+        "ort_graph_opt": "ORT_DISABLE_ALL (avoids ORT 1.32 CPU QDQ FP8 Gemm optimizer bug)"
+      },
+      "size_bytes": 6412,
+      "sha256": "b4cd92848cf76931a86e3ef9e19206f7779ed3b4e1229a41250bea0517aaa39b",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 22,
+      "num_initializers": 18,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            16
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "DequantizeLinear": 9,
+        "Gemm": 4,
+        "QuantizeLinear": 5,
+        "Relu": 3,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_tagger_fp16",
+      "family": "lhc_jet_tagger",
+      "filename": "lhc_jet_tagger_fp16.onnx",
+      "format": "fp16",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/fastmachinelearning/qonnx_model_zoo",
+      "source_commit": "704721e483e460d1cd99af0e18781718d9ca84f0",
+      "source_path": "models/JetTagging/QKeras_hls4ml_3layer/qkeras_jettagging.onnx",
+      "description": "Real CERN LHC 5-class Jet Tagger (16->64->32->32->5, B=64) in fp16.",
+      "input_recipe": "standard_normal(shape=[64,16], seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.0,
+        "mean_abs_err_vs_fp32": 0.0,
+        "cosine_sim_vs_fp32": 1.0,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 9536,
+      "sha256": "18ce547a5e0dc6092da8c69c6e16c6d19d0a826d11b502581cb309a4f2b9dff0",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        }
+      ],
+      "num_nodes": 10,
+      "num_initializers": 8,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            16
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Cast": 2,
+        "Gemm": 4,
+        "Relu": 3,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_tagger_bf16",
+      "family": "lhc_jet_tagger",
+      "filename": "lhc_jet_tagger_bf16.onnx",
+      "format": "bf16",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/fastmachinelearning/qonnx_model_zoo",
+      "source_commit": "704721e483e460d1cd99af0e18781718d9ca84f0",
+      "source_path": "models/JetTagging/QKeras_hls4ml_3layer/qkeras_jettagging.onnx",
+      "description": "Real CERN LHC 5-class Jet Tagger (16->64->32->32->5, B=64) in bf16.",
+      "input_recipe": "standard_normal(shape=[64,16], seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": false,
+        "note": "ORT CPU does not implement bf16 ops natively; validated via onnx.checker."
+      },
+      "size_bytes": 9536,
+      "sha256": "bf3f00beba843e31bd0528b15fcd780d94e9f8d9ffb60a43d0bdffcbe692a12d",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        }
+      ],
+      "num_nodes": 10,
+      "num_initializers": 8,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            16
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Cast": 2,
+        "Gemm": 4,
+        "Relu": 3,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_tagger_qonnx_i8",
+      "family": "lhc_jet_tagger",
+      "filename": "lhc_jet_tagger_qonnx_i8.onnx",
+      "format": "qonnx_i8",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/fastmachinelearning/qonnx_model_zoo",
+      "source_commit": "704721e483e460d1cd99af0e18781718d9ca84f0",
+      "source_path": "models/JetTagging/QKeras_hls4ml_3layer/qkeras_jettagging.onnx",
+      "description": "Real CERN LHC 5-class Jet Tagger (16->64->32->32->5, B=64) in qonnx_i8.",
+      "input_recipe": "standard_normal(shape=[64,16], seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": false,
+        "note": "ORT CPU does not implement qonnx_i8 ops natively; validated via onnx.checker."
+      },
+      "size_bytes": 20622,
+      "sha256": "0cecdb1eec5d93ba0b4dd4505b73e29cc18ea56b575b54f89d0445eacc517f71",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        },
+        {
+          "qonnx.custom_op.general": 1
+        }
+      ],
+      "num_nodes": 24,
+      "num_initializers": 26,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            16
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Gemm": 4,
+        "Relu": 3,
+        "Softmax": 1,
+        "qonnx.custom_op.general::Quant": 16
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "cms_deepak8_fp32",
+      "family": "cms_deepak8",
+      "filename": "cms_deepak8_fp32.onnx",
+      "format": "fp32",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/cms-data/RecoBTag-Combined",
+      "source_commit": "61611979ed56768b7afb696437c1e29ef2ebd9fc",
+      "source_path": "DeepBoostedJet/V02/full/resnet.onnx",
+      "description": "Real CERN CMS DeepBoostedJet (DeepAK8) 17-class ResNet1D (27 Conv, 2 GAP, 2 Gemm, B=4) in fp32. Dropout removed and BN(eps=2e-5) algebraically folded to Mul+Add.",
+      "input_recipe": "CMS empirical BN-matched Gaussian (mean + 0.35*std*N(0,1), seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.0,
+        "mean_abs_err_vs_fp32": 0.0,
+        "cosine_sim_vs_fp32": 1.0,
+        "top1_match_pct_vs_fp32": 100.0,
+        "bn_fold_max_abs_err_vs_raw_cms": 1.13e-06
+      },
+      "size_bytes": 1878704,
+      "sha256": "54940380e2df77d1d478cfff3fd75c904ef59cc473085c161f826c095f14925f",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 118,
+      "num_initializers": 79,
+      "inputs": [
+        {
+          "name": "pfcand",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            42,
+            100,
+            1
+          ]
+        },
+        {
+          "name": "sv",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            15,
+            7,
+            1
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "softmax",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            17
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 34,
+        "Concat": 1,
+        "Conv": 27,
+        "Flatten": 4,
+        "Gemm": 2,
+        "GlobalAveragePool": 2,
+        "Mul": 24,
+        "Relu": 23,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "cms_deepak8_fp16",
+      "family": "cms_deepak8",
+      "filename": "cms_deepak8_fp16.onnx",
+      "format": "fp16",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/cms-data/RecoBTag-Combined",
+      "source_commit": "61611979ed56768b7afb696437c1e29ef2ebd9fc",
+      "source_path": "DeepBoostedJet/V02/full/resnet.onnx",
+      "description": "Real CERN CMS DeepBoostedJet (DeepAK8) 17-class ResNet1D (27 Conv, 2 GAP, 2 Gemm, B=4) in fp16. Dropout removed and BN(eps=2e-5) algebraically folded to Mul+Add.",
+      "input_recipe": "CMS empirical BN-matched Gaussian (mean + 0.35*std*N(0,1), seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.002681,
+        "mean_abs_err_vs_fp32": 0.000171,
+        "cosine_sim_vs_fp32": 0.999998,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 948319,
+      "sha256": "81969fb0bfeb0f0bcb3b411b75bef985e8e366b4d5a8cf05a9ef220cd0803e59",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        }
+      ],
+      "num_nodes": 121,
+      "num_initializers": 79,
+      "inputs": [
+        {
+          "name": "pfcand",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            42,
+            100,
+            1
+          ]
+        },
+        {
+          "name": "sv",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            15,
+            7,
+            1
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "softmax",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            17
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 34,
+        "Cast": 3,
+        "Concat": 1,
+        "Conv": 27,
+        "Flatten": 4,
+        "Gemm": 2,
+        "GlobalAveragePool": 2,
+        "Mul": 24,
+        "Relu": 23,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "cms_deepak8_bf16",
+      "family": "cms_deepak8",
+      "filename": "cms_deepak8_bf16.onnx",
+      "format": "bf16",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/cms-data/RecoBTag-Combined",
+      "source_commit": "61611979ed56768b7afb696437c1e29ef2ebd9fc",
+      "source_path": "DeepBoostedJet/V02/full/resnet.onnx",
+      "description": "Real CERN CMS DeepBoostedJet (DeepAK8) 17-class ResNet1D (27 Conv, 2 GAP, 2 Gemm, B=4) in bf16. Dropout removed and BN(eps=2e-5) algebraically folded to Mul+Add.",
+      "input_recipe": "CMS empirical BN-matched Gaussian (mean + 0.35*std*N(0,1), seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": false,
+        "note": "ORT CPU does not implement BF16 Conv/Gemm; validated via onnx.checker."
+      },
+      "size_bytes": 948319,
+      "sha256": "0df0da8bc5d9448a41ca18f8037a500c673d752b4c57e6804b3f3d4fc63aff35",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        }
+      ],
+      "num_nodes": 121,
+      "num_initializers": 79,
+      "inputs": [
+        {
+          "name": "pfcand",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            42,
+            100,
+            1
+          ]
+        },
+        {
+          "name": "sv",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            15,
+            7,
+            1
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "softmax",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            17
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 34,
+        "Cast": 3,
+        "Concat": 1,
+        "Conv": 27,
+        "Flatten": 4,
+        "Gemm": 2,
+        "GlobalAveragePool": 2,
+        "Mul": 24,
+        "Relu": 23,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "cms_deepak8_qdq_int8",
+      "family": "cms_deepak8",
+      "filename": "cms_deepak8_qdq_int8.onnx",
+      "format": "qdq_int8",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/cms-data/RecoBTag-Combined",
+      "source_commit": "61611979ed56768b7afb696437c1e29ef2ebd9fc",
+      "source_path": "DeepBoostedJet/V02/full/resnet.onnx",
+      "description": "Real CERN CMS DeepBoostedJet (DeepAK8) 17-class ResNet1D (27 Conv, 2 GAP, 2 Gemm, B=4) in qdq_int8. Dropout removed and BN(eps=2e-5) algebraically folded to Mul+Add.",
+      "input_recipe": "CMS empirical BN-matched Gaussian (mean + 0.35*std*N(0,1), seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.137452,
+        "mean_abs_err_vs_fp32": 0.009336,
+        "cosine_sim_vs_fp32": 0.991507,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 520818,
+      "sha256": "491aa33862d0d4f3cc982b460dc86183eb71872323fb61d1249bb5a9b7435213",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 271,
+      "num_initializers": 200,
+      "inputs": [
+        {
+          "name": "pfcand",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            42,
+            100,
+            1
+          ]
+        },
+        {
+          "name": "sv",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            15,
+            7,
+            1
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "softmax",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            17
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 34,
+        "Concat": 1,
+        "Conv": 27,
+        "DequantizeLinear": 91,
+        "Flatten": 4,
+        "Gemm": 2,
+        "GlobalAveragePool": 2,
+        "Mul": 24,
+        "QuantizeLinear": 62,
+        "Relu": 23,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "cms_deepak8_qdq_fp8",
+      "family": "cms_deepak8",
+      "filename": "cms_deepak8_qdq_fp8.onnx",
+      "format": "qdq_fp8",
+      "provenance": "derived_from_downloaded_cern_pretrained",
+      "source_repo": "https://github.com/cms-data/RecoBTag-Combined",
+      "source_commit": "61611979ed56768b7afb696437c1e29ef2ebd9fc",
+      "source_path": "DeepBoostedJet/V02/full/resnet.onnx",
+      "description": "Real CERN CMS DeepBoostedJet (DeepAK8) 17-class ResNet1D (27 Conv, 2 GAP, 2 Gemm, B=4) in qdq_fp8. Dropout removed and BN(eps=2e-5) algebraically folded to Mul+Add.",
+      "input_recipe": "CMS empirical BN-matched Gaussian (mean + 0.35*std*N(0,1), seed=433)",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.175704,
+        "mean_abs_err_vs_fp32": 0.009881,
+        "cosine_sim_vs_fp32": 0.991601,
+        "top1_match_pct_vs_fp32": 100.0,
+        "ort_graph_opt": "ORT_DISABLE_ALL (avoids ORT 1.32 CPU QDQ FP8 Gemm optimizer bug)"
+      },
+      "size_bytes": 507001,
+      "sha256": "d5100b0f7e655864e16bea7372ac3cd444559995a504f15520716f1f95d4ed13",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 271,
+      "num_initializers": 171,
+      "inputs": [
+        {
+          "name": "pfcand",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            42,
+            100,
+            1
+          ]
+        },
+        {
+          "name": "sv",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            15,
+            7,
+            1
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "softmax",
+          "dtype": "FLOAT",
+          "shape": [
+            4,
+            17
+          ]
+        }
+      ],
+      "ops": {
+        "Add": 34,
+        "Concat": 1,
+        "Conv": 27,
+        "DequantizeLinear": 91,
+        "Flatten": 4,
+        "Gemm": 2,
+        "GlobalAveragePool": 2,
+        "Mul": 24,
+        "QuantizeLinear": 62,
+        "Relu": 23,
+        "Softmax": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "higgs_mlp_fp32",
+      "family": "higgs_mlp",
+      "filename": "higgs_mlp_fp32.onnx",
+      "format": "fp32",
+      "provenance": "exported_physics_architecture",
+      "reference_architecture": "https://github.com/root-project/root/blob/master/tutorials/machine_learning/TMVA_SOFIE_PyTorch_HiggsModel.py",
+      "description": "Locally trained CERN ROOT Higgs Boson Classifier MLP (7->64->64->1, Gemm+Relu+Sigmoid, B=64, synthetic test acc=85.9%) in fp32. Exercises PR #104 Sigmoid, #105 FP8, #110 BF16.",
+      "input_recipe": "7 invariant-mass observables (m_jj..m_wwbb), shape=[64,7], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.0,
+        "mean_abs_err_vs_fp32": 0.0,
+        "cosine_sim_vs_fp32": 1.0,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 19468,
+      "sha256": "c20fe638b9f3c3f9cdb582ff1a78def6b88df9a4842417c11428fc6c503cacb4",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 6,
+      "num_initializers": 6,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            7
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            1
+          ]
+        }
+      ],
+      "ops": {
+        "Gemm": 3,
+        "Relu": 2,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "higgs_mlp_qdq_int8",
+      "family": "higgs_mlp",
+      "filename": "higgs_mlp_qdq_int8.onnx",
+      "format": "qdq_int8",
+      "provenance": "exported_physics_architecture",
+      "reference_architecture": "https://github.com/root-project/root/blob/master/tutorials/machine_learning/TMVA_SOFIE_PyTorch_HiggsModel.py",
+      "description": "Locally trained CERN ROOT Higgs Boson Classifier MLP (7->64->64->1, Gemm+Relu+Sigmoid, B=64, synthetic test acc=85.9%) in qdq_int8. Exercises PR #104 Sigmoid, #105 FP8, #110 BF16.",
+      "input_recipe": "7 invariant-mass observables (m_jj..m_wwbb), shape=[64,7], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.077148,
+        "mean_abs_err_vs_fp32": 0.008383,
+        "cosine_sim_vs_fp32": 0.999715,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 6478,
+      "sha256": "a1e7a45c3253cca7555d1b16c2517371c7157c74101615b2ecb53d719050d189",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 19,
+      "num_initializers": 16,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            7
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            1
+          ]
+        }
+      ],
+      "ops": {
+        "DequantizeLinear": 8,
+        "Gemm": 3,
+        "QuantizeLinear": 5,
+        "Relu": 2,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "higgs_mlp_qdq_fp8",
+      "family": "higgs_mlp",
+      "filename": "higgs_mlp_qdq_fp8.onnx",
+      "format": "qdq_fp8",
+      "provenance": "exported_physics_architecture",
+      "reference_architecture": "https://github.com/root-project/root/blob/master/tutorials/machine_learning/TMVA_SOFIE_PyTorch_HiggsModel.py",
+      "description": "Locally trained CERN ROOT Higgs Boson Classifier MLP (7->64->64->1, Gemm+Relu+Sigmoid, B=64, synthetic test acc=85.9%) in qdq_fp8. Exercises PR #104 Sigmoid, #105 FP8, #110 BF16.",
+      "input_recipe": "7 invariant-mass observables (m_jj..m_wwbb), shape=[64,7], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.193878,
+        "mean_abs_err_vs_fp32": 0.03482,
+        "cosine_sim_vs_fp32": 0.995935,
+        "top1_match_pct_vs_fp32": 95.31,
+        "ort_graph_opt": "ORT_DISABLE_ALL (avoids ORT 1.32 CPU QDQ FP8 Gemm optimizer bug)"
+      },
+      "size_bytes": 6261,
+      "sha256": "dba1ed2cdcdd69e110b1f1ae6a1fd79868ccbf0afa3dd88c5737385908044e8a",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 15,
+      "num_initializers": 13,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            7
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            1
+          ]
+        }
+      ],
+      "ops": {
+        "DequantizeLinear": 6,
+        "Gemm": 3,
+        "QuantizeLinear": 3,
+        "Relu": 2,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "higgs_mlp_fp16",
+      "family": "higgs_mlp",
+      "filename": "higgs_mlp_fp16.onnx",
+      "format": "fp16",
+      "provenance": "exported_physics_architecture",
+      "reference_architecture": "https://github.com/root-project/root/blob/master/tutorials/machine_learning/TMVA_SOFIE_PyTorch_HiggsModel.py",
+      "description": "Locally trained CERN ROOT Higgs Boson Classifier MLP (7->64->64->1, Gemm+Relu+Sigmoid, B=64, synthetic test acc=85.9%) in fp16. Exercises PR #104 Sigmoid, #105 FP8, #110 BF16.",
+      "input_recipe": "7 invariant-mass observables (m_jj..m_wwbb), shape=[64,7], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.000323,
+        "mean_abs_err_vs_fp32": 7.3e-05,
+        "cosine_sim_vs_fp32": 1.0,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 10074,
+      "sha256": "d83c6083fe6a5fbc19e0bc5fc45bd0bd16b2953b1e96c2e96e14afcc8a34d4d9",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        }
+      ],
+      "num_nodes": 8,
+      "num_initializers": 6,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            7
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            1
+          ]
+        }
+      ],
+      "ops": {
+        "Cast": 2,
+        "Gemm": 3,
+        "Relu": 2,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "higgs_mlp_bf16",
+      "family": "higgs_mlp",
+      "filename": "higgs_mlp_bf16.onnx",
+      "format": "bf16",
+      "provenance": "exported_physics_architecture",
+      "reference_architecture": "https://github.com/root-project/root/blob/master/tutorials/machine_learning/TMVA_SOFIE_PyTorch_HiggsModel.py",
+      "description": "Locally trained CERN ROOT Higgs Boson Classifier MLP (7->64->64->1, Gemm+Relu+Sigmoid, B=64, synthetic test acc=85.9%) in bf16. Exercises PR #104 Sigmoid, #105 FP8, #110 BF16.",
+      "input_recipe": "7 invariant-mass observables (m_jj..m_wwbb), shape=[64,7], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": false,
+        "note": "ORT CPU does not implement BF16 Gemm; validated via onnx.checker."
+      },
+      "size_bytes": 10074,
+      "sha256": "a2e8f8f5ed219229f7820d2cb745d75661a08d49e77068c4e5fd19fb97e3f835",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        }
+      ],
+      "num_nodes": 8,
+      "num_initializers": 6,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            7
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            64,
+            1
+          ]
+        }
+      ],
+      "ops": {
+        "Cast": 2,
+        "Gemm": 3,
+        "Relu": 2,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_conv_deepsets_fp32",
+      "family": "lhc_jet_conv_deepsets",
+      "filename": "lhc_jet_conv_deepsets_fp32.onnx",
+      "format": "fp32",
+      "provenance": "exported_physics_architecture",
+      "description": "Locally trained LHC Jet Constituent Conv1D+DeepSets tagger ([16,16,32]->[16,5], synthetic test acc=100.0%) in fp32. Exercises ALL team PRs: #104 LeakyRelu+Sigmoid, #105 FP8 matmulFp8Fp8, #108 ReduceMean, #109 MaxPool, #110 BF16.",
+      "input_recipe": "16 constituent features x 32 particles, shape=[16,16,32], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.0,
+        "mean_abs_err_vs_fp32": 0.0,
+        "cosine_sim_vs_fp32": 1.0,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 40963,
+      "sha256": "6394cea178a0b32e87561b801782cf8dd740839f3d0ebc22ad06abb12953c335",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 10,
+      "num_initializers": 9,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            16,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Conv": 2,
+        "Gemm": 2,
+        "LeakyRelu": 2,
+        "MaxPool": 1,
+        "ReduceMean": 1,
+        "Relu": 1,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_conv_deepsets_qdq_int8",
+      "family": "lhc_jet_conv_deepsets",
+      "filename": "lhc_jet_conv_deepsets_qdq_int8.onnx",
+      "format": "qdq_int8",
+      "provenance": "exported_physics_architecture",
+      "description": "Locally trained LHC Jet Constituent Conv1D+DeepSets tagger ([16,16,32]->[16,5], synthetic test acc=100.0%) in qdq_int8. Exercises ALL team PRs: #104 LeakyRelu+Sigmoid, #105 FP8 matmulFp8Fp8, #108 ReduceMean, #109 MaxPool, #110 BF16.",
+      "input_recipe": "16 constituent features x 32 particles, shape=[16,16,32], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.004756,
+        "mean_abs_err_vs_fp32": 0.001036,
+        "cosine_sim_vs_fp32": 0.999995,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 12801,
+      "sha256": "9e476df504bc9d4524ee69ad1101f9ccfec1e5bdb60e8b2055784408016d4a23",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 34,
+      "num_initializers": 23,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            16,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Conv": 2,
+        "DequantizeLinear": 14,
+        "Gemm": 2,
+        "LeakyRelu": 2,
+        "MaxPool": 1,
+        "QuantizeLinear": 10,
+        "ReduceMean": 1,
+        "Relu": 1,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_conv_deepsets_qdq_fp8",
+      "family": "lhc_jet_conv_deepsets",
+      "filename": "lhc_jet_conv_deepsets_qdq_fp8.onnx",
+      "format": "qdq_fp8",
+      "provenance": "exported_physics_architecture",
+      "description": "Locally trained LHC Jet Constituent Conv1D+DeepSets tagger ([16,16,32]->[16,5], synthetic test acc=100.0%) in qdq_fp8. Exercises ALL team PRs: #104 LeakyRelu+Sigmoid, #105 FP8 matmulFp8Fp8, #108 ReduceMean, #109 MaxPool, #110 BF16.",
+      "input_recipe": "16 constituent features x 32 particles, shape=[16,16,32], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 0.008935,
+        "mean_abs_err_vs_fp32": 0.000668,
+        "cosine_sim_vs_fp32": 0.999994,
+        "top1_match_pct_vs_fp32": 100.0,
+        "ort_graph_opt": "ORT_DISABLE_ALL (avoids ORT 1.32 CPU QDQ FP8 Gemm optimizer bug)"
+      },
+      "size_bytes": 12367,
+      "sha256": "11196e9f2a479fc2df113eeecd409ece09a630374511b527d41bec2918848ac3",
+      "ir_version": 9,
+      "opsets": [
+        {
+          "ai.onnx": 19
+        }
+      ],
+      "num_nodes": 26,
+      "num_initializers": 18,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            16,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Conv": 2,
+        "DequantizeLinear": 10,
+        "Gemm": 2,
+        "LeakyRelu": 2,
+        "MaxPool": 1,
+        "QuantizeLinear": 6,
+        "ReduceMean": 1,
+        "Relu": 1,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_conv_deepsets_fp16",
+      "family": "lhc_jet_conv_deepsets",
+      "filename": "lhc_jet_conv_deepsets_fp16.onnx",
+      "format": "fp16",
+      "provenance": "exported_physics_architecture",
+      "description": "Locally trained LHC Jet Constituent Conv1D+DeepSets tagger ([16,16,32]->[16,5], synthetic test acc=100.0%) in fp16. Exercises ALL team PRs: #104 LeakyRelu+Sigmoid, #105 FP8 matmulFp8Fp8, #108 ReduceMean, #109 MaxPool, #110 BF16.",
+      "input_recipe": "16 constituent features x 32 particles, shape=[16,16,32], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": true,
+        "all_finite": true,
+        "nonzero_output": true,
+        "max_abs_err_vs_fp32": 4.1e-05,
+        "mean_abs_err_vs_fp32": 4e-06,
+        "cosine_sim_vs_fp32": 1.0,
+        "top1_match_pct_vs_fp32": 100.0
+      },
+      "size_bytes": 21002,
+      "sha256": "f0bfe5a673f3bd10b4b82bcc711158464da2b7f029c8efe05a97a1a42fad3ba2",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        }
+      ],
+      "num_nodes": 12,
+      "num_initializers": 9,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            16,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Cast": 2,
+        "Conv": 2,
+        "Gemm": 2,
+        "LeakyRelu": 2,
+        "MaxPool": 1,
+        "ReduceMean": 1,
+        "Relu": 1,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    },
+    {
+      "id": "lhc_jet_conv_deepsets_bf16",
+      "family": "lhc_jet_conv_deepsets",
+      "filename": "lhc_jet_conv_deepsets_bf16.onnx",
+      "format": "bf16",
+      "provenance": "exported_physics_architecture",
+      "description": "Locally trained LHC Jet Constituent Conv1D+DeepSets tagger ([16,16,32]->[16,5], synthetic test acc=100.0%) in bf16. Exercises ALL team PRs: #104 LeakyRelu+Sigmoid, #105 FP8 matmulFp8Fp8, #108 ReduceMean, #109 MaxPool, #110 BF16.",
+      "input_recipe": "16 constituent features x 32 particles, shape=[16,16,32], seed=433",
+      "sofie_expected_compatible": true,
+      "ort_validation": {
+        "ort_cpu_supported": false,
+        "note": "ORT CPU does not implement BF16 Conv/Gemm; validated via onnx.checker."
+      },
+      "size_bytes": 21002,
+      "sha256": "d23e6e2cb3414f18d80c3f8e87f27e5ddc7ec22ab3ef62c037b8ea7b4f13024c",
+      "ir_version": 10,
+      "opsets": [
+        {
+          "ai.onnx": 21
+        }
+      ],
+      "num_nodes": 12,
+      "num_initializers": 9,
+      "inputs": [
+        {
+          "name": "input",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            16,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "dtype": "FLOAT",
+          "shape": [
+            16,
+            5
+          ]
+        }
+      ],
+      "ops": {
+        "Cast": 2,
+        "Conv": 2,
+        "Gemm": 2,
+        "LeakyRelu": 2,
+        "MaxPool": 1,
+        "ReduceMean": 1,
+        "Relu": 1,
+        "Sigmoid": 1
+      },
+      "onnx_checker_ok": true,
+      "onnx_checker_error": null
+    }
+  ],
+  "reference_inputs_file": "reference_inputs.npz",
+  "reference_inputs_sha256": "84607b89854ef1898088fbfe5f37eb913d97ab21ff8c44eeafd02af2e8fcefbb"
+}
