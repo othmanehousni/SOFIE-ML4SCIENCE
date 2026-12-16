@@ -1,0 +1,446 @@
+=== sofieBLAS Test Suite Run ===
+Timestamp (UTC): 2026-12-16T22:50:06Z
+Host CPU: AMD Ryzen 7 7735HS with Radeon Graphics
+CUDA GPU: none detected (nvidia-smi/nvcc absent; sofieBLAS.cuda skipped by CMake AUTO)
+HIP GPU: none detected (rocm_agent_enumerator absent; sofieBLAS.hip skipped by CMake AUTO)
+
+=== CMake Configure Output ===
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- sofieBLAS: no NVIDIA GPU found, CUDA targets disabled (SOFIEBLAS_ENABLE_CUDA=ON builds them anyway)
+-- sofieBLAS: no AMD GPU found, HIP targets disabled (SOFIEBLAS_ENABLE_HIP=ON builds them anyway)
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- sofieBLAS: using CPU BLAS library OpenBLAS (/mnt/c/Users/tazze/Documents/Codex/2026-11-30/salam-j-esper-2/work/build-deps/local/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblas.so)
+-- Configuring done (6.0s)
+-- Generating done (0.4s)
+-- Build files have been written to: /tmp/swarm-sofie-blas/build
+
+=== CTest Execution ===
+Internal ctest changing into directory: /tmp/swarm-sofie-blas/build
+UpdateCTestConfiguration  from :/tmp/swarm-sofie-blas/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/swarm-sofie-blas/build/DartConfiguration.tcl
+Test project /tmp/swarm-sofie-blas/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: sofieBLAS.cpu
+
+1: Test command: /tmp/swarm-sofie-blas/build/tests/test_cpu
+1: Working Directory: /tmp/swarm-sofie-blas/build/tests
+1: Test timeout computed to be: 10000000
+1: 
+1: === CPU Tests ===
+1:   PASS  cpu::matmul NN
+1:   PASS  cpu::matmul TN
+1:   PASS  cpu::matmul NT
+1:   PASS  cpu::matmul TT
+1:   PASS  cpu::matmul alpha=2.5
+1:   PASS  cpu::matmul beta=0.5
+1:   PASS  cpu::gemm NN beta=0
+1:   PASS  cpu::gemm NN beta=1
+1:   PASS  cpu::gemm TN
+1:   PASS  cpu::gemmrelu all-positive
+1:   PASS  cpu::gemmrelu alpha=-1 (clamped)
+1:   PASS  cpu::gemmrelu with mixed bias
+1:   PASS  cpu::gemmgelu NN
+1:   PASS  cpu::gemmgelu with bias
+1:   PASS  cpu::gemmgelu TN
+1:   PASS  cpu::matmul zero-A
+1:   PASS  cpu::int8Matmul NN
+1:   PASS  cpu::int8Matmul TN
+1:   PASS  cpu::int8Matmul NT
+1:   PASS  cpu::int8Matmul TT
+1:   PASS  cpu::int8Matmul zero-A
+1:   PASS  cpu::matmul ld NN
+1:   PASS  cpu::gemmrelu ld NN
+1:   PASS  cpu::matmul ld TN
+1:   PASS  cpu::gemmrelu ld TN
+1:   PASS  cpu::gemmStridedBatched epilogue A shared 1
+1:   PASS  cpu::gemmStridedBatched epilogue A shared 2
+1:   PASS  cpu::gemmStridedBatched epilogue A shared 3
+1:   PASS  cpu::gemmStridedBatched epilogue A shared 4
+1:   PASS  cpu::gemmStridedBatched epilogue A shared 5
+1:   PASS  cpu::gemmStridedBatched epilogue B shared 1
+1:   PASS  cpu::gemmStridedBatched epilogue B shared 2
+1:   PASS  cpu::gemmStridedBatched epilogue B shared 3
+1:   PASS  cpu::gemmStridedBatched epilogue B shared 4
+1:   PASS  cpu::gemmStridedBatched epilogue B shared 5
+1:   PASS  cpu::matmul identity×X=X
+1: 
+1: === CPU quantized tests ===
+1:   PASS  cpu::quantization option
+1:   PASS  cpu::int8Matmul int8 out NN (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out raw NN (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out TN ties (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out raw TN ties (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out NT bias ties (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out raw NT bias ties (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out TT relu bias (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out raw TT relu bias (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out relu (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out raw relu (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out gelu (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out raw gelu (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out gelu (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out raw gelu (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out saturated (0 tie flips)
+1:   PASS  cpu::int8Matmul int8 out raw saturated (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha epilogue 0 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha epilogue 1 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha epilogue 2 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha epilogue 3 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha epilogue 4 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha epilogue 5 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha raw, null bias (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched int32 A shared
+1:   PASS  cpu::int8MatmulStridedBatched int8 relu bias A shared (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched int32 B shared
+1:   PASS  cpu::int8MatmulStridedBatched int8 relu bias B shared (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.000 epilogue 0 (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.000 epilogue 0 C unchanged
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.000 epilogue 0 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.000 epilogue 0 C unchanged
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.000 epilogue 0 (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.000 epilogue 0 C unchanged
+1:   PASS  cpu::int8Matmul separate C beta=0.000 epilogue 1 (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.000 epilogue 1 C unchanged
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.000 epilogue 1 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.000 epilogue 1 C unchanged
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.000 epilogue 1 (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.000 epilogue 1 C unchanged
+1:   PASS  cpu::int8Matmul separate C beta=0.000 epilogue 2 (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.000 epilogue 2 C unchanged
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.000 epilogue 2 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.000 epilogue 2 C unchanged
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.000 epilogue 2 (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.000 epilogue 2 C unchanged
+1:   PASS  cpu::int8Matmul separate C beta=0.000 epilogue 4 (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.000 epilogue 4 C unchanged
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.000 epilogue 4 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.000 epilogue 4 C unchanged
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.000 epilogue 4 (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.000 epilogue 4 C unchanged
+1:   PASS  cpu::int8Matmul separate C beta=0.375 epilogue 0 (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.375 epilogue 0 C unchanged
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.375 epilogue 0 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.375 epilogue 0 C unchanged
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.375 epilogue 0 (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.375 epilogue 0 C unchanged
+1:   PASS  cpu::int8Matmul separate C beta=0.375 epilogue 1 (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.375 epilogue 1 C unchanged
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.375 epilogue 1 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.375 epilogue 1 C unchanged
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.375 epilogue 1 (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.375 epilogue 1 C unchanged
+1:   PASS  cpu::int8Matmul separate C beta=0.375 epilogue 2 (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.375 epilogue 2 C unchanged
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.375 epilogue 2 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.375 epilogue 2 C unchanged
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.375 epilogue 2 (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.375 epilogue 2 C unchanged
+1:   PASS  cpu::int8Matmul separate C beta=0.375 epilogue 4 (0 tie flips)
+1:   PASS  cpu::int8Matmul separate C beta=0.375 epilogue 4 C unchanged
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.375 epilogue 4 (0 tie flips)
+1:   PASS  cpu::int8MatmulVectorAlpha separate C beta=0.375 epilogue 4 C unchanged
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.375 epilogue 4 (0 tie flips)
+1:   PASS  cpu::int8MatmulStridedBatched separate C beta=0.375 epilogue 4 C unchanged
+1:   PASS  cpu::fp8 E4M3 / bf16 conversions
+1:   PASS  cpu::fp8 E5M2 conversions
+1:   PASS  cpu::matmulFp8Fp32 TN epilogue 0
+1:   PASS  cpu::matmulFp8Fp8 TN epilogue 0
+1:   PASS  cpu::matmulFp8Fp32 NN epilogue 0
+1:   PASS  cpu::matmulFp8Fp8 NN epilogue 0
+1:   PASS  cpu::matmulFp8Fp32 TN epilogue 1
+1:   PASS  cpu::matmulFp8Fp8 TN epilogue 1
+1:   PASS  cpu::matmulFp8Fp32 NN epilogue 1
+1:   PASS  cpu::matmulFp8Fp8 NN epilogue 1
+1:   PASS  cpu::matmulFp8Fp32 TN epilogue 2
+1:   PASS  cpu::matmulFp8Fp8 TN epilogue 2
+1:   PASS  cpu::matmulFp8Fp32 NN epilogue 2
+1:   PASS  cpu::matmulFp8Fp8 NN epilogue 2
+1:   PASS  cpu::matmulFp8Fp32 TN epilogue 3
+1:   PASS  cpu::matmulFp8Fp8 TN epilogue 3
+1:   PASS  cpu::matmulFp8Fp32 NN epilogue 3
+1:   PASS  cpu::matmulFp8Fp8 NN epilogue 3
+1:   PASS  cpu::matmulFp8Fp32 TN epilogue 4
+1:   PASS  cpu::matmulFp8Fp8 TN epilogue 4
+1:   PASS  cpu::matmulFp8Fp32 NN epilogue 4
+1:   PASS  cpu::matmulFp8Fp8 NN epilogue 4
+1:   PASS  cpu::matmulFp8Fp32 TN epilogue 5
+1:   PASS  cpu::matmulFp8Fp8 TN epilogue 5
+1:   PASS  cpu::matmulFp8Fp32 NN epilogue 5
+1:   PASS  cpu::matmulFp8Fp8 NN epilogue 5
+1:   PASS  cpu::matmulFp8Fp32StridedBatched A shared, relu bias
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 0
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 0 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 1
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 1 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 2
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 2 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 3
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 3 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 4
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 4 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 5
+1:   PASS  cpu::FP8 E5M2 x E5M2 TN epilogue 5 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 0
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 0 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 1
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 1 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 2
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 2 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 3
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 3 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 4
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 4 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 5
+1:   PASS  cpu::FP8 E5M2 x E5M2 NN epilogue 5 E4M3 output
+1:   PASS  cpu::FP8 batched E5M2 x E5M2 A shared
+1:   PASS  cpu::FP8 batched E5M2 x E5M2 B shared
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 0
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 0 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 1
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 1 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 2
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 2 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 3
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 3 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 4
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 4 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 5
+1:   PASS  cpu::FP8 E5M2 x E4M3 TN epilogue 5 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 0
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 0 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 1
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 1 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 2
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 2 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 3
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 3 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 4
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 4 E4M3 output
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 5
+1:   PASS  cpu::FP8 E5M2 x E4M3 NN epilogue 5 E4M3 output
+1:   PASS  cpu::FP8 batched E5M2 x E4M3 A shared
+1:   PASS  cpu::FP8 batched E5M2 x E4M3 B shared
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 0
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 0 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 1
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 1 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 2
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 2 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 3
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 3 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 4
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 4 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 5
+1:   PASS  cpu::FP8 E4M3 x E5M2 TN epilogue 5 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 0
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 0 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 1
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 1 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 2
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 2 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 3
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 3 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 4
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 4 E4M3 output
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 5
+1:   PASS  cpu::FP8 E4M3 x E5M2 NN epilogue 5 E4M3 output
+1:   PASS  cpu::FP8 batched E4M3 x E5M2 A shared
+1:   PASS  cpu::FP8 batched E4M3 x E5M2 B shared
+1: 
+1: === CPU fp16 tests ===
+1:   PASS  cpu::fp16 conversions
+1:   PASS  cpu::matmulFp16Fp32 NN
+1:   PASS  cpu::matmulFp16Fp16 NN
+1:   PASS  cpu::matmulFp16Fp32 TN
+1:   PASS  cpu::matmulFp16Fp16 TN
+1:   PASS  cpu::matmulFp16Fp32 NT
+1:   PASS  cpu::matmulFp16Fp16 NT
+1:   PASS  cpu::matmulFp16Fp32 TT
+1:   PASS  cpu::matmulFp16Fp16 TT
+1:   PASS  cpu::matmulFp16Fp32 alpha=0.5 beta=1
+1:   PASS  cpu::matmulFp16Fp16 alpha=0.5 beta=1
+1:   PASS  cpu::matmulFp16Fp32 bias
+1:   PASS  cpu::matmulFp16Fp16 bias
+1:   PASS  cpu::matmulFp16Fp32 relu bias
+1:   PASS  cpu::matmulFp16Fp16 relu bias
+1:   PASS  cpu::matmulFp16Fp32 relu
+1:   PASS  cpu::matmulFp16Fp16 relu
+1:   PASS  cpu::matmulFp16Fp32 gelu bias
+1:   PASS  cpu::matmulFp16Fp16 gelu bias
+1:   PASS  cpu::matmulFp16Fp32 gelu
+1:   PASS  cpu::matmulFp16Fp16 gelu
+1:   PASS  cpu::matmulFp16Fp32 alpaka buffers
+1:   PASS  cpu::matmulFp16Fp32 sum kept in float (2055)
+1:   PASS  cpu::matmulFp16Fp16 rounded to half at the end (2056)
+1:   PASS  cpu::matmulFp16Fp32 null bias
+1:   PASS  cpu::matmulFp16Fp16 null bias
+1:   PASS  cpu::matmulFp16Fp32 bias epilogue without a bias throws
+1:   PASS  cpu::matmulFp16Fp32StridedBatched A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp32StridedBatched A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp32StridedBatched A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp32StridedBatched A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp32StridedBatched A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp32StridedBatched A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp32StridedBatched B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulFp16Fp32StridedBatched B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulFp16Fp32StridedBatched B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulFp16Fp32StridedBatched B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulFp16Fp32StridedBatched B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulFp16Fp32StridedBatched B shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched rounded once B shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp32StridedBatched separate C B shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched separate C B shared beta=1 epilogue 2
+1:   PASS  cpu::matmulFp16Fp16StridedBatched C unchanged B shared beta=1 epilogue 2
+1: 
+1: === CPU bf16 tests ===
+1:   PASS  cpu::bf16 conversions
+1:   PASS  cpu::matmulBf16Fp32 NN
+1:   PASS  cpu::matmulBf16Bf16 NN
+1:   PASS  cpu::matmulBf16Fp32 TN
+1:   PASS  cpu::matmulBf16Bf16 TN
+1:   PASS  cpu::matmulBf16Fp32 NT
+1:   PASS  cpu::matmulBf16Bf16 NT
+1:   PASS  cpu::matmulBf16Fp32 TT
+1:   PASS  cpu::matmulBf16Bf16 TT
+1:   PASS  cpu::matmulBf16Fp32 alpha=0.5 beta=1
+1:   PASS  cpu::matmulBf16Bf16 alpha=0.5 beta=1
+1:   PASS  cpu::matmulBf16Fp32 bias
+1:   PASS  cpu::matmulBf16Bf16 bias
+1:   PASS  cpu::matmulBf16Fp32 relu bias
+1:   PASS  cpu::matmulBf16Bf16 relu bias
+1:   PASS  cpu::matmulBf16Fp32 relu
+1:   PASS  cpu::matmulBf16Bf16 relu
+1:   PASS  cpu::matmulBf16Fp32 gelu bias
+1:   PASS  cpu::matmulBf16Bf16 gelu bias
+1:   PASS  cpu::matmulBf16Fp32 gelu
+1:   PASS  cpu::matmulBf16Bf16 gelu
+1:   PASS  cpu::matmulBf16Fp32 alpaka buffers
+1:   PASS  cpu::matmulBf16Fp32 sum kept in float (263)
+1:   PASS  cpu::matmulBf16Bf16 rounded to bf16 at the end (264)
+1:   PASS  cpu::matmulBf16Fp32 null bias
+1:   PASS  cpu::matmulBf16Bf16 null bias
+1:   PASS  cpu::matmulBf16Bf16 bias epilogue without a bias throws
+1:   PASS  cpu::matmulBf16Fp32StridedBatched A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged A shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Fp32StridedBatched A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged A shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Fp32StridedBatched A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged A shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Fp32StridedBatched A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged A shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Fp32StridedBatched A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged A shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Fp32StridedBatched A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged A shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Fp32StridedBatched B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged B shared beta=0 epilogue 0
+1:   PASS  cpu::matmulBf16Fp32StridedBatched B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged B shared beta=0 epilogue 1
+1:   PASS  cpu::matmulBf16Fp32StridedBatched B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged B shared beta=0 epilogue 2
+1:   PASS  cpu::matmulBf16Fp32StridedBatched B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged B shared beta=1 epilogue 0
+1:   PASS  cpu::matmulBf16Fp32StridedBatched B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged B shared beta=1 epilogue 1
+1:   PASS  cpu::matmulBf16Fp32StridedBatched B shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched rounded once B shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Fp32StridedBatched separate C B shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched separate C B shared beta=1 epilogue 2
+1:   PASS  cpu::matmulBf16Bf16StridedBatched C unchanged B shared beta=1 epilogue 2
+1: 
+1: All tests passed.
+1/1 Test #1: sofieBLAS.cpu ....................   Passed    0.17 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.17 sec
