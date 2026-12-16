@@ -59,6 +59,15 @@ std::string QuantStorePlan::StoreStatements(const std::string &valueVar, const s
                 hi + " : " + valueVar + ");\n";
          break;
       }
+      case QuantEpilogueStep::Kind::LeakyRelu:
+         out += indent + valueVar + " = " + valueVar + " < 0.0 ? " + ExactDoubleLiteral(step.alpha) + " * " + valueVar +
+                " : " + valueVar + ";\n";
+         break;
+      case QuantEpilogueStep::Kind::Sigmoid:
+         // In float, as the float Sigmoid operator computes it; `acc` is the absorbing kernel's.
+         out += indent + valueVar + " = static_cast<double>(1.0f / (1.0f + SOFIE_DEVICE_exp(acc, -static_cast<float>(" +
+                valueVar + "))));\n";
+         break;
       case QuantEpilogueStep::Kind::Residual:
          if (residualElement.empty())
             throw std::logic_error("SOFIE quantization: a residual step in a kernel without a residual operand");
@@ -95,14 +104,15 @@ bool QuantStorePlan::IsPlainCodes(ETensorType type) const
 {
    if (form != EQuantForm::Codes || !spec)
       return false;
-   // Unscaled fp16: the epilogue's float-to-half conversion (nearest even, overflow to infinity)
-   // is EncodeFp16Scaled with scale 1.
-   const bool unscaledFp16 = spec->encoding == EQuantEncoding::FP16 && type == ETensorType::FLOAT16 &&
+   // Unscaled fp16 / bf16: the epilogue's float-to-16-bit conversion (nearest even, overflow to
+   // infinity) matches EncodeFp16Scaled / EncodeBf16Scaled with scale 1.
+   const bool unscaledHalf = ((spec->encoding == EQuantEncoding::FP16 && type == ETensorType::FLOAT16) ||
+                              (spec->encoding == EQuantEncoding::BF16 && type == ETensorType::BFLOAT16)) &&
                              spec->CodeType() == type && spec->IsPerTensor() && spec->Scale() == 1.0;
    // E4M3 on a power-of-two scale: the library's exact multiply by 1 / scale, then its saturating
    // nearest-even conversion, is EncodeE4M3Scaled.
    const bool pow2E4M3 = type == ETensorType::FLOAT8E4M3FN && spec->CodeType() == type && IsPowerOfTwoE4M3Grid(*spec);
-   if (!unscaledFp16 && !pow2E4M3 && !IsFullRangeIntegerGrid(*spec, type))
+   if (!unscaledHalf && !pow2E4M3 && !IsFullRangeIntegerGrid(*spec, type))
       return false;
    // The encode re-snaps an absorbed pair on the same grid; a pair on another grid needs a separate snap.
    for (const auto &step : steps)
