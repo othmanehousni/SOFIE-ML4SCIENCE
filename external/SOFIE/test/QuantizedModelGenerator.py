@@ -263,6 +263,54 @@ def emit_matmul_relu():
     )
 
 
+def emit_matmul_leakyrelu(mid_zero_point):
+    # ONNX Runtime's QDQ shape for a LeakyRelu: MatMul -> Q/DQ -> LeakyRelu -> Q, on an asymmetric
+    # and a symmetric middle grid; the MatMul absorbs the pair and the LeakyRelu on both.
+    m, k, n = 256, 64, 64
+    emit_qdq(
+        "ONNX_QDQ_QuantMatMul_LeakyRelu" + ("" if mid_zero_point else "_Symmetric"),
+        [
+            helper.make_node("DequantizeLinear", ["input", "input_scale", "zero_i8"], ["input_dq"]),
+            helper.make_node("DequantizeLinear", ["weight_q", "weight_scale", "zero_i8"], ["weight_dq"]),
+            helper.make_node("MatMul", ["input_dq", "weight_dq"], ["mm"]),
+            helper.make_node("QuantizeLinear", ["mm", "mid_scale", "mid_zp"], ["mm_q"]),
+            helper.make_node("DequantizeLinear", ["mm_q", "mid_scale", "mid_zp"], ["mm_dq"]),
+            helper.make_node("LeakyRelu", ["mm_dq"], ["act"], alpha=0.125),
+            helper.make_node("QuantizeLinear", ["act", "output_scale", "zero_i8"], ["output"]),
+        ],
+        [helper.make_tensor_value_info("input", TensorProto.INT8, [m, k])],
+        [helper.make_tensor_value_info("output", TensorProto.INT8, [m, n])],
+        [int8_codes("weight_q", [k, n]),
+         scalar_f("input_scale", 0.03125), scalar_f("weight_scale", 0.015625),
+         scalar_f("mid_scale", 0.03125), scalar_i8("mid_zp", mid_zero_point),
+         scalar_f("output_scale", 0.015625), scalar_i8("zero_i8", 0)],
+    )
+
+
+def emit_conv_sigmoid():
+    # Conv -> Q/DQ -> Sigmoid -> Q on ONNX Runtime's Sigmoid output grid (1/256, zero point -128):
+    # the conv absorbs the Sigmoid into its epilogue.
+    channels, length = 64, 256
+    emit_qdq(
+        "ONNX_QDQ_QuantConv_Sigmoid",
+        [
+            helper.make_node("DequantizeLinear", ["input", "input_scale", "zero_i8"], ["input_dq"]),
+            helper.make_node("DequantizeLinear", ["weight", "weight_scale", "zero_i8"], ["weight_dq"]),
+            helper.make_node("Conv", ["input_dq", "weight_dq"], ["conv"], group=1,
+                             kernel_shape=[1], pads=[0, 0], strides=[1]),
+            helper.make_node("QuantizeLinear", ["conv", "mid_scale", "zero_i8"], ["conv_q"]),
+            helper.make_node("DequantizeLinear", ["conv_q", "mid_scale", "zero_i8"], ["conv_dq"]),
+            helper.make_node("Sigmoid", ["conv_dq"], ["act"]),
+            helper.make_node("QuantizeLinear", ["act", "output_scale", "output_zp"], ["output"]),
+        ],
+        [helper.make_tensor_value_info("input", TensorProto.INT8, [1, channels, length])],
+        [helper.make_tensor_value_info("output", TensorProto.INT8, [1, channels, length])],
+        [int8_codes("weight", [channels, channels, 1]),
+         scalar_f("input_scale", 0.125), scalar_f("weight_scale", 0.0625), scalar_f("mid_scale", 0.25),
+         scalar_f("output_scale", 0.00390625), scalar_i8("output_zp", -128), scalar_i8("zero_i8", 0)],
+    )
+
+
 # ---- FP8 conv arms --------------------------------------------------------------------------
 
 def emit_fp8_conv(depthwise):
@@ -389,6 +437,42 @@ def emit_fp8_qdq_chain():
          fp8_zero_point(), scalar_f("unit_scale", 1.0)],
         opset=19, ir=9,
     )
+
+
+def emit_fp8_qdq_encoded_gemm():
+    # A Gemm + Relu written as an interior E4M3 pair and read back through an identity MatMul,
+    # so Y = E4M3(relu(x + bias) / y_scale) * y_scale. matmulFp8Fp8 writes the pair when that is
+    # the epilogue kernel's store: the power-of-two scale with a BF16-exact bias. The 7/64 scale
+    # and the bias value below BF16 precision keep the float path; the test puts inputs on ties
+    # that would round the other way if they did not.
+    m, k = 8, 16
+    eye = [1.0 if r == c else 0.0 for r in range(k) for c in range(k)]
+    for name, y_scale, override in [("FP8_QDQ_EncodedGemm", 0.25, None),
+                                    ("FP8_QDQ_EncodedGemmOddScale", 7.0 / 64.0, (0, 5.5)),
+                                    ("FP8_QDQ_EncodedGemmFloatBias", 0.25, (1, 2.0 + 2.0 ** -18))]:
+        bias = np.array([(float((i * 5 + 1) % 9) - 4.0) * 0.5 for i in range(k)], dtype=np.float32)
+        if override is not None:
+            bias[override[0]] = override[1]
+        emit_fp8(
+            name,
+            [
+                helper.make_node("QuantizeLinear", ["X", "x_scale", "fp8_zp"], ["x_q"]),
+                helper.make_node("DequantizeLinear", ["x_q", "x_scale", "fp8_zp"], ["x_dq"]),
+                helper.make_node("DequantizeLinear", ["w1_fp8", "unit_scale", "fp8_zp"], ["w1_dq"]),
+                helper.make_node("Gemm", ["x_dq", "w1_dq", "bias"], ["gemm"], alpha=1.0, beta=1.0, transB=1),
+                helper.make_node("Relu", ["gemm"], ["h"]),
+                helper.make_node("QuantizeLinear", ["h", "y_scale", "fp8_zp"], ["h_q"]),
+                helper.make_node("DequantizeLinear", ["h_q", "y_scale", "fp8_zp"], ["h_dq"]),
+                helper.make_node("DequantizeLinear", ["w2_fp8", "unit_scale", "fp8_zp"], ["w2_dq"]),
+                helper.make_node("MatMul", ["h_dq", "w2_dq"], ["Y"]),
+            ],
+            [helper.make_tensor_value_info("X", TensorProto.FLOAT, [m, k])],
+            [helper.make_tensor_value_info("Y", TensorProto.FLOAT, [m, k])],
+            [e4m3_codes("w1_fp8", eye, [k, k]), e4m3_codes("w2_fp8", eye, [k, k]), fp8_zero_point(),
+             scalar_f("x_scale", 1.0 / 32.0), scalar_f("unit_scale", 1.0), scalar_f("y_scale", y_scale),
+             numpy_helper.from_array(bias, "bias")],
+            opset=19, ir=9,
+        )
 
 
 def emit_asymmetric_gemm():
@@ -2020,9 +2104,13 @@ def main():
     emit_matmul_mlp()
     emit_fp8_qdq_matmul_relu_float()
     emit_matmul_relu()
+    emit_matmul_leakyrelu(mid_zero_point=5)
+    emit_matmul_leakyrelu(mid_zero_point=0)
+    emit_conv_sigmoid()
     emit_fp8_qdq_clipped_output()
     emit_fp8_qdq_matmul_relu_out()
     emit_fp8_qdq_chain()
+    emit_fp8_qdq_encoded_gemm()
     emit_asymmetric_gemm()
     emit_per_channel_conv()
     emit_asymmetric_elementwise_add()

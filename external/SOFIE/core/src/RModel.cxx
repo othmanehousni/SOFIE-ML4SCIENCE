@@ -949,8 +949,9 @@ void RModel::GenerateInitializedTensorInfo()
                     i.second.type() == ETensorType::FLOAT8E8M0) {
             fGC += GenerateConstantTensorCode<uint8_t>(i);
             fConstantTensorSize += length * sizeof(uint8_t);
-         } else if (i.second.type() == ETensorType::FLOAT16 || i.second.type() == ETensorType::BFLOAT16 || i.second.type() == ETensorType::UINT16) {
-            // FLOAT16 and BFLOAT16 hold 16-bit floating-point bit patterns.
+         } else if (i.second.type() == ETensorType::FLOAT16 || i.second.type() == ETensorType::BFLOAT16 ||
+                    i.second.type() == ETensorType::UINT16) {
+            // FLOAT16 and BFLOAT16 hold their bit patterns.
             fGC += GenerateConstantTensorCode<uint16_t>(i);
             fConstantTensorSize += length * sizeof(uint16_t);
          }
@@ -1932,7 +1933,7 @@ long RModel::WriteInitializedTensorsToFile(std::string filename) {
                   f << static_cast<int>(data[idx]) <<  ( (idx < length-1) ? " " : "\n" );
                }
             }
-            // FLOAT16 and BFLOAT16 tensors hold 16-bit bit patterns and are written as unsigned 16-bit integers.
+            // A FLOAT16 or BFLOAT16 tensor holds bit patterns and is written as unsigned 16-bit integers.
             else if (i.second.type() == ETensorType::FLOAT16 || i.second.type() == ETensorType::BFLOAT16) {
                const uint16_t * data = i.second.data<uint16_t>();
                for (size_t idx = 0; idx < length; idx++) {

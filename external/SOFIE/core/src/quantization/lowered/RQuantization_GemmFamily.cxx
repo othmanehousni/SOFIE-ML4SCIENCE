@@ -12,15 +12,19 @@ const QuantGemmTraits kInt8Traits{
    EQuantGemmFamily::Int8, "int8", ETensorType::INT8, ETensorType::INT32,
    /*kAlignment=*/4,       /*nAlignment=*/4,
    /*integerAccumulate=*/true, /*scalesInLibrary=*/false, /*fusedCodesOutput=*/true,
-   /*fusedBiasType=*/ETensorType::FLOAT, /*fusedExactOnly=*/false, /*addsResidual=*/true,
-   /*requiresOcpFloat8=*/false};
+   /*fusedBiasType=*/ETensorType::FLOAT, /*fusedExactOnly=*/false, /*fusedBatched=*/true,
+   /*addsResidual=*/true, /*requiresOcpFloat8=*/false};
 
+// float accumulation with the operand scales applied by the library. The fused call adds a BF16
+// bias and Relu in float, multiplies by 1 / sY and rounds to E4M3 once (nearest even,
+// saturating), which is the epilogue kernel's store when sY is a power of two and every bias
+// value is exact in BF16. It has no strided-batched form and no C yet.
 const QuantGemmTraits kE4M3Traits{
    EQuantGemmFamily::E4M3, "e4m3", ETensorType::FLOAT8E4M3FN, ETensorType::FLOAT,
    /*kAlignment=*/16,      /*nAlignment=*/4,
-   /*integerAccumulate=*/false, /*scalesInLibrary=*/true, /*fusedCodesOutput=*/false,
-   /*fusedBiasType=*/ETensorType::FLOAT, /*fusedExactOnly=*/false, /*addsResidual=*/false,
-   /*requiresOcpFloat8=*/true};
+   /*integerAccumulate=*/false, /*scalesInLibrary=*/true, /*fusedCodesOutput=*/true,
+   /*fusedBiasType=*/ETensorType::BFLOAT16, /*fusedExactOnly=*/true, /*fusedBatched=*/false,
+   /*addsResidual=*/false, /*requiresOcpFloat8=*/true};
 
 // fp32 accumulation, as ONNX Runtime's fp16 GEMMs; the operand scales (1 for native fp16) are
 // folded into the epilogue. The fused call adds an fp16 bias and Relu in float and rounds to
@@ -30,15 +34,8 @@ const QuantGemmTraits kFp16Traits{
    EQuantGemmFamily::Fp16, "fp16", ETensorType::FLOAT16, ETensorType::FLOAT,
    /*kAlignment=*/8,       /*nAlignment=*/8,
    /*integerAccumulate=*/false, /*scalesInLibrary=*/false, /*fusedCodesOutput=*/true,
-   /*fusedBiasType=*/ETensorType::FLOAT16, /*fusedExactOnly=*/true, /*addsResidual=*/true,
-   /*requiresOcpFloat8=*/false};
-
-const QuantGemmTraits kBf16Traits{
-   EQuantGemmFamily::Bf16, "bf16", ETensorType::BFLOAT16, ETensorType::FLOAT,
-   /*kAlignment=*/8,       /*nAlignment=*/8,
-   /*integerAccumulate=*/false, /*scalesInLibrary=*/false, /*fusedCodesOutput=*/true,
-   /*fusedBiasType=*/ETensorType::BFLOAT16, /*fusedExactOnly=*/true, /*addsResidual=*/true,
-   /*requiresOcpFloat8=*/false};
+   /*fusedBiasType=*/ETensorType::FLOAT16, /*fusedExactOnly=*/true, /*fusedBatched=*/true,
+   /*addsResidual=*/true, /*requiresOcpFloat8=*/false};
 
 // Narrower signed grids (int2..int7) also store int8 values and would multiply exactly on these
 // kernels; they are not selected yet because no test covers them.
@@ -54,9 +51,15 @@ bool IsPerTensorE4M3(const QuantSpec &spec)
 
 const std::string kBlasType = "typename std::remove_reference_t<decltype(blas)>::";
 
-std::string Fp8(const std::string &ptr)
+// Views `ptr` as the library's E4M3 type: const for operands, writable for an output.
+std::string Fp8(const std::string &ptr, bool writable = false)
 {
-   return "reinterpret_cast<" + kBlasType + "Fp8E4M3Type const *>(" + ptr + ")";
+   return "reinterpret_cast<" + kBlasType + (writable ? "Fp8E4M3Type *>(" : "Fp8E4M3Type const *>(") + ptr + ")";
+}
+
+std::string Bf16(const std::string &ptr)
+{
+   return "reinterpret_cast<" + kBlasType + "Bf16Type const *>(" + ptr + ")";
 }
 
 // Views `ptr` as the library's half type: const for operands and bias, writable for an output.
@@ -65,19 +68,9 @@ std::string Fp16(const std::string &ptr, bool writable = false)
    return "reinterpret_cast<" + kBlasType + (writable ? "Fp16Type *>(" : "Fp16Type const *>(") + ptr + ")";
 }
 
-std::string Bf16(const std::string &ptr, bool writable = false)
-{
-   return "reinterpret_cast<" + kBlasType + (writable ? "Bf16Type *>(" : "Bf16Type const *>(") + ptr + ")";
-}
-
 bool IsPerTensorFp16(const QuantSpec &spec)
 {
    return spec.IsDefined() && spec.encoding == EQuantEncoding::FP16 && spec.IsPerTensor();
-}
-
-bool IsPerTensorBf16(const QuantSpec &spec)
-{
-   return spec.IsDefined() && spec.encoding == EQuantEncoding::BF16 && spec.IsPerTensor();
 }
 
 } // namespace
@@ -88,7 +81,6 @@ const QuantGemmTraits &GemmTraits(EQuantGemmFamily family)
    case EQuantGemmFamily::Int8: return kInt8Traits;
    case EQuantGemmFamily::E4M3: return kE4M3Traits;
    case EQuantGemmFamily::Fp16: return kFp16Traits;
-   case EQuantGemmFamily::Bf16: return kBf16Traits;
    }
    throw std::logic_error("SOFIE quantization: unknown GEMM family");
 }
@@ -103,8 +95,6 @@ std::optional<EQuantGemmFamily> SelectGemmFamily(const QuantSpec &x, const Quant
       return EQuantGemmFamily::Int8;
    if (IsPerTensorFp16(x) && IsPerTensorFp16(w))
       return EQuantGemmFamily::Fp16;
-   if (IsPerTensorBf16(x) && IsPerTensorBf16(w))
-      return EQuantGemmFamily::Bf16;
    return std::nullopt;
 }
 
@@ -136,15 +126,6 @@ std::string QuantGemmAccumulateCall(const QuantGemmTraits &traits, const QuantGe
       return "blas.matmulFp16Fp32(" + dims + ", 1.0f, " + Fp16(c.a) + ", " + Fp16(c.b) + ", 0.0f, " + floatNull +
              ", " + c.d + ", Epilogue::Default)";
    }
-   case EQuantGemmFamily::Bf16: {
-      const std::string floatNull = "static_cast<float const *>(nullptr)";
-      if (c.batched)
-         return "blas.matmulBf16Fp32StridedBatched(" + dims + ", 1.0f, " + Bf16(c.a) + ", " + c.strideA + "LL, " +
-                Bf16(c.b) + ", " + c.strideB + "LL, 0.0f, " + floatNull + ", " + c.d + ", " + c.strideD + "LL, " +
-                batchTail + ", Epilogue::Default)";
-      return "blas.matmulBf16Fp32(" + dims + ", 1.0f, " + Bf16(c.a) + ", " + Bf16(c.b) + ", 0.0f, " + floatNull +
-             ", " + c.d + ", Epilogue::Default)";
-   }
    }
    throw std::logic_error("SOFIE quantization: unknown GEMM family");
 }
@@ -157,7 +138,6 @@ std::optional<QuantGemmFusedResidual> QuantGemmFusedResidualFor(const QuantGemmT
       return std::nullopt;
    switch (traits.family) {
    case EQuantGemmFamily::Fp16:
-   case EQuantGemmFamily::Bf16:
       if (scale != 1.0 || !SameGrid(residual, output))
          return std::nullopt;
       return QuantGemmFusedResidual{};
@@ -208,23 +188,15 @@ std::string QuantGemmFusedCodesCall(const QuantGemmTraits &traits, const QuantGe
       return "blas.matmulFp16Fp16(" + dims + ", " + f.alpha + ", " + Fp16(c.a) + ", " + Fp16(c.b) + ", " + beta +
              ", " + bias + ", " + output + ", " + f.epilogue + ")";
    }
-   case EQuantGemmFamily::Bf16: {
-      if (!f.alphaVector.empty())
+   case EQuantGemmFamily::E4M3: {
+      if (c.batched || !f.alphaVector.empty() || !f.residual.empty() || f.scaleD.empty())
          break;
       const std::string bias =
          f.bias.empty() ? "static_cast<" + kBlasType + "Bf16Type const *>(nullptr)" : Bf16(f.bias);
-      // A residual is C, read from its own buffer times beta; D is the output.
-      const std::string beta = f.residual.empty() ? "0.0f" : f.beta;
-      const std::string output =
-         (f.residual.empty() ? "" : Bf16(f.residual) + ", ") + Bf16(c.d, /*writable=*/true);
-      if (c.batched)
-         return "blas.matmulBf16Bf16StridedBatched(" + dims + ", " + f.alpha + ", " + Bf16(c.a) + ", " + c.strideA +
-                "LL, " + Bf16(c.b) + ", " + c.strideB + "LL, " + beta + ", " + bias + ", " + output + ", " +
-                c.strideD + "LL, " + std::to_string(c.batch) + ", " + f.epilogue + ")";
-      return "blas.matmulBf16Bf16(" + dims + ", " + f.alpha + ", " + Bf16(c.a) + ", " + Bf16(c.b) + ", " + beta +
-             ", " + bias + ", " + output + ", " + f.epilogue + ")";
+      return "blas.matmulFp8Fp8(" + dims + ", " + f.alpha + ", " + Fp8(c.a) + ", " + c.scaleA + ", " + Fp8(c.b) +
+             ", " + c.scaleB + ", " + bias + ", " + Fp8(c.d, /*writable=*/true) + ", " + f.scaleD + ", " +
+             f.epilogue + ")";
    }
-   case EQuantGemmFamily::E4M3: break;
    }
    throw std::logic_error(std::string("SOFIE quantization: the ") + traits.label +
                           " GEMM family has no codes-output epilogue");

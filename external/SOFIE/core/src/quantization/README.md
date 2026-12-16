@@ -196,9 +196,10 @@ What each arithmetic family lowers:
 
 Every arithmetic handler absorbs a following chain of single-reader steps into its store
 (`AbsorbedEpilogue`, `QuantStorePlan`): `Encode → Decode` on one grid (a snap), `Relu`, `Clip`
-with constant bounds, a `Reshape` (it moves no element), and for the GEMM families with a
-residual, one `Add` of a residual. The store applies them in graph order. The chain ends at its
-last `Relu`, `Clip` or `Add`: a trailing boundary pair is left to the form decision.
+with constant bounds, `LeakyRelu`, `Sigmoid` (in float, as the float operator computes it), a
+`Reshape` (it moves no element), and for the GEMM families with a residual, one `Add` of a
+residual. The store applies them in graph order. The chain ends at its last `Relu`, `Clip`,
+`LeakyRelu`, `Sigmoid` or `Add`: a trailing boundary pair is left to the form decision.
 
 A boundary the workflow keeps as a kernel still joins SOFIE's elementwise fusion when it is
 per-tensor: a single-reader chain such as `Clip → Encode → Decode` becomes one kernel instead of
@@ -278,7 +279,8 @@ sofieBLAS still lacks, and what SOFIE does meanwhile (this table is the record):
 | int8 output with a zero point, uint8, narrow range or clip | int32 accumulator + SOFIE epilogue kernel |
 | int8 matmul with rescaled float output | int32 accumulator + SOFIE epilogue kernel |
 | column sums for zero-point correction | folded at code generation (constant weights only) |
-| fp8 matmul with a float bias (it takes BF16) | SOFIE epilogue kernel adds the float bias |
+| fp8 matmul with a float bias (it takes BF16) | SOFIE epilogue kernel adds a bias BF16 does not hold |
+| strided-batched fp8 matmul with E4M3 output | float accumulator + SOFIE epilogue kernel |
 | int8 / fp8 convolution (implicit GEMM) | SOFIE im2col + strided-batched matmul, or a direct kernel |
 | per-call workspace query | the fixed 32 MiB sofieBLAS workspace is not accounted for |
 

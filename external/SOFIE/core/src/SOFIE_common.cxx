@@ -109,6 +109,9 @@ std::string ConvertTypeToString(ETensorType type){
       case ETensorType::FLOAT16 : {
          return "uint16_t";   // 16-bit floating-point bit patterns (fp16 / bf16)
       }
+      case ETensorType::BFLOAT16 : {
+         return "uint16_t";   // bfloat16 bit patterns
+      }
       case ETensorType::FLOAT8E4M3FN : {
          return "uint8_t";
       }
