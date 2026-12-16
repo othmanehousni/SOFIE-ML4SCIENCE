@@ -40,6 +40,11 @@ if(SOFIE_WITH_QUANTIZATION)
   target_compile_definitions(TestQuantizedPool PRIVATE
     SOFIE_QUANTIZED_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/input_models/quantized")
   add_test(NAME TestQuantizedPool COMMAND TestQuantizedPool)
+  add_executable(TestQuantizedReduce TestQuantizedReduce.cxx)
+  target_link_libraries(TestQuantizedReduce PRIVATE SOFIE_parsers GTest::gtest GTest::gtest_main)
+  target_compile_definitions(TestQuantizedReduce PRIVATE
+    SOFIE_QUANTIZED_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/input_models/quantized")
+  add_test(NAME TestQuantizedReduce COMMAND TestQuantizedReduce)
 endif()
 
 set(ALPAKA_BACKEND "cuda"
@@ -181,6 +186,7 @@ if (ENABLE_ALPAKA_TESTS)
     alpaka/quantization/TestQuantizationFP16.cxx
     alpaka/quantization/TestQuantizationBF16.cxx
     alpaka/quantization/TestQuantizationPool.cxx
+    alpaka/quantization/TestQuantizationReduce.cxx
   )
 
   ##########################################################################
