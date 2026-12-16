@@ -391,8 +391,9 @@ public:
       if (fInputGrid)
          op += SP + SP + SP + "using T = float;\n\n";
 
-      // ---- shared memory (fixed 256 slots, matches block size) ----
-      op += SP + SP + SP + "auto& shmem = alpaka::declareSharedVar<T[256], __COUNTER__>(acc);\n\n";
+      // CPU serial uses one thread per block. GPU blocks reduce 256 partial sums.
+      op += SP + SP + SP + "constexpr std::size_t blockSize = sofie_is_serial_acc<TAcc> ? 1u : 256u;\n";
+      op += SP + SP + SP + "auto& shmem = alpaka::declareSharedVar<T[blockSize], __COUNTER__>(acc);\n\n";
 
       // ---- block/thread addressing ----
       // One block per output element; threads cooperate within the block.
@@ -416,7 +417,7 @@ public:
       else if (Op == ReduceMax)   startVal = "std::numeric_limits<T>::lowest()";
       else                        startVal = "static_cast<T>(0)";
       op += SP + SP + SP + "T partial = " + startVal + ";\n";
-      op += SP + SP + SP + "for (std::size_t r = thread_id; r < reducedLength; r += 256u) {\n";
+      op += SP + SP + SP + "for (std::size_t r = thread_id; r < reducedLength; r += blockSize) {\n";
 
       // Decode flat reduction index r into per-axis coordinates.
       for (std::size_t ri = 0; ri < redAxes.size(); ++ri) {
@@ -455,7 +456,7 @@ public:
       op += SP + SP + SP + "alpaka::syncBlockThreads(acc);\n\n";
 
       // ---- binary tree reduction within the block ----
-      op += SP + SP + SP + "for (std::size_t s = 128u; s > 0u; s >>= 1u) {\n";
+      op += SP + SP + SP + "for (std::size_t s = blockSize / 2u; s > 0u; s >>= 1u) {\n";
       op += SP + SP + SP + SP + "if (thread_id < s) {\n";
       if (Op == ReduceProd)
          op += SP + SP + SP + SP + SP + "shmem[thread_id] *= shmem[thread_id + s];\n";
@@ -502,7 +503,7 @@ public:
       // reduce the corresponding slice.
       out << SP << "alpaka::WorkDivMembers<Dim, Idx> workDiv_" << fNY << "(\n";
       out << SP << SP << "Vec::all(Idx{" << outputLength << "u}),\n";
-      out << SP << SP << "Vec::all(Idx{256u}),\n";
+      out << SP << SP << "Vec::all(Idx{sofie_is_serial_acc<Acc> ? 1u : 256u}),\n";
       out << SP << SP << "Vec::all(Idx{1u}));\n";
       out << SP << "alpaka::exec<Acc>(queue, workDiv_" << fNY
           << ", " << kname
