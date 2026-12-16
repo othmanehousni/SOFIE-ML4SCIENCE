@@ -147,7 +147,7 @@ Registered handlers (`handlers/RQuantization_HandlerRegistry.cxx`):
 | `ValuePreservingHandler` (codes) | Reshape/Flatten/Squeeze/Unsqueeze, Transpose | the same operator on codes |
 | `ValuePreservingHandler` | Identity | grid annotation only |
 | `GridPreservingHandler` | Relu, Clip | float; absorbable into an arithmetic epilogue |
-| `FusibleFloatHandler` | Softmax, LayerNormalization | the float operator decoding its input / encoding its output in place |
+| `FusibleFloatHandler` | Softmax, LayerNormalization, MaxPool, AveragePool, GlobalAveragePool | the float operator decoding its input / encoding its output in place |
 | `DenseLinearHandler` | Gemm (and MatMul, parsed as Gemm) | `ROperator_QuantizedDenseLinear` (sofieBLAS int8 / fp8 matmul) |
 | `ConvHandler` | Conv (1D/2D, NCHW, groups) | `ROperator_QuantizedConv` (im2col + sofieBLAS, or a direct kernel) |
 | `ElementwiseHandler` | Add, Sub, Mul, Div | `ROperator_QuantizedElementwise` |
@@ -252,8 +252,8 @@ bit width:
    grids already store int8 values and would only need `SelectGemmFamily` widened.
 
 Core float operators that decode a carrier at their load declare which grids they accept in
-`CanFuseDequantizedInput(grid)` (today per-tensor E4M3), so adding integer decode to one of them
-is local to that operator.
+`CanFuseDequantizedInput(grid)` (per-tensor E4M3/fp16 on Softmax/LayerNormalization, and any
+per-tensor kernel grid including integers on Pool).
 
 **A new float encoding.** Add an `EQuantEncoding` value and its `QuantCodec` functions (keep
 them `SOFIE_QUANT_CODEC_FN`, each in its own `#ifndef SOFIE_QUANT_CODEC_<Name>` guard, which is
