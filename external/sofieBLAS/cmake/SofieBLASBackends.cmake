@@ -9,21 +9,9 @@ set(ONEAPI_BASE "/opt/intel/oneapi" CACHE PATH "Intel oneAPI base path")
 set(TBB_BASE "/usr" CACHE PATH "TBB base path")
 set(BLIS_BASE "/usr" CACHE PATH "BLIS base path")
 
-set(SOFIEBLAS_ALPAKA_GIT_TAG "2fa91a34ed11b2076e474c5507d920e85cf9b79d" CACHE STRING
-    "alpaka commit to fetch when no installed alpaka is found")
-
-find_package(alpaka CONFIG QUIET)
-if(NOT alpaka_FOUND)
-  message(STATUS "sofieBLAS: alpaka not found via find_package, fetching ${SOFIEBLAS_ALPAKA_GIT_TAG}")
-  FetchContent_Declare(
-    alpaka
-    GIT_REPOSITORY https://github.com/alpaka-group/alpaka
-    GIT_TAG        ${SOFIEBLAS_ALPAKA_GIT_TAG}
-  )
-  FetchContent_MakeAvailable(alpaka)
-else()
-  message(STATUS "sofieBLAS: using alpaka ${alpaka_VERSION} from ${alpaka_DIR}")
-endif()
+add_library(alpaka::alpaka INTERFACE IMPORTED)
+set_target_properties(alpaka::alpaka PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_LIST_DIR}/../../alpaka/include")
 
 set(SOFIEBLAS_ENABLE_CUDA "AUTO" CACHE STRING "ON/OFF/AUTO: whether to enable the CUDA backend")
 set(SOFIEBLAS_ENABLE_HIP "AUTO" CACHE STRING "ON/OFF/AUTO: whether to enable the HIP backend")
@@ -252,7 +240,7 @@ foreach(_lib IN LISTS _search_order)
 endforeach()
 
 option(SOFIEBLAS_FETCH_OPENBLAS
-  "Build OpenBLAS from source for the CPU targets when no CPU BLAS library is found" ON)
+  "Build OpenBLAS from source for the CPU targets when no CPU BLAS library is found" OFF)
 set(SOFIEBLAS_OPENBLAS_GIT_TAG "v0.3.28" CACHE STRING
     "OpenBLAS tag to build when no CPU BLAS library is found")
 # Architecture-independent OpenBLAS configuration. Build-time CPU detection
@@ -284,7 +272,7 @@ endif()
 # OpenBLAS whose symbols carry a "scipy_" prefix.
 # SOFIEBLAS_FETCH_PREBUILT_OPENBLAS=OFF skips it.
 option(SOFIEBLAS_FETCH_PREBUILT_OPENBLAS
-  "Download a prebuilt OpenBLAS when no CPU BLAS library is found" ON)
+  "Download a prebuilt OpenBLAS when no CPU BLAS library is found" OFF)
 set(_sb_wheel_base "https://files.pythonhosted.org/packages")
 set(_sb_wheel_url)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")

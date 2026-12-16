@@ -164,10 +164,9 @@ cd build/test && ./TestQuantizationFromONNXForAlpakaCuda
 ```
 
 Its fixtures are the quantized models in `test/input_models/quantized/`, exported by
-`test/QuantizedModelGenerator.py`. Tests and benchmarks use `ML4EP/sofieBLAS` on `dev`.
-BF16 support depends on [sofieBLAS PR #19](https://github.com/ML4EP/sofieBLAS/pull/19).
-This PR remains a draft pending that dependency and GPU validation. Until the required
-BF16 APIs are available in `dev`, the default dependency cannot build the BF16 GPU tests.
+`test/QuantizedModelGenerator.py`. Tests and benchmarks use the bundled headers in
+`../sofieBLAS/include` and `../alpaka/include`, including the BF16 APIs from
+[sofieBLAS PR #19](https://github.com/ML4EP/sofieBLAS/pull/19).
 
 ### Native BF16 models
 

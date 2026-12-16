@@ -1,5 +1,4 @@
 cmake_minimum_required(VERSION 3.18)
-include(FetchContent)
 
 ################################################################################
 # SOFIE Alpaka Benchmark Toolkit
@@ -130,19 +129,7 @@ list(LENGTH BENCHMARK_ONNX_MODELS N_MODELS)
 message(STATUS "SOFIE Benchmark: Found ${N_MODELS} model(s) in benchmark/models/")
 
 
-FetchContent_Declare(
-    sofieBLAS
-    GIT_REPOSITORY https://github.com/ML4EP/sofieBLAS
-    GIT_TAG        dev
-)
-FetchContent_MakeAvailable(sofieBLAS)
-
-FetchContent_Declare(
-    alpaka
-    GIT_REPOSITORY https://github.com/alpaka-group/alpaka
-    GIT_TAG        2fa91a34ed11b2076e474c5507d920e85cf9b79d
-)
-FetchContent_MakeAvailable(alpaka)
+include("${CMAKE_CURRENT_LIST_DIR}/../cmake/LocalDependencies.cmake")
 
 ################################################################################
 # Hardware toolkit setup — CUDA (the only supported backend for now)

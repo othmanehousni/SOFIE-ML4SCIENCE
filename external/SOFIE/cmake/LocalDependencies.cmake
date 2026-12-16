@@ -1,0 +1,8 @@
+get_filename_component(_external "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+set(sofieblas_SOURCE_DIR "${_external}/sofieBLAS")
+set(alpaka_SOURCE_DIR "${_external}/alpaka")
+foreach(_header IN ITEMS sofieBLAS/include/sofieBLAS/sofieBLAS.hpp alpaka/include/alpaka/alpaka.hpp)
+  if(NOT EXISTS "${_external}/${_header}")
+    message(FATAL_ERROR "Missing bundled header: ${_external}/${_header}")
+  endif()
+endforeach()

@@ -1,5 +1,4 @@
 cmake_minimum_required(VERSION 3.14)
-include(FetchContent)
 
 ############################################################################
 # Basic setup
@@ -140,19 +139,7 @@ if (ENABLE_ALPAKA_TESTS)
     message(FATAL_ERROR "Unsupported ALPAKA_BACKEND=${ALPAKA_BACKEND}")
   endif()
 
-  FetchContent_Declare(
-    sofieBLAS
-    GIT_REPOSITORY https://github.com/ML4EP/sofieBLAS
-    GIT_TAG        dev
-  )
-  FetchContent_MakeAvailable(sofieBLAS)
-
-  FetchContent_Declare(
-    alpaka
-    GIT_REPOSITORY https://github.com/alpaka-group/alpaka
-    GIT_TAG        2fa91a34ed11b2076e474c5507d920e85cf9b79d
-  )
-  FetchContent_MakeAvailable(alpaka)
+  include("${CMAKE_CURRENT_LIST_DIR}/../cmake/LocalDependencies.cmake")
 
   ##########################################################################
   # Alpaka emitter

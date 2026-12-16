@@ -50,9 +50,9 @@ ctest --test-dir build --output-on-failure
 
 The GPU targets follow `SOFIEBLAS_ENABLE_CUDA` / `SOFIEBLAS_ENABLE_HIP` (`AUTO`, the default, `ON` or `OFF`). `AUTO` builds a GPU backend only when its compiler is installed **and** a GPU of that vendor is present. The architectures then default to the detected GPU: the `gfx` targets reported by `rocm_agent_enumerator` for HIP, `native` for CUDA. `ON` builds a backend without its GPU (for example a compile-only CI job), with portable defaults (`all-major` for CUDA, `gfx1100` for HIP); `-DCMAKE_CUDA_ARCHITECTURES=...` / `-DCMAKE_HIP_ARCHITECTURES=...` always override the detected ones.
 
-The CPU targets use the first CPU BLAS library found, starting with `CPU_BLAS_LIB`. When none is installed, OpenBLAS (`SOFIEBLAS_OPENBLAS_GIT_TAG`, `v0.3.28` by default; BLAS only, no LAPACK or Fortran) is downloaded and built from source into the build directory, the way alpaka is fetched; `-DSOFIEBLAS_FETCH_OPENBLAS=OFF` turns that off, and the CPU targets are then skipped.
+The CPU targets use the first CPU BLAS library found, starting with `CPU_BLAS_LIB`. If no CPU BLAS is installed, CPU targets are skipped. Downloads are disabled by default.
 
-`CPU_BLAS_LIB` (`OpenBLAS`/`MKL`/`BLIS`/`Accelerate`) and `CUDA_BASE`/`ROCM_BASE`/`ONEAPI_BASE`/`BLIS_BASE` are available as `-D` cache variables to point at non-default install locations; alpaka is picked up via `find_package(alpaka)` if already installed, otherwise fetched automatically. See `tests/CMakeLists.txt` and `benchmark/CMakeLists.txt` for the target definitions, and `cmake/SofieBLASBackends.cmake` for the shared backend-detection logic.
+`CPU_BLAS_LIB` (`OpenBLAS`/`MKL`/`BLIS`/`Accelerate`) and `CUDA_BASE`/`ROCM_BASE`/`ONEAPI_BASE`/`BLIS_BASE` are available as `-D` cache variables to point at non-default install locations. Tests and benchmarks use the bundled Alpaka headers in `../alpaka/include`. See `tests/CMakeLists.txt` and `benchmark/CMakeLists.txt` for the target definitions, and `cmake/SofieBLASBackends.cmake` for the shared backend-detection logic.
 
 ## Usage example
 
