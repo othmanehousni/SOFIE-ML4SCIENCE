@@ -113,8 +113,8 @@ private:
 
 public:
    // Rule of five: explicitly define move semantics, disallow copy
-   RModel(RModel &&other);
-   RModel &operator=(RModel &&other);
+   RModel(RModel &&other) = default;
+   RModel &operator=(RModel &&other) = default;
    RModel(const RModel &other) = delete;
    RModel &operator=(const RModel &other) = delete;
    ~RModel() = default;
