@@ -8,6 +8,8 @@ SOFIE turns ONNX graphs into C++ inference sessions. We extended its code genera
 
 ## Reproduce the study
 
+[requirements.txt](requirements.txt) lists the Python dependencies for the full study. It includes [requirements-analysis.txt](requirements-analysis.txt), the smaller set needed for the archived analysis. The ONNX and ONNX Runtime versions come from the recorded reference checks. The original ml_dtypes version was not logged. PyTorch is only used in legacy upstream fixture generators outside the study pipeline. The project uses the supplied model files. See [BUILD.md](BUILD.md) for system dependencies.
+
 From the repository root, use Python 3.12. No training, GPU or external dataset is needed for the two commands below.
 
 ~~~sh
@@ -61,7 +63,7 @@ The audit verifies the SHA-256 hashes of the baseline archive and all 25 ONNX fi
 The archived plots use the recorded device names. Do not label measurements from a different machine as Ryzen or T4. Use a separate copy under Linux or WSL to preserve the recorded results. Repeat the analysis commands after collecting new measurements. The paper values describe only the archived data. The recorded runs used Debian, GCC 14.2, CMake 3.31.6, Protobuf 3.20.3 with matching protoc, OpenBLAS on one thread, and Alpaka serial on a Ryzen 7 7735HS. See [BUILD.md](BUILD.md) for C++ tests. On Debian, install build-essential, cmake, libopenblas-dev, protobuf-compiler, libprotobuf-dev, libgtest-dev and libboost-dev. Use a fresh build directory after changing a compiler or dependency. The runner accepts CMAKE, CMAKE_PREFIX_PATH, OPENBLAS_INC and OPENBLAS_LIB overrides.
 
 ```sh
-python3 -m pip install -r requirements-analysis.txt onnx==1.23.2 onnxruntime==1.32.0 ml_dtypes
+python3 -m pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 run.py --blas
 python3 run.py --fusion
