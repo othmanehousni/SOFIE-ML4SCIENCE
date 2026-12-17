@@ -44,7 +44,7 @@ The course asks for Python code, but the host lab's tool is a C++ code generator
 Correctness is checked automatically. \texttt{python reproduce.py} builds both libraries and runs 31 unit tests of the number codecs, BF16 code generation, pooling and reductions, the sofieBLAS CPU suite, and 66 end-to-end tests that generate, compile and run quantized ONNX graphs on the CPU and compare them with exact references. A missing or skipped test fails the run.
 
 \subsection{What did not work}
-We first aimed at larger CMS taggers. Of 25 ONNX exports we tried, seven fail in SOFIE. The raw CMS DeepAK8, DeepDoubleX and ParticleNet exports and the raw QKeras file stop at parsing or code generation because of dynamic input shapes, unregistered intermediate types or duplicate tensor names. We therefore study a three-layer jet tagger with public weights and labelled data. Merging our pull requests into one tree broke CPU sessions, BF16 products and fused epilogues, exposed a read past a broadcast bias in the FP32 CPU product and required one thread per block for serial CPU reductions. We fixed all of these. The lab runs its GPU tests in its own continuous integration, which we could not use, so our GPU measurements come from a Colab Tesla T4.
+We first aimed at larger CMS taggers. Of 25 ONNX exports we tried, seven fail in SOFIE. The raw CMS DeepAK8, DeepDoubleX and ParticleNet exports and the raw QKeras file stop at parsing or code generation because of dynamic input shapes, unregistered intermediate types or duplicate tensor names. We therefore study a three-layer jet tagger with public weights and labelled data. Merging our pull requests into one tree broke CPU sessions, BF16 products and fused epilogues, exposed a read past a broadcast bias in the FP32 CPU product and required one thread per block for serial CPU reductions. We fixed all of these. The lab runs its GPU tests in its own continuous integration, which we could not use, so we ran the GPU measurements ourselves: all of them on a free Colab Tesla T4, and the matrix products also on A100 and H100 GPUs rented through Modal.
 
 \section{How much precision does a matrix product need?}
 An eight-bit floating-point number (FP8) uses one sign bit~\cite{fp8}. E4M3 (E4) uses four exponent bits for range and three fraction bits for precision. E5M2 (E5) trades one fraction bit for wider range. We added E5 inputs and BF16~\cite{bf16}, a 16-bit format with the exponent width of FP32.
@@ -53,21 +53,21 @@ An eight-bit floating-point number (FP8) uses one sign bit~\cite{fp8}. E4M3 (E4)
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.52\linewidth]{fig1_blas_formats_accuracy_range}
+\includegraphics[width=.46\linewidth]{fig1_blas_formats_accuracy_range}
 \caption{\small Only the format of $B$ changes between the two solid curves. The dashed curve uses E4 for both matrices and rescales each one before conversion.}\label{fig:range}
 \end{figure}
 
 At unit scale, E4 gives 3.75\% error versus 5.85\% for mixed E4 and E5. At $10^{-4}$, E4 rounds all of $B$ to zero (100\% error). E5 brings the error down to 6.50\%. Rescaling E4 does better still (3.75\%). We divide each input $X$ by $s_X=\max |X|/q_{\max}$, where $q_{\max}$ is the largest finite E4 value, then multiply the product by $s_As_B$~\cite{jacob}. This control works well because a single multiplier changes all of $B$.
 
-\paragraph{Speed.} We time products with preconverted inputs and FP32 output. Dividing the median FP32 time by the median time for each format gives its speedup on that device.
+\paragraph{Speed.} We time products with preconverted inputs and FP32 output; a format's speedup is the median FP32 time over its median time on the same device.
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.48\linewidth]{fig2_blas_gemm_latency}
-\caption{\small Speed for $512\times512$ matrices. Each measurement uses seven repeats of 100 calls after ten warmups. GPU wall time includes synchronization at the end of each series.}\label{fig:speed}
+\includegraphics[height=34mm]{fig2_blas_gemm_latency}\hfill\includegraphics[height=34mm]{fig2b_blas_speed_a100_h100.jpg}
+\caption{\small Speed for $512\times512$ matrices with FP32 output, relative to FP32 on the same device. Left: CPU and Colab T4, seven repeats of 100 calls after ten warmups. Right: the same benchmark on A100 and H100 GPUs rented through Modal. GPU wall time includes synchronization.}\label{fig:speed}
 \end{figure}
 
-On a Tesla T4 (CUDA 13.0.88), FP16 takes 16.03 versus 54.44 $\mu$s for FP32 ($3.40\times$ faster). On a Ryzen 7 7735HS with single-threaded OpenBLAS, FP16 time rises from 2.65 to 10.12 ms. The CPU path has no low-precision arithmetic: every FP16, BF16 or FP8 operand is decoded to FP32 first, so lower precision adds conversion work and saves none. BF16 converts with a bit shift ($0.61\times$), while FP16 needs its exponent rebiased ($0.26\times$). The T4 has FP16 tensor cores but no FP8 or BF16 tensor cores. At startup, sofieBLAS reported a cuBLASLt path for E4$\times$E4 ($1.63\times$) and a generic Alpaka kernel for every pair involving E5 (about $0.33\times$). These timings therefore reflect the available software as much as the format.
+On a Tesla T4 (CUDA 13.0.88), FP16 takes 16.03 versus 54.44 $\mu$s for FP32 ($3.40\times$ faster). The CPU path has no low-precision arithmetic: every FP16, BF16 or FP8 operand is decoded to FP32 first, so lower precision adds conversion work and saves none. BF16 converts with a bit shift ($0.61\times$), while FP16 needs its exponent rebiased ($0.26\times$). The T4 has FP16 tensor cores but no FP8 or BF16 tensor cores. At startup, sofieBLAS reported a cuBLASLt path for E4$\times$E4 ($1.63\times$) and a generic Alpaka kernel for every pair involving E5 (about $0.33\times$). These timings therefore reflect the available software as much as the format. To see whether newer hardware changes this, we reran the benchmark on an A100, which adds BF16 tensor cores, and an H100, which adds FP8 tensor cores (Fig.~\ref{fig:speed}, right). BF16 now runs as fast as FP16 (above $3\times$), where it reached only $0.61\times$ on the T4. FP8 does not follow: E4$\times$E4 gains $1.34\times$ on the A100 and only $1.07\times$ on the H100, and every pair with E5 stays at 0.25--$0.39\times$, as on the T4. Hardware support thus decides BF16, while FP8 is limited by the library path. We suspect, without testing larger sizes, that $512\times512$ is too small for the H100 to amortize fixed FP8 costs.
 
 \section{Does combining operations save time?}
 Consider a network that stores values as eight-bit integers (INT8) and computes their mean in floating point. The original code converts the inputs, computes the mean and converts the result in three separate kernel calls. We changed the mean kernel to decode values as it reads them and encode the result as it writes it. The initial conversion to INT8 still runs separately.
@@ -81,7 +81,7 @@ We ran 17 configurations on the CPU, including smaller shapes reported in the re
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.56\linewidth]{fig3_sofie_fusion_speedup}
+\includegraphics[width=.47\linewidth]{fig3_sofie_fusion_speedup}
 \caption{\small Each point is the median of 21 paired time ratios. Bars span the middle 50\% of ratios. Points to the right of one indicate faster execution after integration.}\label{fig:fusion}
 \end{figure}
 
@@ -113,7 +113,7 @@ Changes are relative to FP32. For each of 128 batches we take the median of 100 
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.46\linewidth]{fig4_jet_recall}
+\includegraphics[width=.42\linewidth]{fig4_jet_recall}
 \caption{\small Recall is the fraction of jets of a given origin classified correctly. FP8 (E4M3) has its largest effect on top jets.}\label{fig:recall}
 \end{figure}
 

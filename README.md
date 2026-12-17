@@ -19,7 +19,7 @@ SOFIE turns ONNX graphs into C++ inference sessions. We extended its code genera
 | `experiments/physics_models/` | ONNX models (FP32, BF16, FP16, INT8 and FP8 QDQ) and `prepare_models.py`, which rebuilds them and their calibration |
 | `experiments/physics_bench/` | Experiment 3: emits SOFIE C++ for each model, times it, and evaluates it on the labelled jets |
 | `external/SOFIE`, `external/sofieBLAS`, `external/alpaka` | The two libraries with our changes (see *Source contributions*) and the Alpaka backend they use |
-| `results/raw/` | Archived measurements of every experiment, CPU and CUDA |
+| `results/raw/` | Archived measurements of every experiment, CPU and CUDA (Colab T4). `blas_formats_modal/` holds the A100 and H100 speedups from our Modal runs, read from their figure (`results/figures/fig2b_blas_speed_a100_h100.jpg`); their raw timings are not archived here |
 | `results/figures/`, `results/jet_effects.csv` | The report's figures and the per-class recall table |
 | `scripts/` | `check_results.py` (audits the archived data), `generate_plots.py` (draws the figures), `jet_effects.py` (bootstrap recall changes) |
 | `report/` | The report PDF and its LaTeX source |
