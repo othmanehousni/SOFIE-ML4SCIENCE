@@ -131,7 +131,7 @@ We thank Sanjiban Sengupta (CERN) for supervising this project and reviewing our
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}
 \bibitem{sofiepaper} S.~An and L.~Moneta. C++ code generation for fast inference of deep learning models in ROOT/TMVA. \emph{EPJ Web of Conferences} 251, vCHEP 2021.
-\bibitem{sofie} ML4EP. \href{https://github.com/ML4EP/SOFIE/tree/b1a428af6ef38dc912ff30fcdda9120f2100bfbf}{SOFIE reference source}. Our pull requests cover \href{https://github.com/ML4EP/SOFIE/pull/104}{activations \#104}, \href{https://github.com/ML4EP/SOFIE/pull/105}{FP8 output \#105}, \href{https://github.com/ML4EP/SOFIE/pull/108}{reductions \#108}, \href{https://github.com/ML4EP/SOFIE/pull/109}{pooling \#109} and \href{https://github.com/ML4EP/SOFIE/pull/110}{BF16 \#110}. Serial CPU support was developed on a \href{https://github.com/AliNajb/SOFIE/tree/feat/alpaka-cpu-quantization}{fork branch}.
+\bibitem{sofie} ML4EP. \href{https://github.com/ML4EP/SOFIE/tree/b1a428af6ef38dc912ff30fcdda9120f2100bfbf}{SOFIE reference source}. Our pull requests cover \href{https://github.com/ML4EP/SOFIE/pull/104}{activations \#104}, \href{https://github.com/ML4EP/SOFIE/pull/105}{FP8 output \#105}, \href{https://github.com/ML4EP/SOFIE/pull/108}{reductions \#108}, \href{https://github.com/ML4EP/SOFIE/pull/109}{pooling \#109} and \href{https://github.com/ML4EP/SOFIE/pull/110}{BF16 \#110}.
 \bibitem{blas} ML4EP. \href{https://github.com/ML4EP/sofieBLAS}{sofieBLAS}. Our contributions include \href{https://github.com/ML4EP/sofieBLAS/pull/19}{BF16 products \#19} and \href{https://github.com/ML4EP/sofieBLAS/pull/22}{mixed FP8 inputs \#22}. Execution via Alpaka, OpenBLAS and CUDA.
 \bibitem{alpaka} E.~Zenker et al. Alpaka: an abstraction library for parallel kernel acceleration. \emph{IEEE IPDPS Workshops}, 2016. arXiv:1602.08477.
 \bibitem{fp8} P.~Micikevicius et al. FP8 formats for deep learning. arXiv:2209.05433, 2022.
@@ -165,7 +165,7 @@ Direct FP8 GEMM output & SOFIE \#105 & FP8 encoded GEMM, odd-scale control & Fig
 Quantized reductions & SOFIE \#108 & \texttt{TestQuantizedReduce} & Fig.~\ref{fig:fusion}\\
 Quantized pooling & SOFIE \#109 & \texttt{TestQuantizedPool} & Fig.~\ref{fig:fusion}\\
 BF16 workflow & SOFIE \#110 & \texttt{TestBf16Workflow}, BF16 graphs & Table~\ref{tab:jets}\\
-Serial CPU execution & SOFIE fork~\cite{sofie} & 66 end-to-end CPU tests & all CPU results\\
+Serial CPU execution & SOFIE fork & 66 end-to-end CPU tests & all CPU results\\
 BF16 products & sofieBLAS \#19 & \texttt{sofieBLAS.cpu} & Fig.~\ref{fig:speed}\\
 Mixed FP8 inputs & sofieBLAS \#22 & \texttt{sofieBLAS.cpu} & Fig.~\ref{fig:range}\\
 Integration fixes & this repository & all of the above & all results\\
