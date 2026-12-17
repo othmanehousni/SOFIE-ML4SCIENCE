@@ -8,6 +8,23 @@ SOFIE turns ONNX graphs into C++ inference sessions. We extended its code genera
 
 **[Read the study](report/study.pdf)** · [LaTeX source](report/study.tex) · [Figures for reuse](results/figures) · [Build and test instructions](BUILD.md)
 
+## Code organization
+
+| Path | What it holds |
+|---|---|
+| `reproduce.py` | One command for graders: `--quick` audits the archived results and redraws the figures; the native mode builds both libraries, runs all test suites and recomputes the CPU results |
+| `run.py` | Stage runner called by `reproduce.py` (`--plots`, `--blas`, `--fusion`, `--physics`, `--jets`, `--all`; `--cuda` for GPU stages) |
+| `experiments/blas_formats/` | Experiment 1: sofieBLAS GEMM accuracy, range and latency per number format |
+| `experiments/fusion/` | Experiment 2: emits baseline and fused SOFIE code, then times them in paired A/B runs (`colab_fusion.py` reruns the emitted pairs on a Colab T4 GPU) |
+| `experiments/physics_models/` | ONNX models (FP32, BF16, FP16, INT8 and FP8 QDQ) and `prepare_models.py`, which rebuilds them and their calibration |
+| `experiments/physics_bench/` | Experiment 3: emits SOFIE C++ for each model, times it, and evaluates it on the labelled jets |
+| `external/SOFIE`, `external/sofieBLAS`, `external/alpaka` | The two libraries with our changes (see *Source contributions*) and the Alpaka backend they use |
+| `results/raw/` | Archived measurements of every experiment, CPU and CUDA |
+| `results/figures/`, `results/jet_effects.csv` | The report's figures and the per-class recall table |
+| `scripts/` | `check_results.py` (audits the archived data), `generate_plots.py` (draws the figures), `jet_effects.py` (bootstrap recall changes) |
+| `report/` | The report PDF and its LaTeX source |
+| `BUILD.md` | Native build and test instructions |
+
 ## Reproduce the study
 
 [requirements.txt](requirements.txt) lists the Python dependencies for the full study. It includes [requirements-analysis.txt](requirements-analysis.txt), the smaller set needed for the archived analysis. The ONNX and ONNX Runtime versions come from the recorded reference checks. The original ml_dtypes version was not logged. PyTorch is only used in legacy upstream fixture generators outside the study pipeline. The project uses the supplied model files. See [BUILD.md](BUILD.md) for system dependencies.

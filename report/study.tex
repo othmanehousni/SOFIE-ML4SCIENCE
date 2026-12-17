@@ -81,7 +81,7 @@ We ran 17 configurations on the CPU, including smaller shapes reported in the re
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.60\linewidth]{fig3_sofie_fusion_speedup}
+\includegraphics[width=.56\linewidth]{fig3_sofie_fusion_speedup}
 \caption{\small Each point is the median of 21 paired time ratios. Bars span the middle 50\% of ratios. Points to the right of one indicate faster execution after integration.}\label{fig:fusion}
 \end{figure}
 
@@ -90,14 +90,13 @@ Direct FP8 output speeds up the $64^3$ GEMM on both devices ($1.14\times$ CPU, $
 \section{Which jets change class?}
 We now run a complete classifier on the CPU. Given 16 features of a simulated jet, it predicts one of five origins, namely a gluon, a light quark, a top quark, a W boson or a Z boson. We select the class with the highest predicted probability.
 
-We reconstruct a network from the QKeras~\cite{qkeras} model zoo weights~\cite{qonnx,model}. Its three hidden layers have 64, 32 and 32 units with ReLU activations, followed by a five-way softmax. Our FP32 reference uses the recovered six-bit weights on a $1/32$ grid. The INT8 and FP8 graphs take per-tensor scales from the largest magnitudes seen on 64 Gaussian calibration inputs (seed 433). We do not retrain the model.
+We reconstruct a network from the QKeras~\cite{qkeras} model zoo weights~\cite{qonnx,model}. Its three hidden layers have 64, 32 and 32 units with ReLU activations, followed by a five-way softmax. Our FP32 reference uses the recovered six-bit weights on a $1/32$ grid. The INT8 and FP8 graphs take per-tensor scales from the largest magnitudes seen on 64 Gaussian calibration inputs (seed 433). We train nothing, so there is no cross-validation or hyperparameter search: the jets below are only a test set, and uncertainties come from bootstrapping them and repeated paired timings.
 
 We use the first 4,096 rows of OpenML 42468~\cite{data} to estimate each feature's mean and standard deviation and check class order. We subtract these means and divide by these standard deviations for the next 8,192 jets. We do not know whether the original training set included these events.
 
 \begin{table}[!ht]
 \centering\small
 \caption{Classification accuracy and CPU latency per batch of 64 jets.}\label{tab:jets}
-\medskip
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 SOFIE & Accuracy & Changed decisions & Time per batch & Accuracy change [95\% interval]\\
@@ -114,11 +113,11 @@ Changes are relative to FP32. For each of 128 batches we take the median of 100 
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.50\linewidth]{fig4_jet_recall}
+\includegraphics[width=.46\linewidth]{fig4_jet_recall}
 \caption{\small Recall is the fraction of jets of a given origin classified correctly. FP8 (E4M3) has its largest effect on top jets.}\label{fig:recall}
 \end{figure}
 
-INT8 changes 437 decisions but loses only 39 correct answers overall, because 137 gains offset 176 losses. Its changes look like noise. FP8's are systematic, with 291 losses and 90 gains. For top jets, FP32 identifies 934 of 1,696 and FP8 identifies 742. FP8 loses 200 correct decisions and gains eight. Resampling within this class gives a recall change of $-11.32$ points (95\% interval $[-12.91,-9.73]$). These 192 net losses account for most of the 201 additional errors across all classes. Of the 200 lost top jets, 158 become light-quark jets, 41 gluon jets and one a Z boson. FP8 therefore erases what separates a heavy jet with three prongs from a light jet with one, rather than confusing the heavy classes. Appendix~B discusses a discrepancy between inference engines.
+INT8 changes 437 decisions but loses only 39 correct answers overall, because 137 gains offset 176 losses. Its changes look like noise. FP8's are systematic, with 291 losses and 90 gains. For top jets, FP32 identifies 934 of 1,696 and FP8 identifies 742. FP8 loses 200 correct decisions and gains eight. Resampling within this class gives a recall change of $-11.32$ points (95\% interval $[-12.91,-9.73]$). These 192 net losses account for most of the 201 additional errors across all classes. Of the 200 lost top jets, 158 become light-quark jets, 41 gluon jets and one a Z boson. FP8 therefore erases what separates a heavy jet with three prongs from a light jet with one, rather than confusing the heavy classes. Appendix~B compares inference engines.
 
 We have not tested why. Jets beyond the Gaussian calibration range are clipped in both quantized graphs, and FP8 rounds large activations more coarsely than the uniform INT8 grid. If top jets produce the largest activations, both effects hit them hardest. Calibrating on the 4,096 standardization jets would test this hypothesis.
 
