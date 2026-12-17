@@ -534,6 +534,8 @@ def main() -> int:
     ]
     print("[run]", " ".join(run_cmd))
     subprocess.run(run_cmd, check=True, env=env)
+    subprocess.run([str(binary), "--mode", "sweep", "--seed", str(args.seed),
+                    "--acc-out", str(out_dir / "sweep.csv")], check=True, env=env)
 
     repro_cmd = (
         f"OPENBLAS_NUM_THREADS={args.openblas_threads} "

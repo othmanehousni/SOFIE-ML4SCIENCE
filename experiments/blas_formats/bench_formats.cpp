@@ -47,7 +47,7 @@ struct Options {
   int repeats = 7;
   std::string accOut = "gemm_accuracy.csv";
   std::string latOut = "gemm_latency.csv";
-  std::string mode = "all"; // all | accuracy | latency
+  std::string mode = "all"; // all | accuracy | latency | sweep
 };
 
 static Options parseArgs(int argc, char **argv) {
@@ -80,7 +80,7 @@ static Options parseArgs(int argc, char **argv) {
                 << " [--seed 433] [--warmup 10] [--iters 100] [--repeats 7]"
                    " [--acc-out gemm_accuracy.csv]"
                    " [--lat-out gemm_latency.csv]"
-                   " [--mode all|accuracy|latency]\n";
+                   " [--mode all|accuracy|latency|sweep]\n";
       std::exit(EXIT_SUCCESS);
     } else {
       std::cerr << "Unknown option: " << a << "\n";
@@ -112,7 +112,7 @@ enum class RegimeKind {
 
 struct RegimeSpec {
   RegimeKind kind;
-  const char *name;
+  std::string name;
   const char *description;
   bool allShapes;
 };
@@ -519,7 +519,7 @@ int main(int argc, char **argv) {
       {512, 512, 512, "512x512x512"},
   };
 
-  const std::vector<RegimeSpec> regimes = {
+  std::vector<RegimeSpec> regimes = {
       {RegimeKind::GaussianN01, "gaussian_n01", "A,B ~ N(0,1)", true},
       {RegimeKind::Small1e5To1e2, "small_1e5_1e2", "A,B ~ +/-10^U(-5,-2)",
        false},
@@ -535,7 +535,14 @@ int main(int argc, char **argv) {
   // =========================================================================
   // 1. Accuracy & dynamic-range study
   // =========================================================================
-  if (opt.mode == "all" || opt.mode == "accuracy") {
+  // Hold A and the unscaled B fixed. Only the magnitude of B changes.
+  const bool sweep = opt.mode == "sweep";
+  if (sweep) {
+    regimes.clear();
+    for (int exponent = -7; exponent <= 5; ++exponent)
+      regimes.push_back({RegimeKind::GaussianN01, "sigma_" + std::to_string(exponent), "", false});
+  }
+  if (sweep || opt.mode == "all" || opt.mode == "accuracy") {
     std::ofstream accCsv(opt.accOut);
     if (!accCsv) {
       std::cerr << "Failed to open accuracy output: " << opt.accOut << "\n";
@@ -550,6 +557,7 @@ int main(int argc, char **argv) {
     for (const auto &reg : regimes) {
       ++regimeIdx;
       for (const auto &sh : shapes) {
+        if (sweep && sh.m != 128) continue;
         if (!reg.allShapes &&
             !(sh.m == 64 && sh.n == 64 && sh.k == 64) &&
             !(sh.m == 128 && sh.n == 128 && sh.k == 128) &&
@@ -561,10 +569,14 @@ int main(int argc, char **argv) {
         const std::size_t sizeB = static_cast<std::size_t>(sh.k) * sh.n;
         const std::size_t sizeC = static_cast<std::size_t>(sh.m) * sh.n;
 
-        std::mt19937_64 rng(mixSeed(opt.seed, regimeIdx, sh.m, sh.n, sh.k));
+        std::mt19937_64 rng(mixSeed(opt.seed, sweep ? 1 : regimeIdx, sh.m, sh.n, sh.k));
         std::vector<float> A(sizeA), B(sizeB);
         fillMatrix(A, rng, reg.kind, false);
         fillMatrix(B, rng, reg.kind, true);
+        if (sweep) {
+          const float sigma = std::pow(10.f, std::stoi(reg.name.substr(6)));
+          for (float &value : B) value *= sigma;
+        }
 
         // FP32 baseline via sofieBLAS
         auto bufAf32 = alpaka::allocBuf<float, Idx>(dev, static_cast<Idx>(sizeA));
