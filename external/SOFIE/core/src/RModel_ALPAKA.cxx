@@ -980,7 +980,8 @@ void RModel::GenerateSessionCode_GPU_ALPAKA() {
                // needs two configs registered).
                for (auto &blasCfg : op->GetBlasConfigs()) {
                   if (!blasCfg.empty())
-                     fGC += "\nblas.addOperationConfig(" + blasCfg + ");\n";
+                     fGC += "\nif constexpr (requires { blas.addOperationConfig(" + blasCfg + "); })\n"
+                            "   blas.addOperationConfig(" + blasCfg + ");\n";
                }
             }
          }

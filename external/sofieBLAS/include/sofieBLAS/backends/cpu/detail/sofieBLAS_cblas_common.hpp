@@ -82,6 +82,16 @@ public:
                 beta, alpaka::getPtrNative(C), static_cast<int>(m));
   }
 
+private:
+  static void addBias(float *out, const float *bias, unsigned int m,
+                      unsigned int n, float beta) {
+    // A broadcast bias contains only m values when beta is zero.
+    for (unsigned int j = 0; j < n; ++j)
+      for (unsigned int i = 0; i < m; ++i)
+        out[j * m + i] += beta == 0.f ? bias[i] : beta * bias[j * m + i] + bias[i];
+  }
+
+public:
   // C = alpha * op(A) * op(B) + beta * bias + bias_vec  (bias_vec broadcast per
   // row)
   template <typename T, typename TIdx>
@@ -100,11 +110,7 @@ public:
                 static_cast<int>(n), static_cast<int>(k), alpha,
                 alpaka::getPtrNative(A), lda, alpaka::getPtrNative(B), ldb,
                 0.0f, alpaka::getPtrNative(C), static_cast<int>(m));
-    float *cPtr = alpaka::getPtrNative(C);
-    const float *biasPtr = alpaka::getPtrNative(bias);
-    for (unsigned int j = 0; j < n; ++j)
-      for (unsigned int i = 0; i < m; ++i)
-        cPtr[j * m + i] += beta * biasPtr[j * m + i] + biasPtr[i];
+    addBias(alpaka::getPtrNative(C), alpaka::getPtrNative(bias), m, n, beta);
   }
 
   template <typename T, typename TIdx>
@@ -127,11 +133,7 @@ public:
                 static_cast<int>(n), static_cast<int>(k), alpha,
                 alpaka::getPtrNative(A), lda, alpaka::getPtrNative(B), ldb,
                 0.0f, alpaka::getPtrNative(C), static_cast<int>(m));
-    float *cPtr = alpaka::getPtrNative(C);
-    const float *biasPtr = alpaka::getPtrNative(bias);
-    for (unsigned int j = 0; j < n; ++j)
-      for (unsigned int i = 0; i < m; ++i)
-        cPtr[j * m + i] += beta * biasPtr[j * m + i] + biasPtr[i];
+    addBias(alpaka::getPtrNative(C), alpaka::getPtrNative(bias), m, n, beta);
   }
 
   // C = relu(alpha * op(A) * op(B) + beta * bias + bias_vec)
@@ -983,9 +985,7 @@ public:
                 sofieblas::cpu::charToTranspose(transb), static_cast<int>(m),
                 static_cast<int>(n), static_cast<int>(k), alpha, A, lda, B, ldb,
                 0.0f, C, static_cast<int>(m));
-    for (unsigned int j = 0; j < n; ++j)
-      for (unsigned int i = 0; i < m; ++i)
-        C[j * m + i] += beta * bias[j * m + i] + bias[i];
+    addBias(C, bias, m, n, beta);
   }
 
   template <typename T>
@@ -1026,9 +1026,7 @@ public:
                    unsigned int k, float alpha, T const *A, unsigned int lda,
                    T const *B, unsigned int ldb, float beta, T *bias, T *C) {
     matmul(transa, transb, m, n, k, alpha, A, lda, B, ldb, 0.0f, C);
-    for (unsigned int j = 0; j < n; ++j)
-      for (unsigned int i = 0; i < m; ++i)
-        C[j * m + i] += beta * bias[j * m + i] + bias[i];
+    addBias(C, bias, m, n, beta);
   }
 
   template <typename T>

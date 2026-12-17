@@ -101,6 +101,16 @@ static void runCpuTests() {
   refGemm(ref.data(), A, B, bias, M, N, K, 1.f, 0.f, false, false);
   checkClose(C, ref.data(), M * N, "cpu::gemm NN beta=0");
 
+  // When beta is zero, the only valid bias entries are the first M.
+  fillVal(bias + M, M * (N - 1), std::nanf(""));
+  blas.gemm('N', 'N', M, N, K, 1.f, hA, hB, 0.f, hBias, hC);
+  checkClose(C, ref.data(), M * N, "cpu::gemm ignores unused bias entries");
+  blas.gemm('N', 'N', M, N, K, 1.f, A, B, 0.f, bias, C);
+  checkClose(C, ref.data(), M * N, "cpu::gemm raw broadcast bias");
+  blas.gemm('N', 'N', M, N, K, 1.f, A, M, B, K, 0.f, bias, C);
+  checkClose(C, ref.data(), M * N, "cpu::gemm strided broadcast bias");
+  fillSeq(bias, M * N, 0.1f, 0.1f);
+
   // --- gemm NN (beta=1 accumulation) ---
   fillVal(C, M * N, 0.f);
   blas.gemm('N', 'N', M, N, K, 1.f, hA, hB, 1.f, hBias, hC);
