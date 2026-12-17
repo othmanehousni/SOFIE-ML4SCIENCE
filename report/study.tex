@@ -25,19 +25,26 @@ A particle collision can produce a narrow spray of particles called a \emph{jet}
 We study two ways to reduce the cost of running an already trained network, a process called \emph{inference}. The first stores numbers in fewer bits. The second combines consecutive operations so that the program can avoid some intermediate steps. We ask when these changes save time and how much they alter the predictions.
 
 \subsection{Where our changes enter the inference pipeline}
-SOFIE~\cite{sofiepaper,sofie} reads an ONNX file describing a network's operations and weights. It generates C++ code for those operations, which runs on CPUs and GPUs through Alpaka~\cite{alpaka}. That code calls sofieBLAS~\cite{blas} for matrix products, which account for much of the work in a dense layer. SOFIE decides which operations to combine when it generates the code.
+SOFIE~\cite{sofiepaper,sofie} reads an ONNX file describing a network's operations and weights. It generates C++ code for those operations, which runs on CPUs and GPUs through Alpaka~\cite{alpaka}. That code calls sofieBLAS~\cite{blas} for matrix products, which account for much of the work in a dense layer. The diagram marks where our pull requests enter.
+\begin{center}\footnotesize
+ONNX file $\rightarrow$
+\fbox{\shortstack{SOFIE code generator\\\scriptsize ours: fusion, BF16, FP8 (\#104--110)}} $\rightarrow$
+\fbox{\shortstack{Generated C++\\\scriptsize runs via Alpaka}} $\rightarrow$
+\fbox{\shortstack{sofieBLAS products\\\scriptsize ours: BF16, FP8 (\#19, \#22)}} $\rightarrow$
+class scores
+\end{center}
 
 \textbf{Numerical formats.} A conventional 32-bit floating-point number (FP32) occupies four bytes. An eight-bit number occupies one byte, but many distinct values round to the same number. We extended matrix multiplication to accept a wider range of formats, including different eight-bit formats for the two inputs.
 
 \textbf{Operator fusion.} A kernel is a routine that performs one step of a computation. We modified SOFIE so selected kernels can convert numbers while processing them. This removes separate calls that would otherwise read and write intermediate values. Appendix~C lists our pull requests and the tests that cover each one.
 
 \subsection{Evaluation strategy}
-The course asks for Python code, but the host lab's tool is a C++ code generator. Our changes must therefore be C++ to be merged upstream, and timing must include the native matrix kernels, which a Python simulation would miss. All orchestration, testing, analysis and plotting are in Python. We first compare matrix products, then test fusion on small graphs. Finally, we measure which jet predictions change.
+The course asks for Python code, but the host lab's tool is a C++ code generator. The experiments' event-processing software is largely C++, and SOFIE emits standalone C++ that runs there without Python or ONNX Runtime. Our changes must therefore be C++ to be merged upstream, and timing must include the native matrix kernels, which a Python simulation would miss. All orchestration, testing, analysis and plotting are in Python. We first compare matrix products, then test fusion on small graphs. Finally, we measure which jet predictions change.
 
 Correctness is checked automatically. \texttt{python reproduce.py} builds both libraries and runs 31 unit tests of the number codecs, BF16 code generation, pooling and reductions, the sofieBLAS CPU suite, and 66 end-to-end tests that generate, compile and run quantized ONNX graphs on the CPU and compare them with exact references. A missing or skipped test fails the run.
 
 \subsection{What did not work}
-We first aimed at larger CMS taggers. Of 25 ONNX exports we tried, seven fail in SOFIE. The raw CMS DeepAK8, DeepDoubleX and ParticleNet exports and the raw QKeras file stop at parsing or code generation because of dynamic input shapes, unregistered intermediate types or duplicate tensor names. We therefore study a three-layer jet tagger with public weights and labelled data. Merging our separate pull requests into one tree broke CPU sessions, BF16 products and fused epilogues, which we restored. It also exposed a read past a broadcast bias in the FP32 CPU product and required one thread per block for reductions on a serial CPU. The lab runs its GPU tests in its own continuous integration, which we could not use, so our GPU measurements come from a Colab Tesla T4.
+We first aimed at larger CMS taggers. Of 25 ONNX exports we tried, seven fail in SOFIE. The raw CMS DeepAK8, DeepDoubleX and ParticleNet exports and the raw QKeras file stop at parsing or code generation because of dynamic input shapes, unregistered intermediate types or duplicate tensor names. We therefore study a three-layer jet tagger with public weights and labelled data. Merging our pull requests into one tree broke CPU sessions, BF16 products and fused epilogues, exposed a read past a broadcast bias in the FP32 CPU product and required one thread per block for serial CPU reductions. We fixed all of these. The lab runs its GPU tests in its own continuous integration, which we could not use, so our GPU measurements come from a Colab Tesla T4.
 
 \section{How much precision does a matrix product need?}
 An eight-bit floating-point number (FP8) uses one sign bit~\cite{fp8}. E4M3 (E4) uses four exponent bits for range and three fraction bits for precision. E5M2 (E5) trades one fraction bit for wider range. We added E5 inputs and BF16~\cite{bf16}, a 16-bit format with the exponent width of FP32.
@@ -46,7 +53,7 @@ An eight-bit floating-point number (FP8) uses one sign bit~\cite{fp8}. E4M3 (E4)
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.56\linewidth]{fig1_blas_formats_accuracy_range}
+\includegraphics[width=.52\linewidth]{fig1_blas_formats_accuracy_range}
 \caption{\small Only the format of $B$ changes between the two solid curves. The dashed curve uses E4 for both matrices and rescales each one before conversion.}\label{fig:range}
 \end{figure}
 
@@ -56,11 +63,11 @@ At unit scale, E4 gives 3.75\% error versus 5.85\% for mixed E4 and E5. At $10^{
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=.52\linewidth]{fig2_blas_gemm_latency}
+\includegraphics[width=.48\linewidth]{fig2_blas_gemm_latency}
 \caption{\small Speed for $512\times512$ matrices. Each measurement uses seven repeats of 100 calls after ten warmups. GPU wall time includes synchronization at the end of each series.}\label{fig:speed}
 \end{figure}
 
-On a Tesla T4 (CUDA 13.0.88), FP16 takes 16.03 versus 54.44 $\mu$s for FP32 ($3.40\times$ faster). On a Ryzen 7 7735HS, the serial CPU backend converts FP16 to FP32 for single-threaded OpenBLAS. Time rises from 2.65 to 10.12 ms. The CPU path has no low-precision arithmetic: every FP16, BF16 or FP8 operand is decoded to FP32 first, so lower precision adds conversion work and saves none. BF16 converts with a bit shift ($0.61\times$), while FP16 needs its exponent rebiased ($0.26\times$). The T4 has FP16 tensor cores but no FP8 or BF16 tensor cores. At startup, sofieBLAS reported a cuBLASLt path for E4$\times$E4 ($1.63\times$) and a generic Alpaka kernel for every pair involving E5 (about $0.33\times$). These timings therefore reflect the available software as much as the format.
+On a Tesla T4 (CUDA 13.0.88), FP16 takes 16.03 versus 54.44 $\mu$s for FP32 ($3.40\times$ faster). On a Ryzen 7 7735HS with single-threaded OpenBLAS, FP16 time rises from 2.65 to 10.12 ms. The CPU path has no low-precision arithmetic: every FP16, BF16 or FP8 operand is decoded to FP32 first, so lower precision adds conversion work and saves none. BF16 converts with a bit shift ($0.61\times$), while FP16 needs its exponent rebiased ($0.26\times$). The T4 has FP16 tensor cores but no FP8 or BF16 tensor cores. At startup, sofieBLAS reported a cuBLASLt path for E4$\times$E4 ($1.63\times$) and a generic Alpaka kernel for every pair involving E5 (about $0.33\times$). These timings therefore reflect the available software as much as the format.
 
 \section{Does combining operations save time?}
 Consider a network that stores values as eight-bit integers (INT8) and computes their mean in floating point. The original code converts the inputs, computes the mean and converts the result in three separate kernel calls. We changed the mean kernel to decode values as it reads them and encode the result as it writes it. The initial conversion to INT8 still runs separately.
