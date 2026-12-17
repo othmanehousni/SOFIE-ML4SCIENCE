@@ -2,6 +2,8 @@
 
 EPFL CS-433 · ML4Science · Ali Najib, Othmane Housni and Yassine Afilal El Alami Idrissi
 
+Repository: https://github.com/othmanehousni/SOFIE-ML4SCIENCE · Supervisor: Sanjiban Sengupta (CERN) · Teaching assistant: Rali Lahlou
+
 SOFIE turns ONNX graphs into C++ inference sessions. We extended its code generator and the sofieBLAS kernels it calls. Three experiments separate numerical range, the cost of operator fusion and the effect on classification.
 
 **[Read the study](report/study.pdf)** · [LaTeX source](report/study.tex) · [Figures for reuse](results/figures) · [Build and test instructions](BUILD.md)

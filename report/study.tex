@@ -11,7 +11,7 @@
 \title{\vspace{-2em}When Does Lower Precision Help SOFIE?\\[3pt]
 \large Numerical Range, Operator Fusion and Jet Classification}
 \author{Ali Najib \qquad Othmane Housni \qquad Yassine Afilal El Alami Idrissi}
-\date{\small EPFL \quad CS-433 Machine Learning \quad December 2026}
+\date{\small EPFL \quad CS-433 Machine Learning \quad December 2026\\[2pt]\small Code: \url{https://github.com/othmanehousni/SOFIE-ML4SCIENCE}}
 
 \begin{document}
 \maketitle
@@ -125,13 +125,13 @@ A team choosing a numerical format for a particle detector could overlook a loss
 We assessed this risk by comparing predictions for the same simulated jets. Overall accuracy fell by 2.45 percentage points, yet recall for top jets fell from 55.1\% to 43.8\%. Among 1,696 top jets, FP8 missed 200 that FP32 identified and recovered eight that FP32 missed. We therefore report recall separately for each class and provide the paired predictions so that others can check which decisions changed. These counts describe classification errors in simulation. They do not estimate how often a detector would discard a collision. That depends on the operating threshold, other selection rules and the distribution of real events. Before deployment, engineers and analysts should test the proposed thresholds on independent data and agree on acceptable losses for each class.
 
 \section*{Acknowledgements}
-We thank the ML4EP developers of SOFIE and sofieBLAS for reviewing our pull requests, and our CS-433 teaching assistant for advice on reproducibility.
+We thank Sanjiban Sengupta (CERN) for supervising this project and reviewing our pull requests, the ML4EP developers of SOFIE and sofieBLAS, and our teaching assistant Rali Lahlou for advice on reproducibility.
 
 {\small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}
 \bibitem{sofiepaper} S.~An and L.~Moneta. C++ code generation for fast inference of deep learning models in ROOT/TMVA. \emph{EPJ Web of Conferences} 251, vCHEP 2021.
-\bibitem{sofie} ML4EP. \href{https://github.com/ML4EP/SOFIE/tree/b1a428af6ef38dc912ff30fcdda9120f2100bfbf}{SOFIE reference source}. Our pull requests cover \href{https://github.com/ML4EP/SOFIE/pull/104}{activations \#104}, \href{https://github.com/ML4EP/SOFIE/pull/105}{FP8 output \#105}, \href{https://github.com/ML4EP/SOFIE/pull/108}{reductions \#108}, \href{https://github.com/ML4EP/SOFIE/pull/109}{pooling \#109} and \href{https://github.com/ML4EP/SOFIE/pull/110}{BF16 \#110}.
+\bibitem{sofie} ML4EP. \href{https://github.com/ML4EP/SOFIE/tree/b1a428af6ef38dc912ff30fcdda9120f2100bfbf}{SOFIE reference source}. Our pull requests cover \href{https://github.com/ML4EP/SOFIE/pull/104}{activations \#104}, \href{https://github.com/ML4EP/SOFIE/pull/105}{FP8 output \#105}, \href{https://github.com/ML4EP/SOFIE/pull/108}{reductions \#108}, \href{https://github.com/ML4EP/SOFIE/pull/109}{pooling \#109} and \href{https://github.com/ML4EP/SOFIE/pull/110}{BF16 \#110}. Serial CPU support was developed on a \href{https://github.com/AliNajb/SOFIE/tree/feat/alpaka-cpu-quantization}{fork branch}.
 \bibitem{blas} ML4EP. \href{https://github.com/ML4EP/sofieBLAS}{sofieBLAS}. Our contributions include \href{https://github.com/ML4EP/sofieBLAS/pull/19}{BF16 products \#19} and \href{https://github.com/ML4EP/sofieBLAS/pull/22}{mixed FP8 inputs \#22}. Execution via Alpaka, OpenBLAS and CUDA.
 \bibitem{alpaka} E.~Zenker et al. Alpaka: an abstraction library for parallel kernel acceleration. \emph{IEEE IPDPS Workshops}, 2016. arXiv:1602.08477.
 \bibitem{fp8} P.~Micikevicius et al. FP8 formats for deep learning. arXiv:2209.05433, 2022.
@@ -150,7 +150,7 @@ We thank the ML4EP developers of SOFIE and sofieBLAS for reviewing our pull requ
 We used ChatGPT and OpenAI Codex to help implement and debug the C++ changes and the Python benchmark scripts, automate benchmarks, analyse results, prepare figures, check reproducibility and draft this report. Before submission, we used Claude (Anthropic) to review the repository and report against the course guidelines. It found the GCC~13 link error fixed in our final commit, rebuilt the native tests on a clean machine and helped revise the text. Every number in the report is computed by scripts in the repository, and the code changes are checked by the automated tests described in Section~1.2.
 
 \section{Reproduction and reference checks}
-{\small From the repository root, install the analysis packages~\cite{tools} listed in \texttt{requirements-analysis.txt}. Run \texttt{python reproduce.py --quick} to check the archived results and regenerate the figures and class intervals. With the native dependencies in \texttt{BUILD.md}, run \texttt{python reproduce.py} to also build and test both libraries on CPU. It passes with GCC~14.2 on Debian and GCC~13.3 on Ubuntu 24.04. The repository bundles their source together so the compiler uses the tested kernels.
+{\small Our code is at \url{https://github.com/othmanehousni/SOFIE-ML4SCIENCE}. From the repository root, install the analysis packages~\cite{tools} listed in \texttt{requirements-analysis.txt}. Run \texttt{python reproduce.py --quick} to check the archived results and regenerate the figures and class intervals. With the native dependencies in \texttt{BUILD.md}, run \texttt{python reproduce.py} to also build and test both libraries on CPU. It passes with GCC~14.2 on Debian and GCC~13.3 on Ubuntu 24.04. The repository bundles their source together so the compiler uses the tested kernels.
 
 SOFIE FP32 and ONNX Runtime FP32 agree on all labels (maximum absolute score difference $1.47\times10^{-6}$ or less). On Windows and Linux, the ONNX 1.23.2 reference evaluator and ONNX Runtime 1.32.0 with graph optimizations disabled agree with all 8,192 SOFIE FP8 decisions. With default optimizations, only 2,921 decisions agree. We preserve this discrepancy and do not attribute it to a particular rewrite.}
 
@@ -165,7 +165,7 @@ Direct FP8 GEMM output & SOFIE \#105 & FP8 encoded GEMM, odd-scale control & Fig
 Quantized reductions & SOFIE \#108 & \texttt{TestQuantizedReduce} & Fig.~\ref{fig:fusion}\\
 Quantized pooling & SOFIE \#109 & \texttt{TestQuantizedPool} & Fig.~\ref{fig:fusion}\\
 BF16 workflow & SOFIE \#110 & \texttt{TestBf16Workflow}, BF16 graphs & Table~\ref{tab:jets}\\
-Serial CPU execution & SOFIE fork branch & 66 end-to-end CPU tests & all CPU results\\
+Serial CPU execution & SOFIE fork~\cite{sofie} & 66 end-to-end CPU tests & all CPU results\\
 BF16 products & sofieBLAS \#19 & \texttt{sofieBLAS.cpu} & Fig.~\ref{fig:speed}\\
 Mixed FP8 inputs & sofieBLAS \#22 & \texttt{sofieBLAS.cpu} & Fig.~\ref{fig:range}\\
 Integration fixes & this repository & all of the above & all results\\
