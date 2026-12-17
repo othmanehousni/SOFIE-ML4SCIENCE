@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end real physics ONNX benchmark harness for SOFIE (Alpaka backend).
+"""End-to-end physics ONNX benchmark harness for SOFIE (Alpaka backend).
 
 For every prepared physics ONNX model under ``experiments/physics_models/``:
   1. Parses the model with SOFIE's ``RModelParser_ONNX`` and emits Alpaka C++
@@ -1094,7 +1094,7 @@ def write_reports(
     failed = [d for d in details if d["row"]["status"] != "PASS"]
 
     clines = [
-        "# Real Physics ONNX Compatibility Report (SOFIE Alpaka)",
+        "# Physics ONNX Compatibility Report (SOFIE Alpaka)",
         "",
         f"- **Backend:** `alpaka_{backend}`",
         f"- **Models evaluated:** {len(details)} ({len(passed)} PASS, {len(failed)} FAIL)",
@@ -1147,20 +1147,20 @@ def write_reports(
     )
 
     slines = [
-        "# Real Physics ONNX End-to-End SOFIE Benchmark Summary",
+        "# Physics ONNX End-to-End SOFIE Benchmark Summary",
         "",
         "## Environment & Reproduction",
         "",
         f"- **Host:** `{platform.platform()}` (`{platform.machine()}`)",
         f"- **Backend:** `alpaka_{backend}` (SOFIE `Generate_ALPAKA()` + `external/sofieBLAS` + OpenBLAS)",
         f"- **Benchmark protocol:** deterministic inputs (`seed={args.seed}`), `warmup={args.warmup}`, `iters={args.iters}`, `runs={args.runs}` (500 timed iterations/model, excluding parse/compile/session init)",
-        f"- **ONNX Runtime baseline:** CPUExecutionProvider, single-threaded (`intra_op_num_threads=1, inter_op_num_threads=1`) for apples-to-apples comparison against Alpaka CPU serial backend",
+        f"- **ONNX Runtime baseline:** CPUExecutionProvider, single-threaded (`intra_op_num_threads=1, inter_op_num_threads=1`)",
         f"- **Exact reproduction command:**",
         "```bash",
         repro_cmd,
         "```",
         "",
-        "## End-to-End Accuracy & Latency Results (Passing Models)",
+        "## Output agreement and latency for executable models",
         "",
         "| Model | Provenance | Format | SOFIE Median (us) | SOFIE Q1-Q3 (us) | ORT 1T Median (us) | Max Err vs ORT FP32 | Max Err vs ORT Same | Cos Sim vs FP32 | Top-1 Match | Launches | Emitted Kernels / Fusions |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
@@ -1535,7 +1535,7 @@ def main() -> int:
             row["error_summary"] = f"same_dtype_oracle={same_oracle}"
 
         print(
-            f"  [PASS] median={row['latency_us_median']} us (Q1={row['latency_us_q1']}, Q3={row['latency_us_q3']}) "
+            f"  [{row['status']}] median={row['latency_us_median']} us (Q1={row['latency_us_q1']}, Q3={row['latency_us_q3']}) "
             f"| max_err_fp32={row['max_abs_err_vs_ort_fp32'] or 'N/A'} "
             f"| max_err_same={row['max_abs_err_vs_ort_same_dtype'] or 'N/A'} "
             f"| top1={row['top1_match_pct'] or 'N/A'}% | out_std={float(np.std(sofie_outputs[0])):.4g}"

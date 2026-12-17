@@ -1,0 +1,4 @@
+backend,system,onnx,ort,n,correct,same_as_sofie
+onnx_reference,Linux,1.23.2,1.32.0,8192,5590,8192
+ort_disabled,Linux,1.23.2,1.32.0,8192,5590,8192
+ort_default,Linux,1.23.2,1.32.0,8192,2950,2921
