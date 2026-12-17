@@ -41,7 +41,7 @@ SOFIE~\cite{sofie} reads an ONNX file describing a network's operations and weig
 \textbf{Operator fusion.} A kernel is a routine that performs one step of a computation. We modified SOFIE so selected kernels can convert numbers while processing them. This removes separate calls that would otherwise read and write intermediate values.
 
 \subsection{Evaluation strategy}
-We first measure errors and running times for a single matrix product. Next, we compare the code generated before and after integration on small networks with identical inputs. Finally, we measure the effect of numerical precision on jet classification. The first two tests isolate implementation choices. The last asks whether those choices matter for a physics task.
+We implemented the changes in C++ because SOFIE generates C++ and calls native matrix kernels. Timing a Python simulation would miss the cost of those calls. We use Python to build and test the compiler, run experiments and analyse results. We first compare matrix products, then test fusion on small graphs. Finally, we measure which jet predictions change.
 
 \newpage
 \section{How much precision does a matrix product need?}
@@ -80,7 +80,7 @@ Fused & \fbox{Encode inputs} $\rightarrow$ \fbox{Decode, compute mean and encode
 \caption{\small Each box is one call in the generated C++ code for the mean operation.}
 \end{figure}
 
-We applied this approach to reductions and pooling, which summarize several values with one number. We also combined activation functions (LeakyReLU and sigmoid) with eligible matrix products or convolutions. A further change lets a general matrix multiplication (GEMM) write FP8 output directly when the output scale is compatible.
+We extended reductions and pooling, and folded LeakyReLU and sigmoid into eligible matrix products and convolutions. We also let a general matrix multiplication (GEMM) write FP8 output directly. The difficulty is preserving the scale that maps stored numbers to real values. If the requested scale is incompatible, SOFIE keeps the separate conversion. We use this case as a control.
 
 \subsection{A controlled comparison}
 We compare SOFIE revision \texttt{b1a428a} with our integrated version. Both use the same local sofieBLAS and Alpaka libraries. To run the original code on a serial CPU, we adapted its generated headers to use a blocking queue and one thread per block. We measure the combined changes, so we cannot assign an effect to each individual patch.
@@ -93,7 +93,7 @@ We run eight graphs on both devices with identical model and input hashes (seed 
 \caption{\small Each point is the median of 21 paired time ratios. Bars span the middle 50\% of ratios. Points to the right of one indicate faster execution after integration.}
 \end{figure}
 
-Direct FP8 output speeds up the $64^3$ GEMM on both devices ($1.14\times$ CPU, $1.18\times$ GPU). With an incompatible scale, the control keeps all three calls and gives $1.00\times$ on the GPU. The L2 norm slows down on the CPU ($0.72\times$) and speeds up on the GPU ($1.12\times$). Global average pooling slows down even on the GPU ($0.75\times$). Counting calls alone cannot predict speed. We did not measure memory traffic or scheduling costs.
+Direct FP8 output speeds up the $64^3$ GEMM on both devices ($1.14\times$ CPU, $1.18\times$ GPU). With an incompatible scale, the control keeps all three calls and gives $1.00\times$ on the GPU. The L2 norm slows down on the CPU ($0.72\times$) and speeds up on the GPU ($1.12\times$). Global average pooling slows down even on the GPU ($0.75\times$). These results rule out using the number of calls alone to select a faster graph. We did not profile memory traffic or scheduling costs.
 
 \newpage
 \section{Which jets change class?}
@@ -141,8 +141,8 @@ We assessed this risk by comparing predictions for the same simulated jets. Over
 {\small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{1pt}
-\bibitem{sofie} ML4EP. \href{https://github.com/ML4EP/SOFIE/tree/b1a428af6ef38dc912ff30fcdda9120f2100bfbf}{SOFIE reference source}. Integration based on contributions \#104, \#105, \#108, \#109, \#110 and serial CPU support.
-\bibitem{blas} ML4EP. \href{https://github.com/ML4EP/sofieBLAS}{sofieBLAS}, including BF16 and mixed FP8 contributions \#19 and \#22. Execution via Alpaka, OpenBLAS and CUDA.
+\bibitem{sofie} ML4EP. \href{https://github.com/ML4EP/SOFIE/tree/b1a428af6ef38dc912ff30fcdda9120f2100bfbf}{SOFIE reference source}. Our pull requests cover \href{https://github.com/ML4EP/SOFIE/pull/104}{activations \#104}, \href{https://github.com/ML4EP/SOFIE/pull/105}{FP8 output \#105}, \href{https://github.com/ML4EP/SOFIE/pull/108}{reductions \#108}, \href{https://github.com/ML4EP/SOFIE/pull/109}{pooling \#109} and \href{https://github.com/ML4EP/SOFIE/pull/110}{BF16 \#110}.
+\bibitem{blas} ML4EP. \href{https://github.com/ML4EP/sofieBLAS}{sofieBLAS}. Our contributions include \href{https://github.com/ML4EP/sofieBLAS/pull/19}{BF16 products \#19} and \href{https://github.com/ML4EP/sofieBLAS/pull/22}{mixed FP8 inputs \#22}. Execution via Alpaka, OpenBLAS and CUDA.
 \bibitem{model} Fast Machine Learning. \href{https://github.com/fastmachinelearning/qonnx_model_zoo/tree/704721e483e460d1cd99af0e18781718d9ca84f0/models/JetTagging/QKeras_hls4ml_3layer}{QONNX Model Zoo, QKeras three-layer jet tagger}.
 \bibitem{data} \href{https://www.openml.org/d/42468}{OpenML 42468, hls4ml LHC jets, high-level features}. File 21854360. We verify its SHA-256.
 \bibitem{tools} Analysis used \href{https://numpy.org/}{NumPy}, \href{https://matplotlib.org/}{Matplotlib}, \href{https://onnx.ai/}{ONNX} and \href{https://onnxruntime.ai/}{ONNX Runtime}.
@@ -152,5 +152,7 @@ We assessed this risk by comparing predictions for the same simulated jets. Over
 \section{AI assistance}
 We used ChatGPT and OpenAI Codex to help implement and debug code, automate benchmarks, analyse results, prepare figures, check reproducibility and draft this report.
 \section{Reproduction and reference checks}
-{\small Run \texttt{python run.py --plots} for the figures and \texttt{python scripts/check\_results.py} for the paired checks. Run \texttt{python scripts/jet\_effects.py} for class intervals. The README gives build and data commands for the analysis tools~\cite{tools}. SOFIE FP32 and ONNX Runtime FP32 agree on all labels (maximum absolute score difference $1.47\times10^{-6}$ or less). On Windows and Linux, the ONNX 1.23.2 reference evaluator and ONNX Runtime 1.32.0 with graph optimizations disabled agree with all 8,192 SOFIE FP8 decisions. With default optimizations, only 2,921 decisions agree. We preserve this discrepancy and do not attribute it to a particular rewrite.}
+{\small From the repository root, install the analysis packages~\cite{tools} listed in \texttt{requirements-analysis.txt}. Run \texttt{python reproduce.py --quick} to check the archived results and regenerate the figures and class intervals. With the native dependencies in \texttt{BUILD.md}, run \texttt{python reproduce.py} to also build and test both libraries on CPU. The repository bundles their source together so the compiler uses the tested kernels.
+
+SOFIE FP32 and ONNX Runtime FP32 agree on all labels (maximum absolute score difference $1.47\times10^{-6}$ or less). On Windows and Linux, the ONNX 1.23.2 reference evaluator and ONNX Runtime 1.32.0 with graph optimizations disabled agree with all 8,192 SOFIE FP8 decisions. With default optimizations, only 2,921 decisions agree. We preserve this discrepancy and do not attribute it to a particular rewrite.}
 \end{document}

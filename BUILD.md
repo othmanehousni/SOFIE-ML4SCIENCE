@@ -10,6 +10,20 @@ SOFIE tests and benchmarks use the headers in `external/sofieBLAS` and
 The bundled [Alpaka headers](https://github.com/alpaka-group/alpaka/tree/2fa91a34ed11b2076e474c5507d920e85cf9b79d)
 are distributed under their [original license](external/alpaka/LICENSE).
 
+## Automated CPU checks
+
+Use the repository root in a Linux or WSL shell. The orchestrator is Python. The native code uses Unix compiler flags such as -pthread. For Windows without WSL, use the quick analysis in the README. On Debian with CMake 3.21 or later, a C++20 compiler, and matching Protobuf packages, the system prerequisites include the following packages.
+
+~~~sh
+sudo apt-get install build-essential cmake libopenblas-dev protobuf-compiler libprotobuf-dev libgtest-dev libboost-dev
+python3 -m pip install -r requirements-analysis.txt
+python3 reproduce.py --jobs 2
+~~~
+
+Use a Python 3.12 virtual environment for the Python commands. The runner sets one OpenBLAS and OpenMP thread. Set CMAKE and CTEST to the paths of a matching pair of executables if needed. The two build trees are under `build/reproduction/`. Each contains a `tests.xml` after CTest runs. The SOFIE test selection automatically schedules its CTest fixtures to generate and compile the ONNX models. With limited memory, use `--jobs 1`.
+
+Expected CTest entries are `sofieBLAS.cpu` and the six SOFIE entries listed below. For historical output see the [CPU matrix checks](results/raw/blas_formats/cpu_regression.log), [host tests](results/raw/fusion/host-experimental.log) and [generated inference tests](results/raw/fusion/alpaka-cpu-experimental.log). These logs come from the original experiments. A new run writes separate output. If a dependency is missing, install it and rerun. Use a fresh build directory if the toolchain changes.
+
 ## SOFIE quantization
 
 ```sh

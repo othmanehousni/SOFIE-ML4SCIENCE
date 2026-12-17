@@ -6,6 +6,31 @@ SOFIE turns ONNX graphs into C++ inference sessions. We extended its code genera
 
 **[Read the study](report/study.pdf)** · [LaTeX source](report/study.tex) · [Figures for reuse](results/figures) · [Build and test instructions](BUILD.md)
 
+## Reproduce the study
+
+From the repository root, use Python 3.12. No training, GPU or external dataset is needed for the two commands below.
+
+~~~sh
+python -m pip install -r requirements-analysis.txt
+python reproduce.py --quick
+~~~
+
+The quick check verifies the baseline and 25 ONNX files, audits the archived timings and predictions, recomputes the 20 class-level comparisons and renders four plots. Look in `build/reproduction/` for the new files. The raw measurements and paper figures remain unchanged. This analysis runs on Windows as well as Linux.
+
+For the **native CPU tests**, install the [build dependencies](BUILD.md) under Linux or WSL and run the following instead of the quick check.
+
+~~~sh
+python reproduce.py
+~~~
+
+This runs the analysis, builds sofieBLAS and SOFIE, then checks the CPU matrix kernels, BF16 workflow, quantization codec, pooling, reductions and generated Alpaka inference. A missing or skipped required CTest entry fails the run. The full run does not repeat the hardware timings. Use the benchmark commands below for new measurements.
+
+**Why one checkout?** The compiler and its matrix library have to agree on the available numerical formats. Both patched source trees and Alpaka are versioned together under `external/`. SOFIE resolves those local headers through [LocalDependencies.cmake](external/SOFIE/cmake/LocalDependencies.cmake). Fetching the latest upstream branches would lose that guarantee.
+
+If you only have [reproduce.py](reproduce.py) and the Python dependencies, `python reproduce.py --fetch clean-study --quick` uses Git to retrieve both integrated projects in a new directory. It checks out [the pinned experimental snapshot](https://github.com/othmanehousni/SOFIE-ML4SCIENCE/tree/0c292e068b4e34e87a4b632d0a51a906611112f0) that predates this runner and revised paper. Omit `--quick` for native tests. This optional path needs repository access. For the submitted report and latest instructions, use the final submission commit.
+
+## Main results
+
 | Question | Result on the recorded inputs | Evidence |
 |---|---|---|
 | Can mixed FP8 rescue small inputs? | At a standard deviation of 0.0001, error falls from 100% to 6.50%. Per-matrix scaling gives E4M3 an even lower 3.75% error. | [Input sweep](results/raw/blas_formats/sweep.csv) |
