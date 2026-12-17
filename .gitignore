@@ -6,6 +6,5 @@ report/*.out
 report/*.synctex.gz
 tmp/pdfs/
 tmp/previous-figures/
-/report/study.pdf
-/report/study.tex
 /report/*-integration.md
+build/

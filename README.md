@@ -10,14 +10,14 @@ SOFIE turns ONNX graphs into C++ inference sessions. We extended its code genera
 
 [requirements.txt](requirements.txt) lists the Python dependencies for the full study. It includes [requirements-analysis.txt](requirements-analysis.txt), the smaller set needed for the archived analysis. The ONNX and ONNX Runtime versions come from the recorded reference checks. The original ml_dtypes version was not logged. PyTorch is only used in legacy upstream fixture generators outside the study pipeline. The project uses the supplied model files. See [BUILD.md](BUILD.md) for system dependencies.
 
-From the repository root, use Python 3.12. No training, GPU or external dataset is needed for the two commands below.
+From the repository root, use Python 3.12 (the analysis also passes on Python 3.13 with NumPy 2.5 and Matplotlib 3.11). No training, GPU or external dataset is needed for the two commands below.
 
 ~~~sh
 python -m pip install -r requirements-analysis.txt
 python reproduce.py --quick
 ~~~
 
-The quick check verifies the baseline and 25 ONNX files, audits the archived timings and predictions, recomputes the 20 class-level comparisons and renders four plots. Look in `build/reproduction/` for the new files. The raw measurements and paper figures remain unchanged. This analysis runs on Windows as well as Linux.
+The quick check takes a few seconds. It verifies the baseline and 25 ONNX files, audits the archived timings and predictions, recomputes the 20 class-level comparisons and renders four plots, then prints `PASS: archived data, class-level results and four figures`. Look in `build/reproduction/` for the new files. The raw measurements and paper figures remain unchanged. This analysis runs on Windows as well as Linux.
 
 For the **native CPU tests**, install the [build dependencies](BUILD.md) under Linux or WSL and run the following instead of the quick check.
 
@@ -25,11 +25,11 @@ For the **native CPU tests**, install the [build dependencies](BUILD.md) under L
 python reproduce.py
 ~~~
 
-This runs the analysis, builds sofieBLAS and SOFIE, then checks the CPU matrix kernels, BF16 workflow, quantization codec, pooling, reductions and generated Alpaka inference. A missing or skipped required CTest entry fails the run. The full run does not repeat the hardware timings. Use the benchmark commands below for new measurements.
+This runs the analysis, builds sofieBLAS and SOFIE, then checks the CPU matrix kernels, BF16 workflow, quantization codec, pooling, reductions and generated Alpaka inference: 31 unit tests, the sofieBLAS CPU suite and 66 end-to-end tests that generate, compile and run quantized ONNX graphs against exact references. A missing or skipped required CTest entry fails the run. On success the last test line is `PASS: TestCoreStandalone, TestBf16Workflow, TestQuantizationCodec, TestQuantizedPool, TestQuantizedReduce, TestQuantizationFromONNXForAlpakaCpu`. It passes with GCC 14.2 on Debian and with GCC 13.3, CMake 3.28, Protobuf 3.21 and OpenBLAS 0.3.26 on Ubuntu 24.04. The build takes several minutes. The full run does not repeat the hardware timings. Use the benchmark commands below for new measurements.
 
 **Why one checkout?** The compiler and its matrix library have to agree on the available numerical formats. Both patched source trees and Alpaka are versioned together under `external/`. SOFIE resolves those local headers through [LocalDependencies.cmake](external/SOFIE/cmake/LocalDependencies.cmake). Fetching the latest upstream branches would lose that guarantee.
 
-If you only have [reproduce.py](reproduce.py) and the Python dependencies, `python reproduce.py --fetch clean-study --quick` uses Git to retrieve both integrated projects in a new directory. It checks out [the pinned experimental snapshot](https://github.com/othmanehousni/SOFIE-ML4SCIENCE/tree/0c292e068b4e34e87a4b632d0a51a906611112f0) that predates this runner and revised paper. Omit `--quick` for native tests. This optional path needs repository access. For the submitted report and latest instructions, use the final submission commit.
+If you only have [reproduce.py](reproduce.py) and the Python dependencies, `python reproduce.py --fetch clean-study --quick` uses Git to retrieve both integrated projects in a new directory. It checks out [the pinned source snapshot](https://github.com/othmanehousni/SOFIE-ML4SCIENCE/tree/0f241b73cfb2c291894f089ba1f6e6587fc4349c), which contains both patched libraries and the GCC 13 link fix. Omit `--quick` for native tests. This optional path needs network access to GitHub. For the submitted report and latest instructions, use the final submission commit.
 
 ## Main results
 
@@ -139,7 +139,22 @@ Analysis uses [NumPy](https://numpy.org/), [Matplotlib](https://matplotlib.org/)
 
 ## Source contributions
 
+Development happened in the upstream pull requests below, where the commit history and review threads remain. This repository is the integration snapshot: it bundles the patched libraries so that one checkout builds and tests everything, which is why its own history is short.
+
+| Change | Pull request | Automated check | Used in |
+|---|---|---|---|
+| LeakyReLU and sigmoid epilogues | [SOFIE #104](https://github.com/ML4EP/SOFIE/pull/104) | QDQ MatMul+LeakyReLU and Conv+sigmoid end-to-end tests | Fusion figure |
+| Direct FP8 GEMM output | [SOFIE #105](https://github.com/ML4EP/SOFIE/pull/105) | FP8 encoded GEMM and odd-scale control tests | Fusion figure |
+| Quantized reductions | [SOFIE #108](https://github.com/ML4EP/SOFIE/pull/108) | `TestQuantizedReduce` | Fusion figure |
+| Quantized pooling | [SOFIE #109](https://github.com/ML4EP/SOFIE/pull/109) | `TestQuantizedPool` | Fusion figure |
+| BF16 workflow | [SOFIE #110](https://github.com/ML4EP/SOFIE/pull/110) | `TestBf16Workflow` and BF16 end-to-end tests | Jet table |
+| Serial CPU execution | [SOFIE fork branch](https://github.com/AliNajb/SOFIE/tree/feat/alpaka-cpu-quantization) | 66 end-to-end CPU tests | All CPU results |
+| BF16 products | [sofieBLAS #19](https://github.com/ML4EP/sofieBLAS/pull/19) | `sofieBLAS.cpu` | GEMM speed figure |
+| Mixed FP8 inputs | [sofieBLAS #22](https://github.com/ML4EP/sofieBLAS/pull/22) | `sofieBLAS.cpu` | Input sweep figure |
+| Integration fixes | this repository | all of the above | All results |
+
+
 - SOFIE [activation epilogues](https://github.com/ML4EP/SOFIE/pull/104), [direct FP8 output](https://github.com/ML4EP/SOFIE/pull/105), [reductions](https://github.com/ML4EP/SOFIE/pull/108), [pooling](https://github.com/ML4EP/SOFIE/pull/109), [BF16](https://github.com/ML4EP/SOFIE/pull/110) and [serial CPU support](https://github.com/AliNajb/SOFIE/tree/feat/alpaka-cpu-quantization).
 - sofieBLAS [BF16 GEMMs](https://github.com/ML4EP/sofieBLAS/pull/19) and [mixed FP8 operands](https://github.com/ML4EP/sofieBLAS/pull/22). The mixed E5M2 study exercises sofieBLAS directly. The FP8 classifier uses E4M3.
-- Local integration fixes guard GPU-only configuration and avoid reading beyond a broadcast bias in FP32 CPU GEMM when beta is zero. [CPU regression output](results/raw/blas_formats/cpu_regression.log)
+- Local integration fixes guard GPU-only configuration and avoid reading beyond a broadcast bias in FP32 CPU GEMM when beta is zero. [CPU regression output](results/raw/blas_formats/cpu_regression.log) They also define the move operations of `RModel`, which were declared without a body, so the tests link with GCC 13.
 - [Alpaka](https://github.com/alpaka-group/alpaka/tree/2fa91a34ed11b2076e474c5507d920e85cf9b79d) and the two library snapshots retain their licenses under external/.

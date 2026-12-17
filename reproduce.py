@@ -10,8 +10,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 REPOSITORY = "https://github.com/othmanehousni/SOFIE-ML4SCIENCE.git"
-# Last snapshot before this runner was added. Includes both patched libraries.
-SNAPSHOT = "0c292e068b4e34e87a4b632d0a51a906611112f0"
+# Snapshot with both patched libraries, Alpaka and the GCC 13 link fix.
+SNAPSHOT = "0f241b73cfb2c291894f089ba1f6e6587fc4349c"
 HOST = ["TestCoreStandalone", "TestBf16Workflow", "TestQuantizationCodec",
         "TestQuantizedPool", "TestQuantizedReduce"]
 ALPAKA = "TestQuantizationFromONNXForAlpakaCpu"

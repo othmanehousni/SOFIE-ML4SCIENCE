@@ -20,7 +20,7 @@ python3 -m pip install -r requirements-analysis.txt
 python3 reproduce.py --jobs 2
 ~~~
 
-Use a Python 3.12 virtual environment for the Python commands. The runner sets one OpenBLAS and OpenMP thread. Set CMAKE and CTEST to the paths of a matching pair of executables if needed. The two build trees are under `build/reproduction/`. Each contains a `tests.xml` after CTest runs. The SOFIE test selection automatically schedules its CTest fixtures to generate and compile the ONNX models. With limited memory, use `--jobs 1`.
+Use a Python 3.12 virtual environment for the Python commands. The full run passes with GCC 14.2 on Debian and with GCC 13.3, CMake 3.28.3, Protobuf 3.21.12 and OpenBLAS 0.3.26 on Ubuntu 24.04. Builds from before the `RModel` move fix fail to link `TestBf16Workflow` with GCC 13. The runner sets one OpenBLAS and OpenMP thread. Set CMAKE and CTEST to the paths of a matching pair of executables if needed. The two build trees are under `build/reproduction/`. Each contains a `tests.xml` after CTest runs. The SOFIE test selection automatically schedules its CTest fixtures to generate and compile the ONNX models. With limited memory, use `--jobs 1`.
 
 Expected CTest entries are `sofieBLAS.cpu` and the six SOFIE entries listed below. For historical output see the [CPU matrix checks](results/raw/blas_formats/cpu_regression.log), [host tests](results/raw/fusion/host-experimental.log) and [generated inference tests](results/raw/fusion/alpaka-cpu-experimental.log). These logs come from the original experiments. A new run writes separate output. If a dependency is missing, install it and rerun. Use a fresh build directory if the toolchain changes.
 
