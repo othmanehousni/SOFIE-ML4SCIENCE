@@ -1,0 +1,63 @@
+nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv
+name, compute_cap, driver_version
+NVIDIA A100-SXM4-40GB, 8.0, 620.70.10
+nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+nvcc -std=c++20 -O3 -DNDEBUG -arch=sm_80 --extended-lambda --expt-relaxed-constexpr -DALPAKA_ACC_GPU_CUDA_ENABLED -DALPAKA_HAS_STD_ATOMIC_REF -I/src/alpaka -I/src/blas study.cu -lcublasLt -lcublas -o bench
+/src/blas/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_impl.hpp(642): warning #128-D: loop is not reachable
+        for (Epilogue epilogue : epilogues) {
+        ^
+          detected during:
+            instantiation of function "lambda []()->auto [with TA=CublasLtApi::Fp8E5M2, TB=CublasLtApi::Fp8E5M2]" at line 688
+            instantiation of "void BlasLtImpl<Api>::detectCapabilities() [with Api=CublasLtApi]" at line 455
+            instantiation of "void BlasLtImpl<Api>::enableQuantization(__nv_bool, __nv_bool) [with Api=CublasLtApi]" at line 75 of /src/blas/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_common.tpp
+            instantiation of "BlasLt<Api>::BlasLt(Api::Queue &, BlasOptions) [with Api=CublasLtApi]" at line 506 of study.cu
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+./bench --mode accuracy
+E4/E4 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 1/1
+E4/E5 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+E5/E4 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+E5/E5 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+Wrote accuracy results to gemm_accuracy.csv
+./bench --mode latency --lat-out latency_0.csv
+E4/E4 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 1/1
+E4/E5 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+E5/E4 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+E5/E5 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+Completed latency benchmark for shape 64x64x16 (FP32 median=6.98 us)
+Completed latency benchmark for shape 64x64x64 (FP32 median=8.21 us)
+Completed latency benchmark for shape 128x128x128 (FP32 median=7.71 us)
+Completed latency benchmark for shape 256x128x64 (FP32 median=6.58 us)
+Completed latency benchmark for shape 256x256x256 (FP32 median=12.35 us)
+Completed latency benchmark for shape 512x512x512 (FP32 median=27.38 us)
+Wrote latency results to latency_0.csv
+./bench --mode latency --lat-out latency_1.csv
+E4/E4 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 1/1
+E4/E5 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+E5/E4 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+E5/E5 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+Completed latency benchmark for shape 64x64x16 (FP32 median=5.58 us)
+Completed latency benchmark for shape 64x64x64 (FP32 median=6.30 us)
+Completed latency benchmark for shape 128x128x128 (FP32 median=7.58 us)
+Completed latency benchmark for shape 256x128x64 (FP32 median=6.42 us)
+Completed latency benchmark for shape 256x256x256 (FP32 median=12.14 us)
+Completed latency benchmark for shape 512x512x512 (FP32 median=27.35 us)
+Wrote latency results to latency_1.csv
+./bench --mode latency --lat-out latency_2.csv
+E4/E4 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 1/1
+E4/E5 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+E5/E4 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+E5/E5 FP32/E4M3 capability (0 vendor, 1 extended, 2 native): 2/2
+Completed latency benchmark for shape 64x64x16 (FP32 median=6.67 us)
+Completed latency benchmark for shape 64x64x64 (FP32 median=6.37 us)
+Completed latency benchmark for shape 128x128x128 (FP32 median=7.63 us)
+Completed latency benchmark for shape 256x128x64 (FP32 median=6.44 us)
+Completed latency benchmark for shape 256x256x256 (FP32 median=12.26 us)
+Completed latency benchmark for shape 512x512x512 (FP32 median=27.35 us)
+Wrote latency results to latency_2.csv
