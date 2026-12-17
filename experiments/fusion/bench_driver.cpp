@@ -325,7 +325,7 @@ int RunTypedBenchmark(const Config &cfg, const std::vector<TIn> &input, const st
    auto readOut = [&](auto &buf) -> std::vector<TOut> {
       alpaka::wait(queue);
 #if defined(ALPAKA_ACC_GPU_CUDA_ENABLED)
-      cudaDeviceSynchronize();
+      if (cudaDeviceSynchronize() != cudaSuccess) throw std::runtime_error("CUDA synchronization failed");
 #endif
       auto h = alpaka::allocBuf<TOut, Idx>(host, Ext1D::all(outCount));
       alpaka::memcpy(queue, h, buf);
@@ -353,7 +353,7 @@ int RunTypedBenchmark(const Config &cfg, const std::vector<TIn> &input, const st
              << ", max_abs=" << expStats.max_abs_error << ")"
              << " exp_vs_base_max_abs=" << abStats.max_abs_error << "\n";
 
-   if (!baseStats.pass || !expStats.pass) {
+   if (!baseStats.pass || !expStats.pass || !abStats.pass) {
       std::cerr << "[ERROR] Correctness check FAILED for " << cfg.model << "!\n";
       return 1;
    }
@@ -367,7 +367,7 @@ int RunTypedBenchmark(const Config &cfg, const std::vector<TIn> &input, const st
       }
       alpaka::wait(queue);
 #if defined(ALPAKA_ACC_GPU_CUDA_ENABLED)
-      cudaDeviceSynchronize();
+      if (cudaDeviceSynchronize() != cudaSuccess) throw std::runtime_error("CUDA synchronization failed");
 #endif
       auto t0 = std::chrono::steady_clock::now();
       for (int it = 0; it < cfg.iterations; ++it) {
@@ -376,7 +376,7 @@ int RunTypedBenchmark(const Config &cfg, const std::vector<TIn> &input, const st
       }
       alpaka::wait(queue);
 #if defined(ALPAKA_ACC_GPU_CUDA_ENABLED)
-      cudaDeviceSynchronize();
+      if (cudaDeviceSynchronize() != cudaSuccess) throw std::runtime_error("CUDA synchronization failed");
 #endif
       auto t1 = std::chrono::steady_clock::now();
       (void)sink;

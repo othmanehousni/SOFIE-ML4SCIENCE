@@ -214,32 +214,16 @@ def ensure_baseline_src(work_dir: Path, baseline_src_arg: Optional[str], baselin
     if env_src and Path(env_src).exists():
         return Path(env_src)
 
-    dst = work_dir / "baseline-src"
-    if (dst / "CMakeLists.txt").exists():
-        return dst
-
-    sibling_sofie = REPO_ROOT.parent / "SOFIE"
-    if (sibling_sofie / ".git").exists():
-        dst.mkdir(parents=True, exist_ok=True)
-        print(f"[INFO] Exporting baseline SOFIE ({baseline_commit[:10]}) from {sibling_sofie} -> {dst}")
-        p1 = subprocess.Popen(
-            ["git", "-C", str(sibling_sofie), "archive", baseline_commit],
-            stdout=subprocess.PIPE,
-            env=env,
-        )
-        p2 = subprocess.Popen(["tar", "-xf", "-", "-C", str(dst)], stdin=p1.stdout, env=env)
-        assert p1.stdout is not None
-        p1.stdout.close()
-        rc2 = p2.wait()
-        rc1 = p1.wait()
-        if rc1 != 0 or rc2 != 0:
-            raise RuntimeError(f"git archive failed (rc1={rc1}, rc2={rc2})")
-        return dst
-
-    raise FileNotFoundError(
-        "Baseline SOFIE source not found. Provide --baseline-src or set SOFIE_BASELINE_SRC "
-        f"(or place a read-only git clone at {sibling_sofie})."
-    )
+    if baseline_commit != DEFAULT_BASELINE_COMMIT:
+        raise ValueError("For a custom revision, supply --baseline-src")
+    archive = FUSION_DIR / "baseline-b1a428a.tar.gz"
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if digest != "682b7e8ca1dfffaec5404ca5df7bf05e6c0173ab9d1012094c000319442c6fd3":
+        raise RuntimeError("Unexpected SOFIE baseline archive checksum")
+    dst = work_dir / "baseline-b1a428a"
+    dst.mkdir(parents=True, exist_ok=True)
+    run_cmd(["tar", "-xzf", str(archive), "-C", str(dst)], env)
+    return dst
 
 
 def ensure_sofie_build(src_dir: Path, build_dir: Path, tc: Dict[str, str], env: Dict[str, str],
@@ -257,7 +241,7 @@ def ensure_sofie_build(src_dir: Path, build_dir: Path, tc: Dict[str, str], env: 
         "-DCMAKE_BUILD_TYPE=Release",
         "-DSOFIE_WITH_ROOT=OFF",
         "-DSOFIE_WITH_QUANTIZATION=ON",
-        "-Dtesting=ON",
+        "-Dtesting=OFF",
         f"-DFETCHCONTENT_SOURCE_DIR_SOFIEBLAS:PATH={SOFIEBLAS_SRC}",
     ]
     if tc["prefix"]:
@@ -272,7 +256,7 @@ def ensure_sofie_build(src_dir: Path, build_dir: Path, tc: Dict[str, str], env: 
         cfg_cmd.append("-DENABLE_ALPAKA_TESTS=OFF")
 
     run_cmd(cfg_cmd, env=env)
-    jobs = str(min(os.cpu_count() or 4, 8))
+    jobs = os.environ.get("CMAKE_BUILD_PARALLEL_LEVEL", str(min(os.cpu_count() or 4, 4)))
     run_cmd([tc["cmake"], "--build", str(build_dir), f"-j{jobs}"], env=env)
 
 
@@ -549,7 +533,7 @@ def compile_bench_driver(spec: ModelSpec, base_hdr: Path, exp_hdr: Path, base_ns
         if not nvcc:
             raise RuntimeError("CUDA backend requested, but `nvcc` was not found in PATH.")
         cmd = [
-            nvcc, "-std=c++20", "-O3", "--extended-lambda", "--expt-relaxed-constexpr",
+            nvcc, "-std=c++20", "-O3", "-DNDEBUG", "-arch=native", "--extended-lambda", "--expt-relaxed-constexpr",
             "-DALPAKA_ACC_GPU_CUDA_ENABLED",
             "-DALPAKA_HAS_STD_ATOMIC_REF",
             f'-DBASE_HEADER="{base_hdr}"',
@@ -600,7 +584,11 @@ def write_summary(csv_path: Path, out_dir: Path, backend: str, args: argparse.Na
         mrows = by_model[spec.name]
         base_by_pair = {int(r["pair_id"]): float(r["latency_us"]) for r in mrows if r["variant"] == "baseline"}
         exp_by_pair = {int(r["pair_id"]): float(r["latency_us"]) for r in mrows if r["variant"] == "experimental"}
-        pairs = sorted(set(base_by_pair) & set(exp_by_pair))
+        pairs = sorted(base_by_pair)
+        if (len(mrows) != 2 * args.pairs or len(pairs) != args.pairs
+                or base_by_pair.keys() != exp_by_pair.keys()
+                or any(r["correctness"] != "PASS" or not float(r["latency_us"]) > 0 for r in mrows)):
+            raise ValueError(f"Invalid or incomplete timing pairs for {spec.name}")
         base_lats = [base_by_pair[p] for p in pairs]
         exp_lats = [exp_by_pair[p] for p in pairs]
         speedups = [base_by_pair[p] / exp_by_pair[p] for p in pairs]
@@ -664,7 +652,7 @@ def write_summary(csv_path: Path, out_dir: Path, backend: str, args: argparse.Na
         "- **Experimental SOFIE:** `external/SOFIE` (fused Pool, Reduce, DenseLinear epilogues, FP8 `matmulFp8Fp8`)",
         "- **Shared BLAS & Backend:** `external/sofieBLAS` + `external/alpaka` (`" + ("alpaka_cuda" if backend == "cuda" else "alpaka_cpu_serial") + "`)",
         f"- **Protocol:** {args.pairs} paired A/B & B/A runs (alternating order per pair), {args.warmups} warmups, {args.iterations} timed iterations/variant, seed `{args.seed}`, `transfers_included=false`",
-        "- **Methodology Note (CPU Alpaka):** Upstream `b1a428a` predates `ALPAKA_BACKEND=cpu` (`AccCpuSerial` requires `blockSz=1` and `Blocking` queue). To ensure an honest, confound-free apples-to-apples comparison on CPU, the benchmark runner applies ONLY the exact `AccCpuSerial` compatibility shim (`sofie_workdiv` `blockSz=1`, `QueueProperty=Blocking`, and `blockSize=1u` in `ReduceKernel`) to the temporary compiled copy of baseline's `.hxx`, leaving every baseline kernel, buffer, and BLAS call untouched. The negative controls (`FP8_QDQ_EncodedGemmOddScale*`, `FP8_QDQ_EncodedGemmFloatBias`) validate ~1.00x calibration with zero fusion.",
+        "- Output checks run once per model before timing. CPU baseline headers use a blocking queue and a one-thread work division for Alpaka serial execution. GPU headers do not use these changes.",
         "",
         "## Results Table (Median [Q1, Q3])",
         "",
@@ -688,13 +676,15 @@ def write_summary(csv_path: Path, out_dir: Path, backend: str, args: argparse.Na
         "## Reproduction Command",
         "",
         "```bash",
-        f"python3 experiments/fusion/run_fusion_bench.py --backend {backend} --pairs {args.pairs} --warmups {args.warmups} --iterations {args.iterations} --seed {args.seed}",
+        f"python3 experiments/fusion/run_fusion_bench.py --backend {backend} --pairs {args.pairs} --warmups {args.warmups} --iterations {args.iterations} --seed {args.seed}"
+        + (" --models " + args.models if args.models else "")
+        + (" --unit-only" if args.unit_only else ""),
         "```",
         "",
         "Quick single-model verification example:",
         "",
         "```bash",
-        "python3 experiments/fusion/run_fusion_bench.py --models QDQ_ReduceMean,QDQ_MaxPool,FP8_QDQ_EncodedGemm,FP8_QDQ_EncodedGemmOddScale --pairs 5",
+        "python3 experiments/fusion/run_fusion_bench.py --models QDQ_ReduceMean,QDQ_MaxPool,FP8_QDQ_EncodedGemm,FP8_QDQ_EncodedGemmOddScale --pairs 5 --out-dir /tmp/sofie-smoke",
         "```",
     ])
     (out_dir / "summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
@@ -703,7 +693,7 @@ def write_summary(csv_path: Path, out_dir: Path, backend: str, args: argparse.Na
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Baseline vs Experimental SOFIE fusion benchmarks.")
     parser.add_argument("--work-dir", default="/tmp/swarm-sofie-fusion", help="Out-of-repo build/scratch directory")
-    parser.add_argument("--out-dir", default=str(REPO_ROOT / "results" / "raw" / "fusion"), help="Output directory for CSV/diffs/summary")
+    parser.add_argument("--out-dir", help="Output directory for CSV/diffs/summary")
     parser.add_argument("--baseline-src", default=None, help="Path to baseline SOFIE source (commit b1a428a)")
     parser.add_argument("--baseline-commit", default=DEFAULT_BASELINE_COMMIT, help="Baseline git commit SHA")
     parser.add_argument("--backend", choices=["cpu", "cuda"], default="cpu", help="Alpaka execution backend")
@@ -713,6 +703,9 @@ def main() -> int:
     parser.add_argument("--iterations", type=int, default=100, help="Timed iterations per variant (default: 100)")
     parser.add_argument("--seed", type=int, default=433, help="Deterministic input seed (default: 433)")
     parser.add_argument("--models", default=None, help="Comma-separated subset of model names to run")
+    stages = parser.add_mutually_exclusive_group()
+    stages.add_argument("--emit-only", action="store_true", help="Generate both sets of headers for a separate GPU host")
+    stages.add_argument("--from-generated", action="store_true", help="Use headers from --emit-only in the same work directory")
     parser.add_argument("--unit-only", action="store_true", help="Run only original unit fixtures (skip scaled large models)")
     parser.add_argument("--openblas-threads", type=int, default=1, help="OPENBLAS_NUM_THREADS on CPU backend (default: 1)")
     parser.add_argument("--rebuild", action="store_true", help="Force CMake rebuild of baseline and experimental SOFIE")
@@ -720,7 +713,8 @@ def main() -> int:
 
     backend = "cuda" if args.cuda else args.backend
     work_dir = Path(args.work_dir).resolve()
-    out_dir = Path(args.out_dir).resolve()
+    default_dir = "fusion_cuda" if backend == "cuda" else "fusion"
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else REPO_ROOT / "results" / "raw" / default_dir
     work_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -729,22 +723,23 @@ def main() -> int:
     if tc["ld_library_path"]:
         env["LD_LIBRARY_PATH"] = tc["ld_library_path"]
     if backend == "cpu":
-        env.setdefault("OPENBLAS_NUM_THREADS", str(args.openblas_threads))
-        env.setdefault("OMP_NUM_THREADS", str(args.openblas_threads))
-
-    baseline_src = ensure_baseline_src(work_dir, args.baseline_src, args.baseline_commit, env)
-    base_build = work_dir / "build-baseline"
-    exp_build = work_dir / "build-experimental"
-    ensure_sofie_build(baseline_src, base_build, tc, env, enable_alpaka_cpu=False, rebuild=args.rebuild)
-    ensure_sofie_build(EXP_SOFIE_SRC, exp_build, tc, env, enable_alpaka_cpu=(backend == "cpu"), rebuild=args.rebuild)
-
-    emit_base, emit_exp, make_scaled = compile_helper_tools(
-        baseline_src, base_build, exp_build, work_dir, tc, env, rebuild=args.rebuild
-    )
+        env["OPENBLAS_NUM_THREADS"] = str(args.openblas_threads)
+        env["OMP_NUM_THREADS"] = str(args.openblas_threads)
 
     scaled_dir = work_dir / "scaled_models"
-    scaled_dir.mkdir(parents=True, exist_ok=True)
-    run_cmd([str(make_scaled), str(QUANT_FIXTURES_DIR), str(scaled_dir)], env=env)
+    if not args.from_generated:
+        baseline_src = ensure_baseline_src(work_dir, args.baseline_src, args.baseline_commit, env)
+        base_build = work_dir / "build-baseline"
+        exp_build = work_dir / "build-experimental"
+        ensure_sofie_build(baseline_src, base_build, tc, env, enable_alpaka_cpu=False, rebuild=args.rebuild)
+        ensure_sofie_build(EXP_SOFIE_SRC, exp_build, tc, env, enable_alpaka_cpu=(backend == "cpu"), rebuild=args.rebuild)
+
+        emit_base, emit_exp, make_scaled = compile_helper_tools(
+            baseline_src, base_build, exp_build, work_dir, tc, env, rebuild=args.rebuild
+        )
+
+        scaled_dir.mkdir(parents=True, exist_ok=True)
+        run_cmd([str(make_scaled), str(QUANT_FIXTURES_DIR), str(scaled_dir)], env=env)
 
     selected = MODEL_SPECS
     if args.unit_only:
@@ -765,8 +760,9 @@ def main() -> int:
 
     run_id = dt.datetime.now(dt.timezone.utc).strftime("fusion_%Y%m%dT%H%M%SZ")
     csv_path = out_dir / "fusion_timings.csv"
-    with csv_path.open("w", encoding="utf-8", newline="") as f:
-        csv.writer(f).writerow(CSV_COLUMNS)
+    if not args.emit_only:
+        with csv_path.open("w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerow(CSV_COLUMNS)
 
     meta_by_model: Dict[str, Dict[str, object]] = {}
 
@@ -782,8 +778,9 @@ def main() -> int:
         exp_dat = gen_exp_dir / f"{spec.name}.dat"
 
         print(f"\n=== [{spec.name}] ({spec.shape_label}, {spec.dtype}) ===")
-        run_cmd([str(emit_base), str(onnx_path), str(base_hxx)], env=env, capture=True)
-        run_cmd([str(emit_exp), str(onnx_path), str(exp_hxx)], env=env, capture=True)
+        if not args.from_generated:
+            run_cmd([str(emit_base), str(onnx_path), str(base_hxx)], env=env, capture=True)
+            run_cmd([str(emit_exp), str(onnx_path), str(exp_hxx)], env=env, capture=True)
 
         base_txt = base_hxx.read_text(encoding="utf-8", errors="replace")
         exp_txt = exp_hxx.read_text(encoding="utf-8", errors="replace")
@@ -805,6 +802,8 @@ def main() -> int:
             "exp_kernels": exp_info["kernel_count"],
         }
 
+        if args.emit_only:
+            continue
         base_hdr_w, exp_hdr_w, base_ns, exp_ns = prepare_compilable_headers(spec, base_hxx, exp_hxx, bench_hdr_dir, backend)
         drv_bin = bench_bin_dir / f"bench_{spec.name}_{backend}"
         compile_bench_driver(spec, base_hdr_w, exp_hdr_w, base_ns, exp_ns, drv_bin, backend, tc, env)
@@ -829,6 +828,8 @@ def main() -> int:
             "--csv-out", str(csv_path),
         ], env=env)
 
+    if args.emit_only:
+        return 0
     write_summary(csv_path, out_dir, backend, args, meta_by_model)
     print(f"\n[DONE] Wrote {csv_path}, {out_dir / 'summary.md'}, and diffs in {diffs_dir}")
     return 0

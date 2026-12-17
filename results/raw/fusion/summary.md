@@ -43,5 +43,5 @@ python3 experiments/fusion/run_fusion_bench.py --backend cpu --pairs 21 --warmup
 Quick single-model verification example:
 
 ```bash
-python3 experiments/fusion/run_fusion_bench.py --models QDQ_ReduceMean,QDQ_MaxPool,FP8_QDQ_EncodedGemm,FP8_QDQ_EncodedGemmOddScale --pairs 5
+python3 experiments/fusion/run_fusion_bench.py --models QDQ_ReduceMean,QDQ_MaxPool,FP8_QDQ_EncodedGemm,FP8_QDQ_EncodedGemmOddScale --pairs 5 --out-dir /tmp/sofie-smoke
 ```

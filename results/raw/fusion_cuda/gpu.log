@@ -1,0 +1,1287 @@
+Thu Dec 17 02:08:16 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   36C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+
+=== [QDQ_ReduceMean_Large] (256x256->256x1, int8_qdq) ===
+  [FUSION] observed=True (expected=True): baseline kernels=3 (FusedEltwise=2) -> experimental kernels=2 (FusedEltwise=0, inline QuantCodec decode+encode)
+/content/fusion/experiments/fusion/bench_driver.cpp(174): warning #177-D: function "<unnamed>::EncodeAffine" was declared but never referenced
+  inline int EncodeAffine(double real, double scale, int zp, int lo = -128, int hi = 127)
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/content/fusion/experiments/fusion/bench_driver.cpp(184): warning #177-D: function "<unnamed>::RoundToFp16" was declared but never referenced
+  inline double RoundToFp16(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(204): warning #177-D: function "<unnamed>::RoundToE4M3" was declared but never referenced
+  inline double RoundToE4M3(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(214): warning #177-D: function "<unnamed>::GeneratorInt8Code" was declared but never referenced
+  inline int GeneratorInt8Code(size_t i, size_t seed = 3)
+             ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(219): warning #177-D: function "<unnamed>::BiasValue" was declared but never referenced
+  inline float BiasValue(size_t i)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(235): warning #177-D: function "<unnamed>::Product" was declared but never referenced
+  size_t Product(const std::vector<size_t> &dims)
+         ^
+
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:49: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                 ^      
+In file included from /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h:61,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/builtin_types.h:59,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/crt/host_runtime.h:58,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:218:
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:72: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                        ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:79: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                               ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:113: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                 ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:121: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                         ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:415: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                               ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:438: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:445: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:479: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:487: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:375: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                       ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:398: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                              ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:405: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                     ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:439: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:447: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:73: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                         ^~~~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:96: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                ^~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:103: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                       ^~~~~    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:137: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                         ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:145: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                                 ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+[VERIFY] QDQ_ReduceMean_Large (256x256->256x1): base=PASS (bit_exact=true, max_abs=0) exp=PASS (bit_exact=true, max_abs=0) exp_vs_base_max_abs=0
+
+=== [QDQ_MaxPool_Large] (4x16x32x32->4x16x16x16, int8_qdq) ===
+  [FUSION] observed=True (expected=True): baseline kernels=3 (FusedEltwise=2) -> experimental kernels=2 (FusedEltwise=0, inline QuantCodec decode+encode)
+/content/fusion/experiments/fusion/bench_driver.cpp(174): warning #177-D: function "<unnamed>::EncodeAffine" was declared but never referenced
+  inline int EncodeAffine(double real, double scale, int zp, int lo = -128, int hi = 127)
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/content/fusion/experiments/fusion/bench_driver.cpp(184): warning #177-D: function "<unnamed>::RoundToFp16" was declared but never referenced
+  inline double RoundToFp16(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(204): warning #177-D: function "<unnamed>::RoundToE4M3" was declared but never referenced
+  inline double RoundToE4M3(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(214): warning #177-D: function "<unnamed>::GeneratorInt8Code" was declared but never referenced
+  inline int GeneratorInt8Code(size_t i, size_t seed = 3)
+             ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(219): warning #177-D: function "<unnamed>::BiasValue" was declared but never referenced
+  inline float BiasValue(size_t i)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(235): warning #177-D: function "<unnamed>::Product" was declared but never referenced
+  size_t Product(const std::vector<size_t> &dims)
+         ^
+
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:49: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                 ^      
+In file included from /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h:61,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/builtin_types.h:59,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/crt/host_runtime.h:58,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:218:
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:72: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                        ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:79: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                               ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:113: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                 ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:121: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                         ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:415: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                               ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:438: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:445: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:479: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:487: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:375: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                       ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:398: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                              ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:405: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                     ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:439: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:447: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:73: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                         ^~~~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:96: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                ^~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:103: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                       ^~~~~    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:137: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                         ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:145: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                                 ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+[VERIFY] QDQ_MaxPool_Large (4x16x32x32->4x16x16x16): base=PASS (bit_exact=true, max_abs=0) exp=PASS (bit_exact=true, max_abs=0) exp_vs_base_max_abs=0
+
+=== [FP16_ReduceL2_Large] (256x256->256x1, fp16) ===
+  [FUSION] observed=True (expected=True): baseline kernels=4 (FusedEltwise=2) -> experimental kernels=3 (FusedEltwise=0, inline QuantCodec decode+encode)
+/content/fusion/experiments/fusion/bench_driver.cpp(174): warning #177-D: function "<unnamed>::EncodeAffine" was declared but never referenced
+  inline int EncodeAffine(double real, double scale, int zp, int lo = -128, int hi = 127)
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/content/fusion/experiments/fusion/bench_driver.cpp(179): warning #177-D: function "<unnamed>::FakeQuantInt8" was declared but never referenced
+  inline float FakeQuantInt8(double real, double scale)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(204): warning #177-D: function "<unnamed>::RoundToE4M3" was declared but never referenced
+  inline double RoundToE4M3(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(214): warning #177-D: function "<unnamed>::GeneratorInt8Code" was declared but never referenced
+  inline int GeneratorInt8Code(size_t i, size_t seed = 3)
+             ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(219): warning #177-D: function "<unnamed>::BiasValue" was declared but never referenced
+  inline float BiasValue(size_t i)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(235): warning #177-D: function "<unnamed>::Product" was declared but never referenced
+  size_t Product(const std::vector<size_t> &dims)
+         ^
+
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:49: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                 ^      
+In file included from /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h:61,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/builtin_types.h:59,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/crt/host_runtime.h:58,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:218:
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:72: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                        ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:79: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                               ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:113: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                 ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:121: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                         ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:415: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                               ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:438: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:445: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:479: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:487: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:375: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                       ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:398: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                              ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:405: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                     ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:439: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:447: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:73: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                         ^~~~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:96: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                ^~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:103: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                       ^~~~~    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:137: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                         ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:145: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                                 ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+[VERIFY] FP16_ReduceL2_Large (256x256->256x1): base=PASS (bit_exact=true, max_abs=0) exp=PASS (bit_exact=true, max_abs=0) exp_vs_base_max_abs=0
+
+=== [QDQ_GlobalAvgPool_Large] (8x32x16x16->8x32x1x1, int8_qdq) ===
+  [FUSION] observed=True (expected=True): baseline kernels=3 (FusedEltwise=2) -> experimental kernels=2 (FusedEltwise=0, inline QuantCodec decode+encode)
+/content/fusion/experiments/fusion/bench_driver.cpp(174): warning #177-D: function "<unnamed>::EncodeAffine" was declared but never referenced
+  inline int EncodeAffine(double real, double scale, int zp, int lo = -128, int hi = 127)
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/content/fusion/experiments/fusion/bench_driver.cpp(184): warning #177-D: function "<unnamed>::RoundToFp16" was declared but never referenced
+  inline double RoundToFp16(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(204): warning #177-D: function "<unnamed>::RoundToE4M3" was declared but never referenced
+  inline double RoundToE4M3(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(214): warning #177-D: function "<unnamed>::GeneratorInt8Code" was declared but never referenced
+  inline int GeneratorInt8Code(size_t i, size_t seed = 3)
+             ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(219): warning #177-D: function "<unnamed>::BiasValue" was declared but never referenced
+  inline float BiasValue(size_t i)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(235): warning #177-D: function "<unnamed>::Product" was declared but never referenced
+  size_t Product(const std::vector<size_t> &dims)
+         ^
+
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:49: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                 ^      
+In file included from /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h:61,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/builtin_types.h:59,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/crt/host_runtime.h:58,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:218:
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:72: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                        ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:79: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                               ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:113: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                 ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:121: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                         ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:415: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                               ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:438: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:445: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:479: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:487: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:375: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                       ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:398: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                              ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:405: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                     ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:439: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:447: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:73: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                         ^~~~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:96: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                ^~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:103: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                       ^~~~~    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:137: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                         ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:145: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                                 ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+[VERIFY] QDQ_GlobalAvgPool_Large (8x32x16x16->8x32x1x1): base=PASS (bit_exact=true, max_abs=0) exp=PASS (bit_exact=true, max_abs=0) exp_vs_base_max_abs=0
+
+=== [ONNX_QDQ_QuantMatMul_LeakyRelu_Large] (512x128x128, int8_qdq) ===
+  [FUSION] observed=True (expected=True): baseline kernels=2 (FusedEltwise=1) -> experimental kernels=1 (FusedEltwise=0, activation absorbed into epilogue)
+/content/fusion/external/sofieBLAS/include/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_impl.hpp(642): warning #128-D: loop is not reachable
+        for (Epilogue epilogue : epilogues) {
+        ^
+          detected during:
+            instantiation of function "lambda []()->auto [with TA=CublasLtApi::Fp8E5M2, TB=CublasLtApi::Fp8E5M2]" at line 688
+            instantiation of "void BlasLtImpl<Api>::detectCapabilities() [with Api=CublasLtApi]" at line 455
+            instantiation of "void BlasLtImpl<Api>::enableQuantization(__nv_bool, __nv_bool) [with Api=CublasLtApi]" at line 75 of /content/fusion/external/sofieBLAS/include/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_common.tpp
+            instantiation of "BlasLt<Api>::BlasLt(Api::Queue &, BlasOptions) [with Api=CublasLtApi]" at line 236 of /content/fusion/build/bench_hdrs/ONNX_QDQ_QuantMatMul_LeakyRelu_Large_base.hxx
+            instantiation of "SOFIE_BASE_ONNX_QDQ_QuantMatMul_LeakyRelu_Large::Session<tagAcc>::Session(std::string) [with tagAcc=<unnamed>::BackendTag]" at line 322 of /content/fusion/experiments/fusion/bench_driver.cpp
+            instantiation of "int <unnamed>::RunTypedBenchmark<TIn,TOut,TBaseSession,TExpSession>(const <unnamed>::Config &, const std::vector<TIn, std::allocator<TIn>> &, const std::vector<TOut, std::allocator<TOut>> &, double, __nv_bool) [with TIn=int8_t, TOut=int8_t, TBaseSession=SOFIE_BASE_ONNX_QDQ_QuantMatMul_LeakyRelu_Large::Session<<unnamed>::BackendTag>, TExpSession=SOFIE_EXP_ONNX_QDQ_QuantMatMul_LeakyRelu_Large::Session<<unnamed>::BackendTag>]" at line 573 of /content/fusion/experiments/fusion/bench_driver.cpp
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/content/fusion/experiments/fusion/bench_driver.cpp(179): warning #177-D: function "<unnamed>::FakeQuantInt8" was declared but never referenced
+  inline float FakeQuantInt8(double real, double scale)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(184): warning #177-D: function "<unnamed>::RoundToFp16" was declared but never referenced
+  inline double RoundToFp16(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(204): warning #177-D: function "<unnamed>::RoundToE4M3" was declared but never referenced
+  inline double RoundToE4M3(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(219): warning #177-D: function "<unnamed>::BiasValue" was declared but never referenced
+  inline float BiasValue(size_t i)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(235): warning #177-D: function "<unnamed>::Product" was declared but never referenced
+  size_t Product(const std::vector<size_t> &dims)
+         ^
+
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:49: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                 ^      
+In file included from /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h:61,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/builtin_types.h:59,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/crt/host_runtime.h:58,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:218:
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:72: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                        ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:79: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                               ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:113: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                 ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:121: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                         ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:415: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                               ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:438: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:445: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:479: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:487: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:375: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                       ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:398: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                              ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:405: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                     ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:439: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:447: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:73: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                         ^~~~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:96: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                ^~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:103: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                       ^~~~~    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:137: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                         ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:145: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                                 ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+[VERIFY] ONNX_QDQ_QuantMatMul_LeakyRelu_Large (512x128x128): base=PASS (bit_exact=true, max_abs=0) exp=PASS (bit_exact=true, max_abs=0) exp_vs_base_max_abs=0
+
+=== [ONNX_QDQ_QuantConv_Sigmoid_Large] (2x64x512, int8_qdq) ===
+  [FUSION] observed=True (expected=True): baseline kernels=3 (FusedEltwise=1) -> experimental kernels=2 (FusedEltwise=0, activation absorbed into epilogue)
+/content/fusion/external/sofieBLAS/include/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_impl.hpp(642): warning #128-D: loop is not reachable
+        for (Epilogue epilogue : epilogues) {
+        ^
+          detected during:
+            instantiation of function "lambda []()->auto [with TA=CublasLtApi::Fp8E5M2, TB=CublasLtApi::Fp8E5M2]" at line 688
+            instantiation of "void BlasLtImpl<Api>::detectCapabilities() [with Api=CublasLtApi]" at line 455
+            instantiation of "void BlasLtImpl<Api>::enableQuantization(__nv_bool, __nv_bool) [with Api=CublasLtApi]" at line 75 of /content/fusion/external/sofieBLAS/include/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_common.tpp
+            instantiation of "BlasLt<Api>::BlasLt(Api::Queue &, BlasOptions) [with Api=CublasLtApi]" at line 255 of /content/fusion/build/bench_hdrs/ONNX_QDQ_QuantConv_Sigmoid_Large_base.hxx
+            instantiation of "SOFIE_BASE_ONNX_QDQ_QuantConv_Sigmoid_Large::Session<tagAcc>::Session(std::string) [with tagAcc=<unnamed>::BackendTag]" at line 322 of /content/fusion/experiments/fusion/bench_driver.cpp
+            instantiation of "int <unnamed>::RunTypedBenchmark<TIn,TOut,TBaseSession,TExpSession>(const <unnamed>::Config &, const std::vector<TIn, std::allocator<TIn>> &, const std::vector<TOut, std::allocator<TOut>> &, double, __nv_bool) [with TIn=int8_t, TOut=int8_t, TBaseSession=SOFIE_BASE_ONNX_QDQ_QuantConv_Sigmoid_Large::Session<<unnamed>::BackendTag>, TExpSession=SOFIE_EXP_ONNX_QDQ_QuantConv_Sigmoid_Large::Session<<unnamed>::BackendTag>]" at line 595 of /content/fusion/experiments/fusion/bench_driver.cpp
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/content/fusion/experiments/fusion/bench_driver.cpp(179): warning #177-D: function "<unnamed>::FakeQuantInt8" was declared but never referenced
+  inline float FakeQuantInt8(double real, double scale)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(184): warning #177-D: function "<unnamed>::RoundToFp16" was declared but never referenced
+  inline double RoundToFp16(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(204): warning #177-D: function "<unnamed>::RoundToE4M3" was declared but never referenced
+  inline double RoundToE4M3(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(219): warning #177-D: function "<unnamed>::BiasValue" was declared but never referenced
+  inline float BiasValue(size_t i)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(235): warning #177-D: function "<unnamed>::Product" was declared but never referenced
+  size_t Product(const std::vector<size_t> &dims)
+         ^
+
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:49: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                 ^      
+In file included from /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h:61,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/builtin_types.h:59,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/crt/host_runtime.h:58,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:218:
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:72: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                        ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:79: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                               ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:113: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                 ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:121: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                         ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:415: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                               ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:438: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:445: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:479: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:487: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:375: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                       ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:398: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                              ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:405: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                     ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:439: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:447: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:73: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                         ^~~~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:96: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                ^~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:103: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                       ^~~~~    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:137: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                         ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:145: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                                 ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+[VERIFY] ONNX_QDQ_QuantConv_Sigmoid_Large (2x64x512): base=PASS (bit_exact=true, max_abs=0) exp=PASS (bit_exact=true, max_abs=0) exp_vs_base_max_abs=0
+
+=== [FP8_QDQ_EncodedGemm_Large] (64x64x64, fp8_e4m3) ===
+  [FUSION] observed=True (expected=True): baseline matmulFp8Fp8=0, matmulFp8Fp32=2, epilogues=2 -> experimental matmulFp8Fp8=1, matmulFp8Fp32=1, epilogues=1
+/content/fusion/external/sofieBLAS/include/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_impl.hpp(642): warning #128-D: loop is not reachable
+        for (Epilogue epilogue : epilogues) {
+        ^
+          detected during:
+            instantiation of function "lambda []()->auto [with TA=CublasLtApi::Fp8E5M2, TB=CublasLtApi::Fp8E5M2]" at line 688
+            instantiation of "void BlasLtImpl<Api>::detectCapabilities() [with Api=CublasLtApi]" at line 455
+            instantiation of "void BlasLtImpl<Api>::enableQuantization(__nv_bool, __nv_bool) [with Api=CublasLtApi]" at line 75 of /content/fusion/external/sofieBLAS/include/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_common.tpp
+            instantiation of "BlasLt<Api>::BlasLt(Api::Queue &, BlasOptions) [with Api=CublasLtApi]" at line 258 of /content/fusion/build/bench_hdrs/FP8_QDQ_EncodedGemm_Large_base.hxx
+            instantiation of "SOFIE_BASE_FP8_QDQ_EncodedGemm_Large::Session<tagAcc>::Session(std::string) [with tagAcc=<unnamed>::BackendTag]" at line 322 of /content/fusion/experiments/fusion/bench_driver.cpp
+            instantiation of "int <unnamed>::RunTypedBenchmark<TIn,TOut,TBaseSession,TExpSession>(const <unnamed>::Config &, const std::vector<TIn, std::allocator<TIn>> &, const std::vector<TOut, std::allocator<TOut>> &, double, __nv_bool) [with TIn=float, TOut=float, TBaseSession=SOFIE_BASE_FP8_QDQ_EncodedGemm_Large::Session<<unnamed>::BackendTag>, TExpSession=SOFIE_EXP_FP8_QDQ_EncodedGemm_Large::Session<<unnamed>::BackendTag>]" at line 631 of /content/fusion/experiments/fusion/bench_driver.cpp
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/content/fusion/experiments/fusion/bench_driver.cpp(174): warning #177-D: function "<unnamed>::EncodeAffine" was declared but never referenced
+  inline int EncodeAffine(double real, double scale, int zp, int lo = -128, int hi = 127)
+             ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(179): warning #177-D: function "<unnamed>::FakeQuantInt8" was declared but never referenced
+  inline float FakeQuantInt8(double real, double scale)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(184): warning #177-D: function "<unnamed>::RoundToFp16" was declared but never referenced
+  inline double RoundToFp16(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(214): warning #177-D: function "<unnamed>::GeneratorInt8Code" was declared but never referenced
+  inline int GeneratorInt8Code(size_t i, size_t seed = 3)
+             ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(235): warning #177-D: function "<unnamed>::Product" was declared but never referenced
+  size_t Product(const std::vector<size_t> &dims)
+         ^
+
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:49: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                 ^      
+In file included from /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h:61,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/builtin_types.h:59,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/crt/host_runtime.h:58,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:218:
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:72: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                        ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:79: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                               ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:113: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                 ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:121: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                         ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:415: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                               ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:438: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:445: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:479: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:487: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:375: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                       ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:398: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                              ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:405: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                     ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:439: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:447: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:73: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                         ^~~~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:96: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                ^~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:103: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                       ^~~~~    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:137: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                         ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:145: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                                 ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+[VERIFY] FP8_QDQ_EncodedGemm_Large (64x64x64): base=PASS (bit_exact=true, max_abs=0) exp=PASS (bit_exact=true, max_abs=0) exp_vs_base_max_abs=0
+
+=== [FP8_QDQ_EncodedGemmOddScale_Large] (64x64x64, fp8_e4m3) ===
+  [FUSION] observed=False (expected=False): baseline matmulFp8Fp8=0, matmulFp8Fp32=2, epilogues=2 -> experimental matmulFp8Fp8=0, matmulFp8Fp32=2, epilogues=2
+/content/fusion/external/sofieBLAS/include/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_impl.hpp(642): warning #128-D: loop is not reachable
+        for (Epilogue epilogue : epilogues) {
+        ^
+          detected during:
+            instantiation of function "lambda []()->auto [with TA=CublasLtApi::Fp8E5M2, TB=CublasLtApi::Fp8E5M2]" at line 688
+            instantiation of "void BlasLtImpl<Api>::detectCapabilities() [with Api=CublasLtApi]" at line 455
+            instantiation of "void BlasLtImpl<Api>::enableQuantization(__nv_bool, __nv_bool) [with Api=CublasLtApi]" at line 75 of /content/fusion/external/sofieBLAS/include/sofieBLAS/backends/gpu/detail/sofieBLAS_blaslt_common.tpp
+            instantiation of "BlasLt<Api>::BlasLt(Api::Queue &, BlasOptions) [with Api=CublasLtApi]" at line 258 of /content/fusion/build/bench_hdrs/FP8_QDQ_EncodedGemmOddScale_Large_base.hxx
+            instantiation of "SOFIE_BASE_FP8_QDQ_EncodedGemmOddScale_Large::Session<tagAcc>::Session(std::string) [with tagAcc=<unnamed>::BackendTag]" at line 322 of /content/fusion/experiments/fusion/bench_driver.cpp
+            instantiation of "int <unnamed>::RunTypedBenchmark<TIn,TOut,TBaseSession,TExpSession>(const <unnamed>::Config &, const std::vector<TIn, std::allocator<TIn>> &, const std::vector<TOut, std::allocator<TOut>> &, double, __nv_bool) [with TIn=float, TOut=float, TBaseSession=SOFIE_BASE_FP8_QDQ_EncodedGemmOddScale_Large::Session<<unnamed>::BackendTag>, TExpSession=SOFIE_EXP_FP8_QDQ_EncodedGemmOddScale_Large::Session<<unnamed>::BackendTag>]" at line 631 of /content/fusion/experiments/fusion/bench_driver.cpp
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/content/fusion/experiments/fusion/bench_driver.cpp(174): warning #177-D: function "<unnamed>::EncodeAffine" was declared but never referenced
+  inline int EncodeAffine(double real, double scale, int zp, int lo = -128, int hi = 127)
+             ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(179): warning #177-D: function "<unnamed>::FakeQuantInt8" was declared but never referenced
+  inline float FakeQuantInt8(double real, double scale)
+               ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(184): warning #177-D: function "<unnamed>::RoundToFp16" was declared but never referenced
+  inline double RoundToFp16(double value)
+                ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(214): warning #177-D: function "<unnamed>::GeneratorInt8Code" was declared but never referenced
+  inline int GeneratorInt8Code(size_t i, size_t seed = 3)
+             ^
+
+/content/fusion/experiments/fusion/bench_driver.cpp(235): warning #177-D: function "<unnamed>::Product" was declared but never referenced
+  size_t Product(const std::vector<size_t> &dims)
+         ^
+
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:49: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                 ^      
+In file included from /usr/local/cuda-13.0/targets/x86_64-linux/include/driver_types.h:61,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/builtin_types.h:59,
+                 from /usr/local/cuda/bin/../targets/x86_64-linux/include/crt/host_runtime.h:58,
+                 from /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:218:
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:72: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                        ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:79: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                               ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:113: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                 ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:61:121: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   61 |         using CudaHipBuiltinTypes4 = std::
+      |                                                                                                                         ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:415: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                               ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:438: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:445: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:479: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:63:487: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   63 |         using CudaHipBuiltinTypes = meta::
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:375: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                       ^      
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:398: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                              ^    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:405: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                     ^        
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:439: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:67:447: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+   67 |         inline constexpr auto isCudaHipBuiltInType = meta::Contains<CudaHipBuiltinTypes, T>::value;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:73: warning: ‘double4’ is deprecated: use double4_16a or double4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                         ^~~~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:561:104: note: declared here
+  561 | typedef __device_builtin__ struct double4 __VECTOR_TYPE_DEPRECATED__("use double4_16a or double4_32a") double4;
+      |                                                                                                        ^~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:96: warning: ‘long4’ is deprecated: use long4_16a or long4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                ^~~~~
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:532:98: note: declared here
+  532 | typedef __device_builtin__ struct long4 __VECTOR_TYPE_DEPRECATED__("use long4_16a or long4_32a") long4;
+      |                                                                                                  ^~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:103: warning: ‘longlong4’ is deprecated: use longlong4_16a or longlong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                       ^~~~~    
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:550:110: note: declared here
+  550 | typedef __device_builtin__ struct longlong4 __VECTOR_TYPE_DEPRECATED__("use longlong4_16a or longlong4_32a") longlong4;
+      |                                                                                                              ^~~~~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:137: warning: ‘ulong4’ is deprecated: use ulong4_16a or ulong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                         ^     
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:533:101: note: declared here
+  533 | typedef __device_builtin__ struct ulong4 __VECTOR_TYPE_DEPRECATED__("use ulong4_16a or ulong4_32a") ulong4;
+      |                                                                                                     ^~~~~~
+/content/fusion/external/alpaka/include/alpaka/core/CudaHipCommon.hpp:111:145: warning: ‘ulonglong4’ is deprecated: use ulonglong4_16a or ulonglong4_32a [-Wdeprecated-declarations]
+  111 |         struct DimType<T, std::enable_if_t<meta::Contains<alpaka::detail::CudaHipBuiltinTypes4, T>::value>>
+      |                                                                                                                                                 ^         
+/usr/local/cuda-13.0/targets/x86_64-linux/include/vector_types.h:551:113: note: declared here
+  551 | typedef __device_builtin__ struct ulonglong4 __VECTOR_TYPE_DEPRECATED__("use ulonglong4_16a or ulonglong4_32a") ulonglong4;
+      |                                                                                                                 ^~~~~~~~~~
+[VERIFY] FP8_QDQ_EncodedGemmOddScale_Large (64x64x64): base=PASS (bit_exact=true, max_abs=0) exp=PASS (bit_exact=true, max_abs=0) exp_vs_base_max_abs=0
+
+[DONE] Wrote /content/fusion/results/raw/fusion_cuda/fusion_timings.csv, /content/fusion/results/raw/fusion_cuda/summary.md, and diffs in /content/fusion/results/raw/fusion_cuda/generated_diffs
