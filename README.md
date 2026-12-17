@@ -1,1 +1,118 @@
-# Results I found
+# When does lower precision help SOFIE?
+
+EPFL CS-433 · ML4Science · Ali Najib, Othmane Housni and Yassine Afilal El Alami Idrissi
+
+SOFIE turns ONNX graphs into C++ inference sessions. We extended its code generator and the sofieBLAS kernels it calls. Three experiments separate numerical range, the cost of operator fusion and the effect on classification.
+
+**[Read the study](report/study.pdf)** · [LaTeX source](report/study.tex) · [Figures for reuse](results/figures) · [Build and test instructions](BUILD.md)
+
+| Question | Result on the recorded inputs | Evidence |
+|---|---|---|
+| Can mixed FP8 rescue small inputs? | At a standard deviation of 0.0001, error falls from 100% to 6.50%. Per-matrix scaling gives E4M3 an even lower 3.75% error. | [Input sweep](results/raw/blas_formats/sweep.csv) |
+| Does a shorter graph run faster? | FP16 L2 reduction runs at 0.72× baseline speed on serial CPU and 1.12× on a Tesla T4. Direct FP8 output reaches 1.14× and 1.18× respectively. | [CPU pairs](results/raw/fusion/summary.md) · [CUDA pairs](results/raw/fusion_cuda/summary.md) |
+| Which decisions change? | On 8,192 labelled simulated jets, FP8 changes 493 labels and reduces accuracy by 2.45 percentage points. Top-jet recall drops by 11.3 points. | [Decisions](results/raw/jets/predictions.csv) · [Counts](results/raw/jets/metrics.csv) |
+
+![Median paired speed ratios with interquartile ranges for eight graphs](results/figures/fig3_sofie_fusion_speedup.png)
+
+## Recreate the figures without a GPU
+
+Run from the repository root. Python 3.12 with NumPy and Matplotlib is enough for the archived measurements.
+
+```sh
+python -m pip install -r requirements-analysis.txt
+python scripts/check_results.py
+python scripts/jet_effects.py
+python run.py --plots
+```
+
+The analysis was tested with Python 3.12.7 on Windows. It reads archived measurements and runs offline after installation.
+
+[Class-level effects](results/jet_effects.csv) reports gains and losses among events of each true class. For top jets E4M3 loses 200 and gains 8 relative to FP32. The net recall change is −11.32 percentage points (95% interval −12.91 to −9.73). The [analysis](scripts/jet_effects.py) resamples paired changes within each class using 10,000 multinomial draws with seed 433. These pointwise intervals assume independent jets and condition on the fitted preprocessing and model. They exclude training variability and are exploratory, with no multiple-comparison correction.
+
+The audit verifies the SHA-256 hashes of the baseline archive and all 25 ONNX files, recomputes the median and both quartiles of each paired speedup, and checks the paired measurements, input and model hashes, label counts and reference agreement. It prints paired percentile bootstrap intervals for the accuracy changes. The plots go to [results/figures](results/figures) in vector PDF and PNG. To rebuild the paper, run `cd report && pdflatex -halt-on-error study.tex && pdflatex -halt-on-error study.tex`. The paper describes the recorded measurements. Rerunning benchmarks replaces the corresponding tables and can change timings.
+
+## Recompute on CPU
+
+The archived plots use the recorded device names. Do not label measurements from a different machine as Ryzen or T4. Use a separate copy under Linux or WSL to preserve the recorded results. Repeat the analysis commands after collecting new measurements. The paper values describe only the archived data. The recorded runs used Debian, GCC 14.2, CMake 3.31.6, Protobuf 3.20.3 with matching protoc, OpenBLAS on one thread, and Alpaka serial on a Ryzen 7 7735HS. See [BUILD.md](BUILD.md) for C++ tests. On Debian, install build-essential, cmake, libopenblas-dev, protobuf-compiler, libprotobuf-dev, libgtest-dev and libboost-dev. Use a fresh build directory after changing a compiler or dependency. The runner accepts CMAKE, CMAKE_PREFIX_PATH, OPENBLAS_INC and OPENBLAS_LIB overrides.
+
+```sh
+python3 -m pip install -r requirements-analysis.txt onnx==1.23.2 onnxruntime==1.32.0 ml_dtypes
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 run.py --blas
+python3 run.py --fusion
+python3 run.py --jets
+python3 run.py --physics --skip-model-prep
+```
+
+The ONNX versions above match the archived reference checks. The default ONNX Runtime optimizer gave different classifications from the reference evaluator. Record any version changes. The stages can run independently. Budget several minutes for the first C++ builds. `python3 run.py --all --skip-model-prep` runs the CPU stages and plots together. The ONNX fixtures and both SOFIE versions are included. Only the labelled study needs an external data file.
+
+For a shorter fusion check that leaves the archived results intact, use
+
+```sh
+python3 experiments/fusion/run_fusion_bench.py --models QDQ_ReduceMean,QDQ_MaxPool \
+  --pairs 5 --work-dir /tmp/sofie-build --out-dir /tmp/sofie-check
+```
+
+### Numerical range and execution cost
+
+[bench_formats.cpp](experiments/blas_formats/bench_formats.cpp) draws fixed Gaussian matrices and changes the magnitude of B over 13 levels. The scaled control uses each input's maximum absolute value. The figure uses only FP32 outputs. Initial encoding is outside the latency measurement. The CPU paths decode to float for OpenBLAS. The GPU measurements are specific to the T4, where startup reported no direct FP8 vendor path. See the [CPU](results/raw/blas_formats/summary.md) and [CUDA](results/raw/blas_formats_cuda/summary.md) tables.
+
+### Fusion
+
+The [baseline source archive](experiments/fusion/baseline-b1a428a.tar.gz) includes the license, CMake files, core, parsers and utilities from [ML4EP/SOFIE b1a428a](https://github.com/ML4EP/SOFIE/tree/b1a428af6ef38dc912ff30fcdda9120f2100bfbf). The runner checks its SHA-256 before extraction. The experimental compiler is in [external/SOFIE](external/SOFIE). Both use the same local BLAS and Alpaka headers in a given comparison. Temporary CPU baseline headers require a blocking queue and serial work division. [Generated code differences](results/raw/fusion/generated_diffs) show the transformations.
+
+Each configuration has one output check before timing and 21 pairs in alternating order, with 10 warmups and 100 calls per series. We report the median of pairwise baseline / experimental time ratios. Values below one indicate a slowdown. The CPU data contain 17 configurations. The T4 study repeats the eight larger ones including a control in which FP8 output fusion should stay off. [GPU log](results/raw/fusion_cuda/gpu.log)
+
+### Labelled jet classification
+
+The driver uses [OpenML 42468](https://www.openml.org/d/42468), approximately 252 MB. It downloads the ARFF file automatically and checks SHA-256. To use a local copy, pass `--jet-data /path/to/hls4ml_lhc_jets_hlf.arff` to `run.py --jets`. The first 4,096 rows set the standardization parameters and check the alphabetical class order. The next 8,192 supply the labelled comparison. Original training overlap is unknown. The study compares fixed classifiers on these events and makes no generalization claim.
+
+We reconstruct a dense model from the [QONNX QKeras weights](https://github.com/fastmachinelearning/qonnx_model_zoo/tree/704721e483e460d1cd99af0e18781718d9ca84f0/models/JetTagging/QKeras_hls4ml_3layer). The FP32 version uses weights on the original six-bit grid. The FP8 and INT8 graphs retain calibration on 64 Gaussian inputs (seed 433). [Evaluation](experiments/physics_bench/evaluate_jets.py) runs the generated C++ drivers and checks FP32 scores against ONNX Runtime with absolute and relative tolerances of 1e-5. Each of 128 batches gets 10 warmups and 100 timed calls. [Batch times](results/raw/jets/batch_latency_us.csv)
+
+[Reference check](experiments/physics_bench/check_jet_reference.py) compares FP8 labels to the ONNX reference evaluator and ONNX Runtime with and without graph optimization. The [Windows run](results/raw/jets/fp8_reference.csv) and [Linux repeat](results/raw/jets/fp8_reference_linux.csv) used ONNX 1.23.2 and ONNX Runtime 1.32.0. The default optimized runtime disagreed with the other three paths. The cause remains open.
+
+The separate [compatibility survey](results/raw/physics/compatibility_report.md) covers 25 exports including raw, derived and synthetic models. A pass means the session runs with finite outputs. The 18 passing exports are not 18 independent classification studies. [Model provenance](experiments/physics_models/manifest.json)
+
+## Recompute on CUDA
+
+Use a Linux machine with NVIDIA drivers and the full CUDA toolkit, including nvcc, cuRAND headers, cuBLAS and cuBLASLt. The recorded T4 runs used CUDA 13.0.88. A local GPU host with the same build dependencies can run
+
+```sh
+python3 run.py --blas --cuda --skip-unit-tests
+python3 experiments/fusion/run_fusion_bench.py --backend cuda \
+  --models QDQ_ReduceMean_Large,QDQ_MaxPool_Large,FP16_ReduceL2_Large,QDQ_GlobalAvgPool_Large,ONNX_QDQ_QuantMatMul_LeakyRelu_Large,ONNX_QDQ_QuantConv_Sigmoid_Large,FP8_QDQ_EncodedGemm_Large,FP8_QDQ_EncodedGemmOddScale_Large
+```
+
+For a separate CUDA GEMM check on Windows, use a Visual Studio x64 developer shell with CUDA 13.0 on PATH. The following command targets an RTX 3050 Ti (SM 86). It writes outside the archived data. The optional Alpaka vendor RNG is disabled because the benchmark generates its own inputs on the host. The same seed can give different matrices across C++ standard libraries. Compare the workload keys and trends across devices, not exact timings or input samples.
+
+~~~powershell
+nvcc -std=c++20 -O3 -DNDEBUG -DALPAKA_DISABLE_VENDOR_RNG -Xcompiler=/utf-8 -arch=sm_86 --extended-lambda --expt-relaxed-constexpr -DALPAKA_ACC_GPU_CUDA_ENABLED -DALPAKA_HAS_STD_ATOMIC_REF -Iexternal/alpaka/include -Iexternal/sofieBLAS/include results/raw/blas_formats_cuda/bench_formats.cu -lcublasLt -lcublas -o audit.exe
+.\audit.exe --seed 433 --acc-out check_acc.csv --lat-out check_lat.csv
+~~~
+
+For a separate Colab GPU host, generate the headers locally and package only the required files.
+
+```sh
+python3 experiments/fusion/run_fusion_bench.py --emit-only --backend cuda --work-dir build
+tar czf gpu.tgz build/gen build/scaled_models external/alpaka/include \
+  external/sofieBLAS/include external/SOFIE/core/inc external/SOFIE/utils \
+  external/SOFIE/test/input_models/quantized experiments/fusion/run_fusion_bench.py \
+  experiments/fusion/bench_driver.cpp
+```
+
+Upload gpu.tgz to /content, execute [colab_fusion.py](experiments/fusion/colab_fusion.py) and retrieve /content/fusion-out.tgz. Extract it in results/raw/fusion_cuda. The labelled inference experiment runs on CPU. We have no HIP measurements.
+
+## Scope and provenance
+
+The integration and archived measurements come from [the team benchmark snapshot](https://github.com/othmanehousni/SOFIE-ML4SCIENCE/tree/aaf0d9aa613630db1baa878a03de97eff7b78ce4) and the accompanying team handoff. Use the commit supplied with the submission for the final documentation, report and class analysis.
+
+The jet classifier is reconstructed from six-bit weights, with no training, hyperparameter search or cross-validation. Its FP32 version is a controlled numerical reference. The graph-level baseline uses the same local BLAS as the integrated version. It estimates the joint effect of compiler changes. The GEMM comparison instead varies formats within a backend. No hardware memory-traffic counters were collected.
+
+Analysis uses [NumPy](https://numpy.org/), [Matplotlib](https://matplotlib.org/), [ONNX](https://onnx.ai/), [ONNX Runtime](https://onnxruntime.ai/) and [ml_dtypes](https://github.com/jax-ml/ml_dtypes). Native builds use [Alpaka](https://github.com/alpaka-group/alpaka), [OpenBLAS](https://www.openblas.net/), [Protobuf](https://protobuf.dev/), [Boost](https://www.boost.org/), [GoogleTest](https://github.com/google/googletest) and optionally [CUDA/cuBLAS](https://developer.nvidia.com/cublas).
+
+## Source contributions
+
+- SOFIE [activation epilogues](https://github.com/ML4EP/SOFIE/pull/104), [direct FP8 output](https://github.com/ML4EP/SOFIE/pull/105), [reductions](https://github.com/ML4EP/SOFIE/pull/108), [pooling](https://github.com/ML4EP/SOFIE/pull/109), [BF16](https://github.com/ML4EP/SOFIE/pull/110) and [serial CPU support](https://github.com/AliNajb/SOFIE/tree/feat/alpaka-cpu-quantization).
+- sofieBLAS [BF16 GEMMs](https://github.com/ML4EP/sofieBLAS/pull/19) and [mixed FP8 operands](https://github.com/ML4EP/sofieBLAS/pull/22). The mixed E5M2 study exercises sofieBLAS directly. The FP8 classifier uses E4M3.
+- Local integration fixes guard GPU-only configuration and avoid reading beyond a broadcast bias in FP32 CPU GEMM when beta is zero. [CPU regression output](results/raw/blas_formats/cpu_regression.log)
+- [Alpaka](https://github.com/alpaka-group/alpaka/tree/2fa91a34ed11b2076e474c5507d920e85cf9b79d) and the two library snapshots retain their licenses under external/.

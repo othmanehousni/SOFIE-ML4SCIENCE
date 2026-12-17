@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/figures/}{results/figures/}}
+\setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\raggedbottom
+
+\title{\vspace{-2em}When Does Lower Precision Help SOFIE?\\[3pt]
+\large Numerical Range, Operator Fusion and Jet Classification}
+\author{Ali Najib \qquad Othmane Housni \qquad Yassine Afilal El Alami Idrissi}
+\date{\small EPFL \quad CS-433 Machine Learning \quad December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A neural network can store each number in fewer bits, yet take longer to make a prediction. We investigate why this happens in SOFIE, a tool that turns trained networks into C++ programs. We extend its support for low-precision numbers and combine operations that previously ran separately. Writing an eight-bit matrix result directly improves throughput by 14\% on a CPU and 18\% on a GPU in one controlled test. On a classifier for 8,192 simulated particle jets, eight-bit floating point reduces accuracy by 2.45 percentage points. For jets from top quarks, the fraction identified correctly falls by 11.32 points.
+\end{abstract}
+
+\section{Introduction}
+A particle collision can produce a narrow spray of particles called a \emph{jet}. Given a few measurements of that jet, a neural network can predict which particle produced it. An experiment that processes many collisions has to make these predictions quickly. If a faster implementation misses more jets of a particular kind, it can change the sample available for physics analysis.
+
+We study two ways to reduce the cost of running an already trained network, a process called \emph{inference}. The first stores numbers in fewer bits. The second combines consecutive operations so that the program can avoid some intermediate steps. We ask when these changes save time and how much they alter the predictions.
+
+\subsection{Where our changes enter the inference pipeline}
+SOFIE~\cite{sofie} reads an ONNX file describing a network's operations and weights. It generates C++ code for those operations. That code calls sofieBLAS~\cite{blas} for matrix products, which account for much of the work in a dense layer.
+
+\begin{figure}[!ht]
+\centering\small
+\fbox{\strut ONNX model} $\longrightarrow$
+\fbox{\strut SOFIE} $\longrightarrow$
+\fbox{\strut Generated C++} $\longrightarrow$
+\fbox{\strut Predictions}
+\caption{\small SOFIE decides which operations to combine when it generates the code. The compiled program uses sofieBLAS for matrix products on the target CPU or GPU.}
+\end{figure}
+
+\textbf{Numerical formats.} A conventional 32-bit floating-point number (FP32) occupies four bytes. An eight-bit number occupies one byte, but many distinct values round to the same number. We extended matrix multiplication to accept a wider range of formats, including different eight-bit formats for the two inputs.
+
+\textbf{Operator fusion.} A kernel is a routine that performs one step of a computation. We modified SOFIE so selected kernels can convert numbers while processing them. This removes separate calls that would otherwise read and write intermediate values.
+
+\subsection{Evaluation strategy}
+We first measure errors and running times for a single matrix product. Next, we compare the code generated before and after integration on small networks with identical inputs. Finally, we measure the effect of numerical precision on jet classification. The first two tests isolate implementation choices. The last asks whether those choices matter for a physics task.
+
+\newpage
+\section{How much precision does a matrix product need?}
+An eight-bit floating-point number (FP8) uses one sign bit. E4M3 (E4) uses four exponent bits for range and three fraction bits for precision. E5M2 (E5) trades one fraction bit for wider range. We added E5 inputs and BF16, a 16-bit format with the exponent width of FP32.
+
+\paragraph{Small inputs.} We draw two $128\times128$ standard Gaussian matrices $A,B$ once (seed 433) and scale $B$ by $10^k$ for $k=-7,\ldots,5$. We compare each product $Y$ to its FP32 reference $R$ using relative error $100\|Y-R\|_F/\|R\|_F$ (Frobenius norm). Accumulation and output use FP32.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.60\linewidth]{fig1_blas_formats_accuracy_range}
+\caption{\small Only the format of $B$ changes between the two solid curves. The dashed curve uses E4 for both matrices and rescales each one before conversion.}
+\end{figure}
+
+At unit scale, E4 gives 3.75\% error versus 5.85\% for mixed E4 and E5. At $10^{-4}$, E4 rounds all of $B$ to zero (100\% error). E5 brings the error down to 6.50\%. Rescaling E4 does better still (3.75\%). We divide each input $X$ by $s_X=\max |X|/q_{\max}$, where $q_{\max}$ is the largest finite E4 value, then multiply the product by $s_As_B$. This control works well because a single multiplier changes all of $B$.
+
+\paragraph{Speed.} We time products with preconverted inputs and FP32 output. Dividing the median FP32 time by the median time for each format gives its speedup on that device.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.57\linewidth]{fig2_blas_gemm_latency}
+\caption{\small Speed for $512\times512$ matrices. Each measurement uses seven repeats of 100 calls after ten warmups. GPU wall time includes synchronization at the end of each series.}
+\end{figure}
+
+On a Tesla T4 (CUDA 13.0.88), FP16 takes 16.03 versus 54.44 $\mu$s for FP32 ($3.40\times$ faster). On a Ryzen 7 7735HS, the serial CPU backend converts FP16 to FP32 for single-threaded OpenBLAS. Time rises from 2.65 to 10.12 ms. The T4 also uses different implementations for E4 and E5, so timing reflects both the format and the available software.
+
+\newpage
+\section{Does combining operations save time?}
+Consider a network that stores values as eight-bit integers (INT8) and computes their mean in floating point. The original code converts the inputs, computes the mean and converts the result in three separate kernel calls. We changed the mean kernel to decode values as it reads them and encode the result as it writes it. The initial conversion to INT8 still runs separately.
+
+\begin{figure}[!ht]
+\centering\small
+\begin{tabular}{@{}rl@{}}
+Original & \fbox{Convert inputs} $\rightarrow$ \fbox{Compute mean} $\rightarrow$ \fbox{Convert output}\\[6pt]
+Fused & \fbox{Encode inputs} $\rightarrow$ \fbox{Decode, compute mean and encode result}
+\end{tabular}
+\caption{\small Each box is one call in the generated C++ code for the mean operation.}
+\end{figure}
+
+We applied this approach to reductions and pooling, which summarize several values with one number. We also combined activation functions (LeakyReLU and sigmoid) with eligible matrix products or convolutions. A further change lets a general matrix multiplication (GEMM) write FP8 output directly when the output scale is compatible.
+
+\subsection{A controlled comparison}
+We compare SOFIE revision \texttt{b1a428a} with our integrated version. Both use the same local sofieBLAS and Alpaka libraries. To run the original code on a serial CPU, we adapted its generated headers to use a blocking queue and one thread per block. We measure the combined changes, so we cannot assign an effect to each individual patch.
+
+We run eight graphs on both devices with identical model and input hashes (seed 433). Before timing, we verify that both versions produce exactly the same outputs on each device. Each pair contains ten warmups and 100 timed calls per version. We alternate which version runs first. We exclude initial allocation and input transfers and synchronize the GPU at the timing boundaries.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.71\linewidth]{fig3_sofie_fusion_speedup}
+\caption{\small Each point is the median of 21 paired time ratios. Bars span the middle 50\% of ratios. Points to the right of one indicate faster execution after integration.}
+\end{figure}
+
+Direct FP8 output speeds up the $64^3$ GEMM on both devices ($1.14\times$ CPU, $1.18\times$ GPU). With an incompatible scale, the control keeps all three calls and gives $1.00\times$ on the GPU. The L2 norm slows down on the CPU ($0.72\times$) and speeds up on the GPU ($1.12\times$). Global average pooling slows down even on the GPU ($0.75\times$). Counting calls alone cannot predict speed. We did not measure memory traffic or scheduling costs.
+
+\newpage
+\section{Which jets change class?}
+The previous tests measure individual operations. We now run a complete classifier on the CPU. Given 16 features of a simulated jet, it predicts one of five origins, namely a gluon, a light quark, a top quark, a W boson or a Z boson. We select the class with the highest predicted probability.
+
+We reconstruct a network from the QKeras model zoo weights~\cite{model}. Its three hidden layers have 64, 32 and 32 units with ReLU activations, followed by a five-way softmax. Our FP32 reference uses the recovered six-bit weights on a $1/32$ grid. We keep the same architecture and weights across exports. The INT8 and FP8 graphs use 64 Gaussian calibration inputs (seed 433). We do not retrain the model.
+
+We use the first 4,096 rows of OpenML 42468~\cite{data} to estimate each feature's mean and standard deviation and check class order. We subtract these means and divide by these standard deviations for the next 8,192 jets. We do not know whether the original training set included these events. Our results compare implementations on this sample.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Classification accuracy and CPU latency per batch of 64 jets.}
+\medskip
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+SOFIE & Accuracy & Changed decisions & Time per batch & Accuracy change [95\% interval]\\
+\midrule
+FP32 & 70.69\% & 0 & 13.70 $\mu$s & reference\\
+BF16 & 70.68\% & 30 & 31.50 $\mu$s & $-0.01$ [$-0.12$, $+0.10$]\\
+FP16 & 70.68\% & 4 & 210.93 $\mu$s & $-0.01$ [$-0.06$, $+0.02$]\\
+INT8 & 70.21\% & 437 & 54.32 $\mu$s & $-0.48$ [$-0.92$, $-0.05$]\\
+E4M3 & 68.24\% & 493 & 221.87 $\mu$s & $-2.45$ [$-2.93$, $-1.99$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+Changes are relative to FP32. For each of 128 batches we take the median of 100 calls after ten warmups, then the median across batches. Accuracy differences are in percentage points. We resample the same jets for both formats in each of 10,000 bootstrap samples (seed 433) and report the 2.5th and 97.5th percentiles.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.66\linewidth]{fig4_jet_recall}
+\caption{\small Recall is the fraction of jets of a given origin classified correctly. FP8 (E4M3) has its largest effect on top jets.}
+\end{figure}
+
+INT8 changes 437 decisions but loses only 39 correct answers overall, because 137 gains offset 176 losses. For top jets, FP32 identifies 934 of 1,696 and FP8 identifies 742. FP8 loses 200 correct decisions and gains eight. Resampling within this class gives a recall change of $-11.32$ points (95\% interval $[-12.91,-9.73]$). These 192 net losses account for most of the 201 additional errors across all classes. Appendix B discusses a discrepancy between inference engines.
+
+\section{Conclusion}
+The fastest format depends on the operation and device. Direct FP8 output helped a matrix product, yet FP32 ran the full classifier fastest on our CPU. For this task we would check recall for each class before choosing a format, then time the complete model on the intended hardware.
+\newpage
+
+\section*{Ethical risks}
+A team choosing a numerical format for a particle detector could overlook a loss of rare events if it checks only average accuracy. For example, an online selection system might use a jet classifier to decide which collisions to keep for later study. If the classifier misses more top jets after conversion to FP8, physicists could underestimate their frequency unless they account for the change in selection efficiency. The consequences could be severe when discarded events cannot be recovered. The error is most likely to go unnoticed when engineers validate the model using one overall score and analysts assume that the previous selection efficiency still applies.
+
+We assessed this risk by comparing predictions for the same simulated jets. Overall accuracy fell by 2.45 percentage points, yet recall for top jets fell from 55.1\% to 43.8\%. Among 1,696 top jets, FP8 missed 200 that FP32 identified and recovered eight that FP32 missed. We therefore report recall separately for each class and provide the paired predictions so that others can check which decisions changed. These counts describe classification errors in simulation. They do not estimate how often a detector would discard a collision. That depends on the operating threshold, other selection rules and the distribution of real events. Before deployment, engineers and analysts should test the proposed thresholds on independent data and agree on acceptable losses for each class.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{sofie} ML4EP. \href{https://github.com/ML4EP/SOFIE/tree/b1a428af6ef38dc912ff30fcdda9120f2100bfbf}{SOFIE reference source}. Integration based on contributions \#104, \#105, \#108, \#109, \#110 and serial CPU support.
+\bibitem{blas} ML4EP. \href{https://github.com/ML4EP/sofieBLAS}{sofieBLAS}, including BF16 and mixed FP8 contributions \#19 and \#22. Execution via Alpaka, OpenBLAS and CUDA.
+\bibitem{model} Fast Machine Learning. \href{https://github.com/fastmachinelearning/qonnx_model_zoo/tree/704721e483e460d1cd99af0e18781718d9ca84f0/models/JetTagging/QKeras_hls4ml_3layer}{QONNX Model Zoo, QKeras three-layer jet tagger}.
+\bibitem{data} \href{https://www.openml.org/d/42468}{OpenML 42468, hls4ml LHC jets, high-level features}. File 21854360. We verify its SHA-256.
+\bibitem{tools} Analysis used \href{https://numpy.org/}{NumPy}, \href{https://matplotlib.org/}{Matplotlib}, \href{https://onnx.ai/}{ONNX} and \href{https://onnxruntime.ai/}{ONNX Runtime}.
+\end{thebibliography}
+}
+\appendix
+\section{AI assistance}
+We used ChatGPT and OpenAI Codex to help implement and debug code, automate benchmarks, analyse results, prepare figures, check reproducibility and draft this report.
+\section{Reproduction and reference checks}
+{\small Run \texttt{python run.py --plots} for the figures and \texttt{python scripts/check\_results.py} for the paired checks. Run \texttt{python scripts/jet\_effects.py} for class intervals. The README gives build and data commands for the analysis tools~\cite{tools}. SOFIE FP32 and ONNX Runtime FP32 agree on all labels (maximum absolute score difference $1.47\times10^{-6}$ or less). On Windows and Linux, the ONNX 1.23.2 reference evaluator and ONNX Runtime 1.32.0 with graph optimizations disabled agree with all 8,192 SOFIE FP8 decisions. With default optimizations, only 2,921 decisions agree. We preserve this discrepancy and do not attribute it to a particular rewrite.}
+\end{document}

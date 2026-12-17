@@ -1,6 +1,7 @@
 """Audit the paper's recorded pairs, predictions and figure inputs without compiling."""
 from pathlib import Path
 import csv
+import hashlib
 import json
 import math
 import statistics
@@ -21,9 +22,24 @@ def require(ok, detail):
         raise ValueError(detail)
 
 
+def sources():
+    root = RAW.parents[1] / "experiments"
+    base = root / "fusion/baseline-b1a428a.tar.gz"
+    require(hashlib.sha256(base.read_bytes()).hexdigest() ==
+            "682b7e8ca1dfffaec5404ca5df7bf05e6c0173ab9d1012094c000319442c6fd3", base)
+    folder = root / "physics_models"
+    models = json.loads((folder / "manifest.json").read_text(encoding="utf8"))["models"]
+    require(len({m["filename"] for m in models}) == 25, "model inventory")
+    for m in models:
+        path = folder / m["filename"]
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == m["sha256"], path)
+    print("SHA-256 verified for baseline and 25 ONNX models")
+
+
 def fusion(folder, expected):
     summary = json.loads((folder / "summary.json").read_text())
     rows = read(folder / "fusion_timings.csv")
+    require(summary["baseline_commit"] == "b1a428af6ef38dc912ff30fcdda9120f2100bfbf", folder)
     groups = defaultdict(list)
     for row in rows:
         pairs = groups[row["model"]]
@@ -52,6 +68,10 @@ def fusion(folder, expected):
                 require((r["fusion_observed"] == "true") == fused, name)
             ratios.append(lat["baseline"] / lat["experimental"])
         require(math.isclose(statistics.median(ratios), model["speedup_median"], rel_tol=1e-6), name)
+        q1, _, q3 = statistics.quantiles(ratios, n=4, method="inclusive")
+        for key, value in (("speedup_q1", q1), ("speedup_q3", q3)):
+            require(math.isclose(value, model[key], rel_tol=1e-6), (name, key))
+    require(set(groups) == set(fingerprints), "model list differs from timing data")
     print(folder.name, len(groups), "configurations,", len(rows)//2, "pairs")
     return fingerprints
 
@@ -68,6 +88,7 @@ def formats():
         variants = {(r["shape"], r["format"]) for r in latencies}
         require(len(variants) == len(latencies) == 78, folder)
         for r in latencies:
+            require([int(r[k]) for k in ("warmup", "iters", "repeats")] == [10, 100, 7], folder)
             low, med, high = (float(r[k]) for k in ("q1_us", "median_us", "q3_us"))
             require(0 < low <= med <= high and math.isfinite(high), r)
     print("GEMM: 13 sweep levels and 78 latency measurements per device")
@@ -114,6 +135,7 @@ def jets():
 
 
 if __name__ == "__main__":
+    sources()
     formats()
     cpu = fusion(RAW / "fusion", (17,))
     gpu = fusion(RAW / "fusion_cuda", (8, 17))
