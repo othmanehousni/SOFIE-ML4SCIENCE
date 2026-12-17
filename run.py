@@ -10,7 +10,8 @@ Supports the three-tier reproducibility workflow:
                        codegen diffs, tests, and paired A/B latency benchmarks.
   Level 2c (--physics) Verify/prepare CERN/HEP physics ONNX models and run
                        end-to-end SOFIE quantized inference benchmarks.
-  All      (--all)     Run blas -> fusion -> physics -> plots in sequence.
+  Level 2d (--jets)    Measure accuracy and latency on labelled simulated jets.
+  All      (--all)     Run the CPU pipeline and regenerate figures.
 
 Optional GPU flags (--cuda, --arch) are forwarded to stages that support CUDA.
 All paths are resolved relative to this repository root; external toolchains
@@ -189,7 +190,7 @@ def stage_blas(args: argparse.Namespace, env: Dict[str, str]) -> None:
     print("\n=== Stage 2a: sofieBLAS unit tests & numerical format benchmarks ===")
     sofieblas_dir = REPO_ROOT / "external" / "sofieBLAS"
     out_dir = REPO_ROOT / "results" / "raw" / "blas_formats"
-    test_log = out_dir / "sofieblas_tests.log"
+    test_log = (out_dir.with_name("blas_formats_cuda") if args.cuda else out_dir) / "sofieblas_tests.log"
     blas_build_root = args.build_root / "blas"
 
     if not args.skip_unit_tests:
@@ -234,6 +235,21 @@ def stage_blas(args: argparse.Namespace, env: Dict[str, str]) -> None:
                 file=sys.stderr,
             )
 
+    if args.cuda:
+        folder = REPO_ROOT / "results/raw/blas_formats_cuda"
+        binary = blas_build_root / "bench_cuda"
+        if not args.dry_run:
+            blas_build_root.mkdir(parents=True, exist_ok=True)
+        arch = f"sm_{args.arch}" if args.arch else "native"
+        run_cmd(["nvcc", "-std=c++20", "-O3", "-DNDEBUG", f"-arch={arch}",
+                 "--extended-lambda", "--expt-relaxed-constexpr", "-DALPAKA_ACC_GPU_CUDA_ENABLED",
+                 "-DALPAKA_HAS_STD_ATOMIC_REF", f"-I{REPO_ROOT / 'external/alpaka/include'}",
+                 f"-I{REPO_ROOT / 'external/sofieBLAS/include'}", str(folder / "bench_formats.cu"),
+                 "-lcublasLt", "-lcublas", "-o", str(binary)], env=env, dry_run=args.dry_run)
+        run_cmd([str(binary), "--seed", str(args.seed), "--acc-out", str(folder / "gemm_accuracy.csv"),
+                 "--lat-out", str(folder / "gemm_latency.csv")], env=env, dry_run=args.dry_run)
+        return
+
     script = REPO_ROOT / "experiments" / "blas_formats" / "run_blas_formats.py"
     if not script.is_file():
         raise FileNotFoundError(f"Missing sofieBLAS benchmark script: {script}")
@@ -273,7 +289,7 @@ def stage_fusion(args: argparse.Namespace, env: Dict[str, str]) -> None:
         "--work-dir",
         str(args.build_root / "fusion"),
         "--out-dir",
-        str(REPO_ROOT / "results" / "raw" / "fusion"),
+        str(REPO_ROOT / "results" / "raw" / ("fusion_cuda" if args.cuda else "fusion")),
     ]
     run_cmd(cmd, env=env, dry_run=args.dry_run)
 
@@ -297,7 +313,7 @@ def stage_physics(args: argparse.Namespace, env: Dict[str, str]) -> None:
         args.python,
         str(bench_script),
         "--backend",
-        "cuda" if args.cuda else "cpu",
+        "cpu",
         "--seed",
         str(args.seed),
         "--models-dir",
@@ -342,7 +358,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
             "  python3 run.py --fusion             # Level 2b: baseline vs experimental fusion\n"
             "  python3 run.py --physics            # Level 2c: physics ONNX end-to-end benchmarks\n"
             "  python3 run.py --all                # Full pipeline: blas -> fusion -> physics -> plots\n"
-            "  python3 run.py --all --cuda --arch 86  # Level 3: CUDA backend (if GPU available)\n"
+            "  python3 run.py --fusion --cuda       # Level 3: CUDA fusion benchmark\n"
         ),
     )
 
@@ -425,6 +441,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         action="store_true",
         help="Skip experiments/physics_models/prepare_models.py during --physics.",
     )
+    opts.add_argument("--jets", action="store_true", help="Run the labelled jet study on Alpaka CPU.")
+    opts.add_argument("--jet-data", type=Path, help="OpenML 42468 ARFF file (downloaded if absent).")
     opts.add_argument(
         "--redownload",
         action="store_true",
@@ -437,7 +455,9 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     )
 
     args = parser.parse_args(argv)
-    if not any([args.plots, args.blas, args.fusion, args.physics, args.all]):
+    if args.cuda and (args.physics or args.all or args.jets):
+        parser.error("The physics driver is CPU-only. Use --fusion --cuda for GPU comparisons.")
+    if not any([args.jets, args.plots, args.blas, args.fusion, args.physics, args.all]):
         parser.print_help()
         sys.exit(1)
     return args
@@ -458,6 +478,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         stage_fusion(args, env)
     if run_physics_flag:
         stage_physics(args, env)
+    if args.jets or args.all:
+        work = args.build_root.resolve() / "physics"
+        bench = REPO_ROOT / "experiments" / "physics_bench"
+        if not run_physics_flag:
+            run_cmd([args.python, str(bench / "run_physics_bench.py"), "--backend", "cpu",
+                     "--filter", "lhc_jet_tagger", "--work-dir", str(work), "--no-write-reports"],
+                    env=env, dry_run=args.dry_run)
+        data = args.jet_data or work / "jets.arff"
+        run_cmd([args.python, str(bench / "evaluate_jets.py"), "--work-dir", str(work),
+                 "--data", str(data)], env=env, dry_run=args.dry_run)
+        run_cmd([args.python, str(bench / "check_jet_reference.py"), "--data", str(data)],
+                env=env, dry_run=args.dry_run)
     if run_plots_flag:
         stage_plots(args, env)
 
